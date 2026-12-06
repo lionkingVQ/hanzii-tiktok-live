@@ -16,6 +16,8 @@ const { WebSocketServer } = require('ws');
 const tts = require('./tts');
 const enAudio = require('./en_audio');
 const dict = require('./dict');
+const zh = require('./zh'); // bản Hanzii: pinyin, chữ Hán, nghĩa tiếng Việt
+const zhAudio = require('./zh_audio');
 
 const args = process.argv.slice(2);
 const arg = (name, def) => {
@@ -61,17 +63,21 @@ const MUTE = !!arg('mute', false);
 const CONTROL_KEY = process.env.CONTROL_KEY || crypto.randomBytes(4).toString('hex');
 
 // Mức độ theo mức từ vựng trong app (cid = level): 1 Basic · 2 500–650 · 3 650–800 · 4 800+.
+// Bản Hanzii: cid = cấp HSK. easy = HSK 1 · mid = HSK 1–2 · hard = HSK 3–4 · top = HSK 5–6
 const LEVELS = {
   easy: ['1'],
   mid: ['1', '2'],
-  hard: ['2', '3', '4'],
+  hard: ['3', '4'],
+  top: ['5', '6'],
 };
 // data/exclude.json (tuỳ chọn, tự tạo): [{ "w": "từ" }, …] — từ không muốn đưa lên sóng.
 let EXCLUDE = new Set();
 try {
   EXCLUDE = new Set(require('./data/exclude.json').map((x) => x.w));
 } catch {}
-const BANK_ALL = require('./data/bank.json').filter((x) => !EXCLUDE.has(x.w));
+// Bản Hanzii: kho tiếng Trung dựng bằng build_zh.js (--bank-file để đổi)
+const BANK_FILE = path.resolve(__dirname, String(arg('bank-file', 'data/zh/bank.json')));
+const BANK_ALL = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8')).filter((x) => !EXCLUDE.has(x.w));
 const bankFor = (level) => (level === 'all' ? BANK_ALL : BANK_ALL.filter((x) => LEVELS[level]?.includes(x.cid)));
 
 // Cấu hình đổi được lúc chạy từ màn điều khiển. Số câu / mức từ áp dụng từ lượt sau.
@@ -84,7 +90,7 @@ const CFG = {
   breakSec: clamp(arg('break', 20), 5, 180, 20), // giây nghỉ trước lượt mới
   // Giây NGẦM nhận thêm bình luận sau khi đồng hồ trên màn về 0 (xem setPhase). 20/11/2026: người dùng đo màn live TikTok trễ ~4 giây so với server.
   lateSec: clamp(arg('late', 4), 0, 8, 4),
-  level: ['easy', 'mid', 'hard', 'all'].includes(arg('level')) ? arg('level') : 'easy',
+  level: ['easy', 'mid', 'hard', 'top', 'all'].includes(arg('level')) ? arg('level') : 'easy',
   autoNext: true, // tắt = hết vinh danh thì chờ người dẫn bấm "Bắt đầu lượt"
   music: 0.25, // âm lượng nhạc nền 0..1 (0 = tắt)
   voice: true, // giọng đọc câu hỏi / cảm ơn / lời dẫn
@@ -158,7 +164,15 @@ const SEGMENTS = {
   // Đoán quốc kỳ (người dùng đặt 26/11/2026, kênh dưới 450): --flag-file data/quoc-ky.json (quoc-ky.js). 20 giây mỗi cờ; gõ tên nước bằng TIẾNG ANH
   // (gõ tiếng Việt không tính); sau FLAG_OPTS_SEC giây mà chưa ai đúng thì hiện 4 tên nước để chọn và gõ lại. Điểm 10/5/3/1. Xem khối Đoán quốc kỳ bên dưới.
   flag: { icon: '🚩', name: 'Đoán quốc kỳ', kind: 'giải trí', rule: 'Nhìn quốc kỳ, gõ tên nước bằng tiếng Anh vào bình luận (gõ tiếng Việt không tính, sai được gõ lại); sau 10 giây chưa ai đúng thì hiện 4 đáp án gợi ý', sec: 20, total: 10, reveal: 6 },
+  // ---- Bản Hanzii (tiếng Trung) ----
+  // Word dùng chung khung 'word' (câu làm sẵn data/zh/word-hsk<n>.json): w2m chữ Hán → nghĩa · m2w nghĩa → chữ Hán · py chữ Hán → pinyin đúng.
+  // Ba khung gõ dùng mode 'zhtype' (chấm ở zh.js), khung nghe dùng 'mcq' với 4 chữ Hán. Điểm 10/5/3/1, câu cuối về đích ×2.
+  zhpinyin: { icon: '🔤', name: 'Gõ pinyin', kind: 'học', rule: 'Nhìn chữ Hán, gõ pinyin vào bình luận (không cần dấu thanh, sai được gõ lại); chữ cái gợi ý mở dần', sec: 15, total: 10, reveal: 5 },
+  zhhanzi: { icon: '✍️', name: 'Viết chữ Hán', kind: 'học', rule: 'Nhìn nghĩa và pinyin, gõ chữ Hán vào bình luận (sai được gõ lại)', sec: 20, total: 8, reveal: 5 },
+  zhnghia: { icon: '💬', name: 'Đoán nghĩa', kind: 'giải trí', rule: 'Nhìn chữ Hán, gõ nghĩa tiếng Việt vào bình luận (có dấu hay không dấu đều được)', sec: 15, total: 10, reveal: 5 },
+  zhnghe: { icon: '🎧', name: 'Nghe chọn chữ', kind: 'học', rule: 'Nghe đọc, chọn chữ Hán đúng: gõ A, B, C hoặc D', sec: 12, total: 8, reveal: 5 },
 };
+const ZH_SEGS = ['zhpinyin', 'zhhanzi', 'zhnghia', 'zhnghe'];
 // Mặc định = kênh dưới 450 (11/11/2026). Chương trình cũ của bản Jaemy: --program-order class,quiz,scramble,listen,reverse,type
 const PROGRAM = String(arg('program-order', 'word,emoji,irrfill,scramble,startend,flag,irrfind,bricky,haitu,listenmean,oneletter,hunt,chain')).split(',').filter((k) => SEGMENTS[k]);
 // Số câu mỗi lượt riêng từng khung, vd --seg-total word=20,fillin=10 (17/11/2026: kênh 450–650 gấp đôi Word, Điền từ).
@@ -206,7 +220,7 @@ if (!BANK.length) throw new Error(`Kho rỗng với --level ${CFG.level}`);
 // Word: câu hỏi làm sẵn trong data/word-300.json (build_word_300.js): w2m cho từ chọn nghĩa · m2w cho nghĩa chọn từ · syn đồng nghĩa · ant trái nghĩa.
 // Mỗi loại một túi xáo trộn, rút hết túi mới xáo lại; loại câu luân phiên ngẫu nhiên, không lặp loại vừa ra.
 // --word-file nhận nhiều file cách nhau dấu phẩy (kênh dưới 450 = word-300 + word-400, kênh 800+ = word-800 + word-900): gộp câu hỏi và danh sách từ
-const WORD_FILES = String(arg('word-file', 'data/word-300.json,data/word-400.json')).split(',').map((f) => path.resolve(__dirname, f.trim())).filter(Boolean);
+const WORD_FILES = String(arg('word-file', 'data/zh/word-hsk1.json,data/zh/word-hsk2.json')).split(',').map((f) => path.resolve(__dirname, f.trim())).filter(Boolean);
 let WORDQ = null;
 function loadWordQ() {
   if (WORDQ) return WORDQ;
@@ -215,7 +229,7 @@ function loadWordQ() {
   for (const d of ds) for (const x of d.words) if (!seen.has(x.w)) { seen.add(x.w); list.push(x); }
   const byT = {};
   for (const q of questions) (byT[q.t] ||= []).push(q);
-  WORDQ = { byT, bag: {}, last: null, pos: new Map(list.map((x) => [x.w, x.pos])), words: list.map((x) => x.w), list };
+  WORDQ = { byT, bag: {}, last: null, pos: new Map(list.map((x) => [x.w, x.pos])), py: new Map(list.map((x) => [x.w, x.py || ''])), words: list.map((x) => x.w), list };
   console.log(`🔤 Word: ${questions.length} câu từ ${WORD_FILES.map((f) => path.relative(__dirname, f)).join(' + ')} (${Object.entries(byT).map(([t, a]) => `${t} ${a.length}`).join(' · ')})`);
   return WORDQ;
 }
@@ -249,7 +263,7 @@ function startEnd() {
 }
 // Khung Word / Start or End: nhanh nhất +10, hạng 2 +5, hạng 3 +3, những người đúng sau đó +1. Khung khác: 10, 8, 6, 4… tối thiểu 3.
 const RANK_PTS = [10, 5, 3];
-const ptsFor = (seg, rank) => (['word', 'startend', 'fillin', 'listenmean', 'errhunt', 'crossword', 'dictate', 'speedread', 'emoji', 'irrfill', 'irrfind', 'oneletter', 'flag'].includes(seg) ? RANK_PTS[rank] ?? 1 : Math.max(3, 10 - 2 * rank));
+const ptsFor = (seg, rank) => ([...ZH_SEGS, 'word', 'startend', 'fillin', 'listenmean', 'errhunt', 'crossword', 'dictate', 'speedread', 'emoji', 'irrfill', 'irrfind', 'oneletter', 'flag'].includes(seg) ? RANK_PTS[rank] ?? 1 : Math.max(3, 10 - 2 * rank));
 
 // Săn từ: bảng dựng lúc chơi bằng san-tu.js (không còn file ma trận dựng sẵn). HUNT_PTS = điểm cho mỗi chỗ một từ nằm trên bảng;
 // HUNT_HINT_SEC = sau ngần ấy giây của lượt mà chưa ai tìm được từ nào thì một từ nhấp nháy gợi ý.
@@ -1179,7 +1193,7 @@ function publicState() {
         votes: rev ? round.votes : null,
         m: rev || round.rev ? round.word.m : null,
         // khung Word: đáp án hiện A–D; wq.t = w2m | m2w | syn | ant; ansAudio = phát âm đáp án (khi công bố)
-        ...(round.wq && { wq: round.wq, ansAudio: rev && ['m2w', 'syn', 'ant', 'fill'].includes(round.wq.t) ? audioUrl(round.options[round.answerIdx]) : null }),
+        ...(round.wq && { wq: round.wq, ansAudio: rev && ['m2w', 'syn', 'ant', 'fill', 'zhnghe'].includes(round.wq.t) ? audioUrl(round.options[round.answerIdx]) : rev && round.wq.t === 'py' ? audioUrl(round.word.w) : null }),
         ...(round.fill && { fill: { s: round.fill.s, ...(rev && fillReveal()) } }), // lời giải chỉ gửi khi công bố
         ...(round.lm && { lm: { slots: lmSlots(rev) } }),
         // Tìm bất quy tắc: dạng quá khứ của cả 4 từ, bộ ba và nghĩa của từ bất quy tắc chỉ gửi khi công bố
@@ -1260,6 +1274,17 @@ function publicState() {
     }
     if (round.mode === 'startend') {
       s.q = { mode: 'startend', k: round.pat.k, s: round.pat.s, n: 5, examples: rev ? round.pat.examples.slice(0, 8) : null };
+      s.winners = round.winners.length;
+      s.prev = prev;
+      s.board = gameBoard();
+      s.feed = round.feed.slice(-12);
+      return s;
+    }
+    if (round.mode === 'zhtype') {
+      // Khung gõ tiếng Trung: lúc hỏi chỉ gửi phần đề (chữ Hán / pinyin / nghĩa tuỳ khung), đáp án đủ gửi khi công bố
+      const Z = round.zh, x = Z.x;
+      s.q = { mode: 'zhtype', kind: Z.kind, n: [...x.w].length, slots: zhSlots(rev), audio: audioUrl(x.w), pos: x.pos || '',
+        hz: Z.kind !== 'hanzi' || rev ? x.w : null, py: Z.kind !== 'pinyin' || rev ? x.r : null, m: Z.kind !== 'nghia' || rev ? x.m : null, vi: rev ? x.vi : null };
       s.winners = round.winners.length;
       s.prev = prev;
       s.board = gameBoard();
@@ -1439,7 +1464,7 @@ function setPhase(p, sec) {
 // FINISH_GRACE giây cho màn chuyển (round.finGrace; bots.js / sim.js chờ hết rồi mới gõ). Giải ô chữ: về đích = hàng cuối, hoặc vòng
 // đoán từ khoá cuối nếu có (từ khoá lúc đó +100). Màn chuyển chạy một lần mỗi lượt (game.finShown), "Đổi từ khác" không chạy lại.
 // Gắn ở setPhase('question') ngay sau khi câu mới vừa dựng xong (round.fin chưa đặt), trước push() / bot / mô phỏng.
-const FINISH_SEGS = new Set(['emoji', 'flag', 'irrfill', 'scramble', 'startend', 'irrfind', 'listenmean', 'hunt', 'haitu', 'fillin', 'errhunt', 'speedread', 'dictate', 'crossword']);
+const FINISH_SEGS = new Set([...ZH_SEGS, 'emoji', 'flag', 'irrfill', 'scramble', 'startend', 'irrfind', 'listenmean', 'hunt', 'haitu', 'fillin', 'errhunt', 'speedread', 'dictate', 'crossword']);
 const FINISH_MULT = 2, FINISH_GRACE = 4;
 function markFinish() {
   if (!round || !game || round.fin !== undefined || !FINISH_SEGS.has(game.seg) || CFG.style !== 'program') return;
@@ -1557,11 +1582,14 @@ function startWordQuestion() {
   game.qNo++;
   questionsTotal++;
   // m2w: đề là nghĩa tiếng Việt (round.rev như khung "Chọn từ tiếng Anh"); w2m/syn/ant: đề là từ tiếng Anh
+  // Bản Hanzii: py = chữ Hán → chọn pinyin đúng (không hiện pinyin lúc hỏi); w2m / m2w hiện pinyin của chữ Hán
   const word =
-    q.t === 'm2w' ? { w: q.a, m: q.q, r: '', pos: W.pos.get(q.a) || '' }
-    : q.t === 'w2m' ? { w: q.q, m: q.a, r: '', pos: W.pos.get(q.q) || '' }
+    q.t === 'py' ? { w: q.q, m: W.list.find((x) => x.w === q.q)?.vi?.[0] || '', r: '', pos: W.pos.get(q.q) || '', py: q.a }
+    : q.t === 'm2w' ? { w: q.a, m: q.q, r: W.py.get(q.a) || '', pos: W.pos.get(q.a) || '' }
+    : q.t === 'w2m' ? { w: q.q, m: q.a, r: W.py.get(q.q) || '', pos: W.pos.get(q.q) || '' }
     : { w: q.q, m: `${q.a} (${q.t === 'syn' ? 'đồng nghĩa' : 'trái nghĩa'})`, r: '', pos: '' };
-  const cap = (s) => (q.t === 'w2m' ? s.charAt(0).toUpperCase() + s.slice(1) : s); // đáp án tiếng Việt viết hoa chữ đầu như các khung khác
+  const cap = (s) => (q.t === 'w2m' ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  if (q.t === 'py') word.py = q.a; // đáp án tiếng Việt viết hoa chữ đầu như các khung khác
   const options = shuffle([q.a, ...q.d]).map(cap);
   round = { word, sec: CFG.roundSec, winners: [], realWinners: 0, answered: new Set(), feed: [], lastHint: 0, mode: 'mcq',
     options, answerIdx: options.indexOf(cap(q.a)), votes: [0, 0, 0, 0], rev: q.t === 'm2w', listen: false, wq: { t: q.t }, secret: cap(q.a),
@@ -2012,7 +2040,51 @@ function startListenMeanQuestion() {
   botsAsk(round);
 }
 
+// ---------- Khung tiếng Trung (bản Hanzii) ----------
+// Gõ pinyin / Viết chữ Hán / Đoán nghĩa: round.word.w = đáp án người xem gõ (bot và khán giả ảo gõ đúng chuỗi này), round.zh.x = từ trong kho.
+function startZhQuestion() {
+  const seg = game.seg, S = SEGMENTS[seg], kind = seg.slice(2);
+  const x = pickWord(kind === 'hanzi' ? (y) => [...y.w].length <= 4 : null);
+  game.qNo++;
+  questionsTotal++;
+  const ans = kind === 'pinyin' ? zh.toneless(x.r) : kind === 'hanzi' ? x.w : x.m;
+  round = { word: { w: ans, m: x.m, r: x.r, pos: x.pos || '' }, sec: S.sec, winners: [], realWinners: 0, answered: new Set(), feed: [], lastHint: 0,
+    mode: 'zhtype', zh: { kind, x }, demo: ans };
+  setPhase('question', S.sec);
+  push();
+  sim?.onQuestion(round);
+  botsAsk(round);
+}
+// Nghe chọn chữ: phát âm, 4 chữ Hán cùng số chữ, không đồng âm (bỏ dấu thanh) với đáp án
+function startZhNgheQuestion() {
+  const x = pickWord(), S = SEGMENTS.zhnghe, n = [...x.w].length, tl = zh.toneless(x.r);
+  const ok = (y) => y.w !== x.w && zh.toneless(y.r) !== tl;
+  const others = [];
+  for (const src of [shuffle(BANK_ALL.filter((y) => ok(y) && [...y.w].length === n)), shuffle(BANK_ALL.filter(ok))])
+    for (const y of src) if (others.length < 3 && !others.includes(y.w)) others.push(y.w);
+  const options = shuffle([x.w, ...others]);
+  game.qNo++;
+  questionsTotal++;
+  round = { word: { w: x.w, m: x.m, r: x.r, pos: x.pos || '' }, sec: S.sec, winners: [], realWinners: 0, answered: new Set(), feed: [], lastHint: 0, mode: 'mcq',
+    options, answerIdx: options.indexOf(x.w), votes: [0, 0, 0, 0], rev: false, listen: true, wq: { t: 'zhnghe' }, secret: x.w };
+  setPhase('question', S.sec);
+  push();
+  sim?.onQuestion(round);
+  botsAsk(round);
+}
+// Ô gợi ý của khung gõ (định dạng như Đoán emoji: mảng từ, mỗi từ là mảng ô { ch, kind }): 35% thời gian mở chữ đầu, 70% mở thêm
+function zhSlots(rev) {
+  const Z = round.zh, x = Z.x, lv = rev ? 3 : hintLevel();
+  const open = (words, k) => words.map((w) => [...w].map((ch, i) => (rev ? { ch, kind: 'full' } : i < k ? { ch, kind: 'cho' } : { ch: '', kind: 'empty' })));
+  if (Z.kind === 'pinyin') return rev ? open(zh.syllables(x.r), 9) : open(zh.syllables(x.r).map(zh.toneless), lv >= 2 ? 2 : lv);
+  if (Z.kind === 'hanzi') return [[...x.w].map((ch, i) => (rev || (lv >= 2 && i === 0 && x.w.length > 1) ? { ch, kind: rev ? 'full' : 'cho' } : { ch: '', kind: 'empty' }))];
+  const words = x.m.split(/\s+/);
+  return rev ? open(words, 99) : open(words, lv >= 2 ? 2 : lv);
+}
+
 function startQuestion(replace = false) {
+  if (game.seg === 'zhpinyin' || game.seg === 'zhhanzi' || game.seg === 'zhnghia') return startZhQuestion();
+  if (game.seg === 'zhnghe') return startZhNgheQuestion();
   if (game.seg === 'word') return startWordQuestion();
   if (game.seg === 'startend') return startEndQuestion();
   if (game.seg === 'hunt') return startHuntQuestion(replace);
@@ -2174,6 +2246,13 @@ function tick() {
     }
   }
   if (phase === 'question' && round.mode === 'flag' && flagTick()) push();
+  if (phase === 'question' && round.mode === 'zhtype') {
+    const lv = hintLevel();
+    if (lv !== round.lastHint) {
+      round.lastHint = lv;
+      push();
+    }
+  }
   if (phase === 'question' && (round.mode === 'type' || round.mode === 'scramble' || round.mode === 'emoji' || round.mode === 'irrfill' || round.mode === 'oneletter')) {
     const lv = hintLevel();
     if (lv !== round.lastHint) {
@@ -2307,6 +2386,20 @@ function onChat(user, text) {
         item.text = '✓ đúng';
       } else if (/^[a-z]+$/.test(t) && Math.abs(t.length - w.length) <= 2) {
         item.choice = t;
+        logFeed(item);
+        round.feed.push(item);
+        if (round.feed.length > 40) round.feed.splice(0, round.feed.length - 40);
+        broadcast({ type: 'feed', feed: round.feed.slice(-12) });
+        return;
+      }
+    } else if (round.mode === 'zhtype') {
+      // Khung gõ tiếng Trung (zh.js): đúng thì KHÔNG hiện chữ lên màn (không để người sau chép); 'try' = đoán sai rõ ràng (hiện ✗, gõ lại được)
+      const c = zh.check(round.zh.kind, msg, round.zh.x);
+      if (c === 'ok') {
+        byHangul = true;
+        item.text = '✓ đúng';
+      } else if (c === 'try') {
+        item.choice = msg.trim().slice(0, 24);
         logFeed(item);
         round.feed.push(item);
         if (round.feed.length > 40) round.feed.splice(0, round.feed.length - 40);
@@ -2582,7 +2675,7 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify(skin.build(want != null ? want : SKIN)));
   }
   if (url.pathname === '/api/tts') return tts.handle(req, res, url);
-  if (url.pathname === '/api/say') return enAudio.handle(req, res, url);
+  if (url.pathname === '/api/say') return zh.isHan(url.searchParams.get('w')) ? zhAudio.handle(req, res, url) : enAudio.handle(req, res, url);
   if (url.pathname === '/gifts') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(require('./sim').GIFTS.map(([name, diamonds]) => ({ name, diamonds }))));

@@ -4,7 +4,7 @@
 #                           để TikTok LIVE Studio chụp; bấm Go LIVE trong LIVE Studio. Chỉ cần TIKTOK_USER trong .env.
 #   ./go_live.sh studio --sim → như trên nhưng khán giả ảo, để canh khung trong LIVE Studio trước
 #   Kênh theo mức điểm (game của kênh nào): KENH trong .env hoặc thêm tên kênh sau lệnh, vd ./go_live.sh studio 450-650
-#     duoi450 (mặc định) · 450-650 · 650-800 · tren800 — giống npm run demo:<kênh>
+#     hsk12 (mặc định; bản Hanzii mới có kênh này) — giống npm run demo:hsk12
 #   Giao diện của kênh: đổi trên màn điều khiển (ô "Giao diện kênh", lưu riêng cho server này), hoặc đặt trước lệnh: SKIN=bien ./go_live.sh studio
 #     (troi = Bầu trời, bien = Đại dương, không đặt = giao diện thường). Live nhiều kênh thì đừng ghi SKIN vào .env: data/live2.sh cũng đọc .env.
 #   ./go_live.sh          → phát thẳng bằng OBS (cần .env có TIKTOK_USER, TIKTOK_RTMP_URL, TIKTOK_STREAM_KEY)
@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 [[ -f .env ]] && { set -a; source .env; set +a; }
 OBS_DIR="$HOME/Library/Application Support/obs-studio"
-OBS_NAME=MigiiToeicLive
+OBS_NAME=HanziiLive
 LOG=data/server.log
 PIDFILE=data/server.pid
 PORT="${PORT:-8788}"            # 8788: không đụng bản Jaemy (8787) nếu chạy chung máy
@@ -28,11 +28,8 @@ GAME_PROFILE="$PWD/data/chrome-game"
 # Game của từng kênh (giữ giống các lệnh demo:<kênh> trong package.json)
 kenh_args() {
   case "$1" in
-    duoi450) echo "--program-order word,emoji,irrfill,scramble,startend,flag,irrfind,bricky,haitu,listenmean,oneletter,hunt,chain --word-file data/word-300.json,data/word-400.json --seg-total word=20,emoji=20,flag=20,irrfill=16,scramble=20,irrfind=16,bricky=8,haitu=6,listenmean=16,oneletter=20" ;;
-    450-650) echo "--program-order word,scramble,fillin,listenmean,errhunt,crossword --seg-total word=20,fillin=10 --level mid --word-file data/word-500.json,data/word-600.json --err-file data/san-loi-600.json --cross-file data/o-chu-600.json" ;;
-    650-800) echo "--program-order word,speedread,dictate --word-file data/word-700.json --read-file data/doc-nhanh-700.json --dict-file data/nghe-chep-700.json" ;;
-    tren800) echo "--program-order word,speedread --word-file data/word-800.json,data/word-900.json --read-file data/doc-nhanh-800.json" ;;
-    *) echo "Kênh không hợp lệ: '$1' (chọn duoi450 · 450-650 · 650-800 · tren800)" >&2; exit 1 ;;
+    hsk12) echo "--program-order word,zhpinyin,zhnghe,zhnghia,zhhanzi --level mid --word-file data/zh/word-hsk1.json,data/zh/word-hsk2.json" ;;
+    *) echo "Kênh không hợp lệ: '$1' (chọn hsk12)" >&2; exit 1 ;;
   esac
 }
 # Đọc tham số sau lệnh chính: --sim và tên kênh, theo thứ tự nào cũng được
@@ -44,7 +41,7 @@ for a in "$@"; do
     *) KENH="$a" ;;
   esac
 done
-KENH="${KENH:-duoi450}"
+KENH="${KENH:-hsk12}"
 GAME_STR="$(kenh_args "$KENH")" # set -e: tên kênh sai thì dừng ngay ở đây
 read -r -a GAME_ARGS <<< "$GAME_STR"
 
@@ -149,7 +146,7 @@ if [[ "${1:-}" == "studio" ]]; then
   fi
   # Màn điều khiển mở bằng trình duyệt thường của bro (KHÔNG đưa lên sóng)
   open "http://localhost:$PORT/control"
-  echo "Cửa sổ game đã mở (tiêu đề 'Đố từ vựng TOEIC · Migii'). Màn điều khiển: http://localhost:$PORT/control"
+  echo "Cửa sổ game đã mở (tiêu đề 'Đố từ vựng tiếng Trung · Hanzii'). Màn điều khiển: http://localhost:$PORT/control"
   grep -m1 "control?key=" "$LOG" | sed 's/^ *//' || true
   echo "Log: $LOG"
   echo "Trong LIVE Studio: thêm nguồn chụp cửa sổ đó → bấm Go LIVE. Kết thúc: ./go_live.sh stop"

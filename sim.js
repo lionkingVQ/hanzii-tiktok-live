@@ -19,6 +19,7 @@ const pickGift = () => {
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
+const zhDecoy = (r, y) => (r.zh?.kind === 'pinyin' ? require('./zh').toneless(y.r) : r.zh?.kind === 'nghia' ? y.m : y.w); // bản Hanzii
 exports.start = ({ onChat, onGift, onJoin, bank }) => {
   const crowd = NAMES.map((name, i) => ({ uid: `sim:${i}`, name, avatar: '', skill: rand(0.15, 0.7) }));
   const timers = [];
@@ -188,7 +189,7 @@ const later = (sec, fn) => timers.push(setTimeout(fn, (sec + finG) * 1000));
           later(g + at, () => onChat(u, w));
         } else if (Math.random() < 0.5) {
           // Thêm bớt 1 chữ: người chưa giỏi hay gõ lại nguyên chữ trên màn (hiện ✗ chưa đúng)
-          later(g + rand(2, roundSec * 0.9), () => onChat(u, round.one && Math.random() < 0.5 ? round.one.q.s : pick(bank()).w));
+          later(g + rand(2, roundSec * 0.9), () => onChat(u, round.one && Math.random() < 0.5 ? round.one.q.s : zhDecoy(round, pick(bank()))));
         }
         if (Math.random() < 0.12) later(rand(1, roundSec), () => onChat(u, pick(CHATTER)));
       }

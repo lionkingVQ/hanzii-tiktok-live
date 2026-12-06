@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Đố từ vựng TOEIC · Migii</title>
+<title>Đố từ vựng tiếng Trung · Hanzii</title>
 <!-- "Thêm vào Màn hình chính" trên điện thoại → mở toàn màn hình, không thanh địa chỉ (live chia sẻ màn hình) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Đố từ TOEIC">
+<meta name="apple-mobile-web-app-title" content="Đố từ tiếng Trung">
 <meta name="theme-color" content="#edf3f1">
 <!-- Giao diện sáng theo design system (public/theme-light.css); không còn bản tối -->
 <meta name="color-scheme" content="light">
@@ -86,7 +86,7 @@
   #rank .ri .x2 { font-size: 13px; padding: 1px 4px; }
   .desk .mdl { position: absolute; top: -4px; left: 0; font-size: 34px; z-index: 3; }
 
-  /* ===== LỚP HỌC: bảng đen + Ninja Migii + bàn học sinh ===== */
+  /* ===== LỚP HỌC: bảng đen + Panda Hanzii + bàn học sinh ===== */
   .wrap.room { padding-top: 222px; }
   .wrap.room .panels, .wrap.room .footer, .wrap.room .prev { display: none; }
   .wrap.room .bb { position: relative; background: radial-gradient(120% 90% at 30% 20%, #2f6b52, #1d4636 70%); border: 16px solid #8a5a2b;
@@ -193,6 +193,12 @@
      Số đếm lớn 3-2-1 nằm đúng chỗ emoji nên bỏ ở khung này (vẫn còn lửa ở đồng hồ và viền đỏ). */
   #stage .q.emo { font-size: 180px; line-height: 1.2; letter-spacing: 14px; padding-left: 14px; text-shadow: none; white-space: nowrap; }
   #stage .slots.emo { column-gap: 36px; row-gap: 14px; }
+  /* Bản Hanzii: chữ Hán dùng font hệ thống có nét Giản thể (máy live Mac: PingFang SC; Windows: Microsoft YaHei) */
+  .zh, #stage .q.zh, #stage .opt .t.zh, #stage .slots.zh .slot { font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif !important; }
+  #stage .q.zh.zhbig { font-size: 220px; line-height: 1.1; letter-spacing: 6px; font-weight: 600; }
+  #stage .q.zh.zhbig.n3 { font-size: 180px; } #stage .q.zh.zhbig.n4 { font-size: 150px; }
+  #stage .opt .t.zh { font-size: 64px; line-height: 1.1; }
+  #stage .py { color: var(--green); font-weight: 700; letter-spacing: 1px; }
   #stage .slots.emo .wd { display: flex; flex-wrap: nowrap; gap: 20px; }
   #stage .slots.emo.many .wd { gap: 14px; }
   #stage .slots.emo.xmany .wd { gap: 8px; }
@@ -357,7 +363,7 @@
   #stage .frt.bg .ft.pk .fv, #stage .frt.bg .ft.pk .fe { background: transparent; }
   html[data-theme="light"] #stage.fire .frt.bg .ft.pk .fv, html[data-theme="light"] #stage.fire .frt.bg .ft.pk .fe { background: transparent; }
   /* Công bố Hái từ (người dùng 20/11/2026): ẩn hết lưới, dòng chữ, đồng hồ và hai bảng dưới; các từ chưa ai hái hiện thành flash card lớn
-     lần lượt chạy từ phải vào giữa màn, dừng cho Ninja đọc, rồi trôi sang trái (.ftk = sân khấu thẻ, .fcard = một thẻ). */
+     lần lượt chạy từ phải vào giữa màn, dừng cho Panda đọc, rồi trôi sang trái (.ftk = sân khấu thẻ, .fcard = một thẻ). */
   #stage .frt .ftk { display: none; position: relative; height: 1040px; overflow: hidden; }
   #stage .frt.rev .fg { display: none; }
   #stage .frt.rev .ftk { display: block; }
@@ -858,7 +864,7 @@
   #tapsound { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; background: rgba(0,0,0,.6);
               font: 800 22px 'Be Vietnam Pro', system-ui; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #tapsound span { background: #f7a033; padding: 16px 26px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-  /* Lời đáp của AI "Ninja Migii" — nằm trên mép dưới 2 bảng, trên mọi màn */
+  /* Lời đáp của AI "Panda Hanzii" — nằm trên mép dưới 2 bảng, trên mọi màn */
   #aibox { position: absolute; left: 56px; right: 56px; top: 1468px; z-index: 6; display: flex; gap: 18px; align-items: flex-start;
            padding: 18px 24px; border-radius: 30px; background: #fff; color: var(--bg2); box-shadow: 0 14px 34px rgba(0,0,0,.45);
            opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .3s, transform .35s cubic-bezier(.2,1.4,.4,1); pointer-events: none; }
@@ -897,20 +903,20 @@
 <div id="stage">
   <div class="site">
     <img class="ic" src="img/appicon.png" alt="">
-    <div class="nm"><b>Migii TOEIC</b><span>Luyện thi TOEIC trên điện thoại</span></div>
+    <div class="nm"><b>Hanzii</b><span>Từ điển & học tiếng Trung</span></div>
     <div class="dl">Tải app <img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div>
   </div>
   <div id="ets">TOEIC® là thương hiệu đã đăng ký của ETS; sản phẩm này không được ETS xác nhận hay phê duyệt.</div>
   <div id="toasts"></div>
   <div id="thanks"><div class="av"></div><div class="tx"><div class="t1"></div><div class="t2"></div></div><div class="ic"></div></div>
   <div id="outro">
-    <h1>Cảm ơn mọi người<br>đã chơi cùng <span style="white-space:nowrap"><span>Migii TOEIC</span>!&nbsp;💖</span></h1>
+    <h1>Cảm ơn mọi người<br>đã chơi cùng <span style="white-space:nowrap"><span>Hanzii</span>!&nbsp;💖</span></h1>
     <div class="lead">Phiên live hôm nay đến đây là hết rồi</div>
     <div class="podium" id="podium"></div>
     <div class="gift-box" id="giftbox"><h3>🌹 Cảm ơn những bạn đã tặng quà</h3><div class="gift-list" id="giftlist"></div></div>
     <div class="stats" id="ostats"></div>
     <div class="next" id="onext"></div>
-    <div class="cta">Ôn lại các từ hôm nay trong app <b>Migii TOEIC</b> · Follow kênh để không lỡ phiên sau</div>
+    <div class="cta">Ôn lại các từ hôm nay trong app <b>Hanzii</b> · Follow kênh để không lỡ phiên sau</div>
   </div>
   <div id="mega"><div><div class="ic"></div><div class="t1"></div><div class="t2"></div></div></div>
   <div class="livedot" id="livedot">○ offline</div>
@@ -921,22 +927,22 @@
   <div id="embers"></div>
   <div id="boost"><div class="bn"></div><div class="bt">TĂNG TỐC</div><div class="bs">Ván cuối · từ <b>5 chữ</b> · đổi <b>1 hoặc 2 chữ</b></div></div>
   <div id="moment"></div>
-  <div id="aibox"><img src="img/ninja.png" alt=""><div class="tx"><div class="q"></div><div class="a"></div></div></div>
+  <div id="aibox"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="tx"><div class="q"></div><div class="a"></div></div></div>
   <div class="pausechip" id="pausechip">⏸ Tạm dừng một chút</div>
-  <!-- Màn chuẩn bị vào chơi: bố cục theo Figma "Migii-Toeic" node 46:12 (12/11/2026) — tên game, Ninja + vòng đếm ngược,
+  <!-- Màn chuẩn bị vào chơi: bố cục theo Figma "Migii-Toeic" node 46:12 (12/11/2026) — tên game, Panda + vòng đếm ngược,
        bảng vàng, luật chơi, thẻ tải app. Nhãn lượt, nhãn Giờ học/giải trí, dãy game vẫn giữ trong DOM (theme-light.css ẩn) -->
   <div class="scr" id="breakScr">
     <div class="tag" id="bTag">Lượt 1</div>
-    <h1>Đố từ vựng <span>TOEIC</span></h1>
+    <h1>Đố từ vựng <span>HSK</span></h1>
     <div class="kindtag" id="bKind"></div>
-    <div class="bhero"><img class="hero" src="img/ninja-hero.png" alt="">
+    <div class="bhero"><img class="hero" src="img/panda-chao.png" alt="">
       <div class="bcd"><div class="count" id="bCount"><b data-countdown>20</b></div><div class="count-sub" id="bSub">giây nữa bắt đầu</div></div></div>
     <div class="gold" id="bGold"><h3>🏅 Bảng vàng hôm nay</h3><div id="bBoard"></div></div>
     <div class="rules" id="bRules"></div>
     <div class="lineup" id="bLineup"></div>
     <div class="appcard">
       <img class="ic" src="img/appicon.png" alt="">
-      <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Migii TOEIC</b><em>:</em> Luyện thi TOEIC trên điện thoại</div>
+      <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Hanzii</b><em>:</em> Từ điển & học tiếng Trung</div>
         <div class="badges"><img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div></div>
       <div class="qr"><img src="img/qr-app.svg" alt="" onerror="this.parentNode.style.display='none'">Quét để tải</div>
     </div>
@@ -949,7 +955,7 @@
     <div class="awards" id="pAwards"></div>
     <div class="appcard">
       <img class="ic" src="img/appicon.png" alt="">
-      <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Migii TOEIC</b><em>:</em> Luyện thi TOEIC trên điện thoại</div>
+      <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Hanzii</b><em>:</em> Từ điển & học tiếng Trung</div>
         <div class="badges"><img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div></div>
       <div class="qr"><img src="img/qr-app.svg" alt="" onerror="this.parentNode.style.display='none'">Quét để tải</div>
     </div>
@@ -983,7 +989,7 @@
     <div id="lessonbox"><div class="mean" id="lMean"></div><div class="ex" id="lEx"></div><div class="done" id="lDone"></div></div>
     <div class="howto" id="howto"></div>
     </div>
-    <div id="teacher"><img src="img/ninja.png" alt=""><div class="bubble" id="tBubble"></div></div>
+    <div id="teacher"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="bubble" id="tBubble"></div></div>
     <div id="room"></div>
     <div id="hall" hidden></div>
     <div id="rank"><h3>🏆 Xếp hạng</h3><div id="rankL"></div></div>
@@ -1001,7 +1007,7 @@
     <div id="fillx"></div>
     <div class="footer">
       <span>🎁 Tặng quà: <b>+điểm & x2 cho 3 câu</b></span>
-      <span class="brand">Ôn từ trong app <b>Migii TOEIC</b> 📲</span>
+      <span class="brand">Ôn từ trong app <b>Hanzii</b> 📲</span>
     </div>
   </div>
 </div>
@@ -1041,11 +1047,11 @@ function applySkin(id) {
   }).catch(() => { if (ver === applySkin.v) skinNow = null; }); // lỗi mạng: lần state sau thử lại
 }
 if (SKIN_FIXED != null) applySkin(SKIN_FIXED);
-// Chuyển cảnh riêng của bộ giao diện (skins/*.js: lớp .skintr chạy khi có class .go; skinTr = { swap, total } ms). Khác Ninja lướt qua thường ngày:
+// Chuyển cảnh riêng của bộ giao diện (skins/*.js: lớp .skintr chạy khi có class .go; skinTr = { swap, total } ms). Khác Panda lướt qua thường ngày:
 // màn CŨ đứng nguyên tới lúc lớp phủ che kín (swap) rồi mới dựng màn mới, nên render() bị hoãn trong khoảng đó. state vẫn cập nhật,
 // hết hoãn thì dựng theo state mới nhất. Trả về true = render() dừng lại, chưa dựng.
 let skinTr = null, skinFin = null;
-// Màn chuyển sang VỀ ĐÍCH riêng của bộ giao diện (skins/*.js: lớp .skinfin, skinFin = { swap, total } ms), thay #boost (tia sáng xoay + Ninja đỏ).
+// Màn chuyển sang VỀ ĐÍCH riêng của bộ giao diện (skins/*.js: lớp .skinfin, skinFin = { swap, total } ms), thay #boost (tia sáng xoay + Panda đỏ).
 // Cùng cách với skinHold: màn chơi đang hiện đứng yên tới lúc lớp phủ che kín rồi mới dựng câu về đích; boostFx của từng game chỉ điền chữ.
 // Màn chơi có giao diện lửa "về đích" không (chỉ trong lúc hỏi và công bố):
 //   ván tăng tốc Thế chữ, bảng cuối Bricky, câu đỏ Thêm bớt 1 chữ; Word: câu cuối = chặng về đích; chặng về đích dùng chung (server.js markFinish).
@@ -1257,11 +1263,16 @@ const avatar = (p) => p.avatar ? `<div class="av" style="background-image:url('$
 const isClass = (s) => (s.seg ? s.seg.id === 'class' : s.cfg.style === 'class');
 const SEG_RULES = {
   quiz: null, class: null,
+  // ---- Bản Hanzii ----
+  zhpinyin: [`🔤 Hiện <b>chữ Hán</b> kèm nghĩa · gõ <b>pinyin</b> vào bình luận`, `✅ Không cần dấu thanh: <b>xuexi</b> = <b>xué xí</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được · chữ cái gợi ý mở dần`],
+  zhhanzi: [`✍️ Cho <b>nghĩa + pinyin</b> · gõ <b>chữ Hán</b> vào bình luận`, `⌨️ Bật <b>bàn phím tiếng Trung</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
+  zhnghia: [`💬 Hiện <b>chữ Hán</b> · gõ <b>nghĩa tiếng Việt</b>`, `✅ Có dấu hay <b>không dấu</b> đều được · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
+  zhnghe: [`🎧 Panda <b>đọc một từ</b>, không hiện chữ — nghe thật kỹ`, `💬 Gõ <b>A, B, C</b> hoặc <b>D</b> chọn <b>chữ Hán</b> đúng · nhanh nhất <b>+10</b>`, `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`],
   scramble: [`🧩 Các <b>chữ cái bị xáo trộn</b>, ghép lại thành từ`, `💬 Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
   reverse: [`🔁 Hiện <b>nghĩa tiếng Việt</b>, chọn đúng <b>từ tiếng Anh</b>`, `💬 Gõ số <b>1, 2, 3 hoặc 4</b> · nhanh nhất <b>+10</b>`, `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`],
-  listen: [`🎧 Ninja <b>đọc từ tiếng Anh</b>, không hiện chữ — nghe thật kỹ`, `💬 Gõ số <b>1–4</b> chọn nghĩa đúng · nhanh nhất <b>+10</b>`, `🔁 Mỗi câu Ninja đọc <b>2 lần</b>`],
+  listen: [`🎧 Panda <b>đọc từ tiếng Anh</b>, không hiện chữ — nghe thật kỹ`, `💬 Gõ số <b>1–4</b> chọn nghĩa đúng · nhanh nhất <b>+10</b>`, `🔁 Mỗi câu Panda đọc <b>2 lần</b>`],
   team: [`🥊 Gõ <b>tên đội</b> vào bình luận để vào đội`, `💬 Trả lời đúng (số <b>1–4</b>) = <b>kéo điểm cho đội</b>`, `🎁 Tặng quà: đội được <b>+10 đến +100</b> điểm`, `🏆 Đội thắng: <b>cả đội +10</b> bảng vàng`],
-  type: [`🎧 Nghe Ninja đọc + nhìn <b>nghĩa tiếng Việt</b>`, `✍️ Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔤 Gợi ý mở dần <b>c _ _ _ _ _ t</b> · phải đúng chính tả`],
+  type: [`🎧 Nghe Panda đọc + nhìn <b>nghĩa tiếng Việt</b>`, `✍️ Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔤 Gợi ý mở dần <b>c _ _ _ _ _ t</b> · phải đúng chính tả`],
   // chữ theo Figma node 46:12 (12/11/2026)
   word: [`🛩️ Mỗi người một <b>phi cơ</b> · gõ <b>A, B, C</b> hoặc <b>D</b>, đúng thì <b>tăng tốc</b>`, `⚡ Đúng nhanh nhất <b>+10 km/h</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`, `💥 Sai hoặc bỏ câu: <b>hỏng động cơ</b> · câu cuối <b>về đích</b>`],
   hunt: [`🔎 Bảng chữ <b>16×16</b>: tìm từ theo hàng <b>ngang →</b> hoặc cột <b>dọc ↓</b>`, `💬 Gõ từ vào bình luận · ai gõ <b>trước</b> được <b>+2</b> mỗi từ`, `💥 Hết <b>30 giây</b> từ đã tìm <b>nổ</b>, chữ rơi xuống cho lượt mới`, `✨ Mỗi từ <b>+1 mana</b> · đủ <b>10 / 20 / 30</b>: tên lửa, bom, nổ bàn cờ`],
@@ -1293,7 +1304,7 @@ function ruleRow(x) {
 function renderBreak(s) {
   const cls = isClass(s), nx = s.next || s.seg;
   const prog = !!s.program;
-  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? 'Lớp học <span>TOEIC</span>' : 'Đố từ vựng <span>TOEIC</span>';
+  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? 'Lớp học <span>HSK</span>' : 'Đố từ vựng <span>HSK</span>';
   $('bTag').textContent = cls ? `Buổi học ${s.nextGame}` : `Lượt ${s.nextGame}`;
   $('bKind').textContent = prog && nx ? (nx.kind === 'học' ? '📚 Giờ học' : '🎉 Giờ giải trí') : '';
   $('bLineup').innerHTML = prog ? s.program.map((x) => `<span class="${x.id === nx.id ? 'now' : ''}">${x.icon} ${esc(x.name)}</span>`).join('') : '';
@@ -1307,9 +1318,9 @@ function renderBreak(s) {
   } else if (cls) {
     $('bRules').innerHTML = [
       `🙋 <b>Bình luận</b> để vào lớp — có chỗ ngồi riêng`,
-      `📖 Ninja Migii dạy <b>3 từ mới</b> → kiểm tra ngay`,
+      `📖 Panda Hanzii dạy <b>3 từ mới</b> → kiểm tra ngay`,
       `💬 Gõ số <b>1–4</b> chọn nghĩa · đúng nhanh <b>+10</b>`,
-      `⭐ Được Ninja <b>gọi tên</b> mà đúng: <b>+5</b>`,
+      `⭐ Được Panda <b>gọi tên</b> mà đúng: <b>+5</b>`,
       `🏆 Hết buổi: <b>vinh danh Top 3</b> học sinh giỏi`,
     ].map(ruleRow).join('');
   } else $('bRules').innerHTML = [
@@ -1391,7 +1402,7 @@ function renderPodium(s, entering) {
     scr.classList.toggle('dense', lines.length > 1); // hai dòng phụ: ẩn dòng "lượt sau sắp bắt đầu" cho vừa vùng an toàn
   }
   if (entering) {
-    // Ninja đang lướt qua (dashFx) thì chờ lớp trắng tan rồi mới mở thẻ. Thứ tự mở: hạng 3 → hạng 2 → quán quân (theme-light.css)
+    // Panda đang lướt qua (dashFx) thì chờ lớp trắng tan rồi mới mở thẻ. Thứ tự mở: hạng 3 → hạng 2 → quán quân (theme-light.css)
     const t0 = $('dash').classList.contains('on') ? 1450 : 0;
     scr.style.setProperty('--t0', t0 + 'ms');
     [['.c3', 800], ['.c2', 1100], ['.c1', 1650]].forEach(([c, d]) => { const b = scr.querySelector(`.pcard${c} .a b`); if (b) countUp(b, +b.dataset.n, t0 + d); });
@@ -1405,13 +1416,13 @@ function renderPodium(s, entering) {
   }
 }
 
-// Đổi màn (chờ ↔ chơi ↔ vinh danh ↔ màn cuối): Ninja lướt qua giữa màn (img/ninja-dash.gif, 12 khung, 1,92 giây).
+// Đổi màn (chờ ↔ chơi ↔ vinh danh ↔ màn cuối): Panda lướt qua giữa màn (img/ninja-dash.gif, 12 khung, 1,92 giây).
 // Không chạy giữa các câu trong cùng một game (sẽ che câu hỏi). Đổi src kèm số đếm để GIF chạy lại từ khung đầu.
 function dashFx(screen) {
   const prev = dashFx.screen;
   dashFx.screen = screen;
   if (!prev || prev === screen) return; // lần đầu mở trang: không chạy
-  if (!skinTr) { // bộ giao diện có chuyển cảnh riêng (skinHold) thì không chạy lớp trắng + Ninja lướt
+  if (!skinTr) { // bộ giao diện có chuyển cảnh riêng (skinHold) thì không chạy lớp trắng + Panda lướt
     const el = $('dash');
     clearTimeout(dashFx.t);
     el.classList.remove('on');
@@ -1420,7 +1431,7 @@ function dashFx(screen) {
     el.classList.add('on');
     dashFx.t = setTimeout(() => el.classList.remove('on'), 1900);
   }
-  // màn mới: các khối bay từ ngoài vào ghép lại (theme-light.css: #stage.fly), bắt đầu lúc lớp trắng của Ninja tan
+  // màn mới: các khối bay từ ngoài vào ghép lại (theme-light.css: #stage.fly), bắt đầu lúc lớp trắng của Panda tan
   const st = $('stage');
   clearTimeout(dashFx.t2);
   st.classList.remove('fly');
@@ -1502,7 +1513,7 @@ function render() {
   if (s.fin) {
     const fu = s.fin.unit === 'Từ khoá' ? 'Vòng từ khoá' : `${s.fin.unit} cuối`;
     $('pill').textContent = `🔥 VỀ ĐÍCH · ${fu} · điểm ×${s.fin.mult}`;
-    // màn chuyển lửa + Ninja đỏ: một lần mỗi lượt, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa câu thì không chạy lại)
+    // màn chuyển lửa + Panda đỏ: một lần mỗi lượt, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa câu thì không chạy lại)
     if (s.fin.first && s.phase === 'question' && boostFx.k !== `fin${s.game.no}` && Date.now() < (s.startedAt || 0)) {
       boostFx.k = `fin${s.game.no}`;
       boostFx(null, { title: 'VỀ ĐÍCH', sub: `<b>${fu}</b> · mọi điểm <em class="two">×${s.fin.mult}</em>` });
@@ -1518,6 +1529,7 @@ function render() {
   if (s.q.mode === 'chain') return renderChain(s);
   if (mcq) { renderMcq(s); renderFillx(s); return renderSide(s); }
   if (s.q.mode === 'scramble') return renderScramble(s);
+  if (s.q.mode === 'zhtype') return renderZh(s);
   if (s.q.mode === 'emoji') return renderEmoji(s);
   if (s.q.mode === 'flag') return renderFlag(s);
   if (s.q.mode === 'irrfill') return renderIrrFill(s);
@@ -1537,6 +1549,27 @@ function render() {
   $('howto').innerHTML = s.phase === 'reveal'
     ? `<span class="rom">/${esc(s.q.r || '')}/</span>`
     : `Gõ <b>từ tiếng Anh</b> (${s.q.slots.length} chữ cái) vào bình luận · gợi ý mở dần`;
+  renderSide(s);
+}
+
+// ---- Bản Hanzii: khung gõ tiếng Trung (Gõ pinyin · Viết chữ Hán · Đoán nghĩa) ----
+// s.q.kind: pinyin = đề là chữ Hán + nghĩa · hanzi = đề là nghĩa + pinyin · nghia = đề là chữ Hán + pinyin. s.q.slots: ô gợi ý (như Đoán emoji).
+const ZH_HOW = { pinyin: 'Gõ <b>pinyin</b> vào bình luận · không cần dấu thanh', hanzi: 'Gõ <b>chữ Hán</b> vào bình luận · sai thì gõ lại', nghia: 'Gõ <b>nghĩa tiếng Việt</b> · có dấu hay không đều được' };
+function renderZh(s) {
+  const rev = s.phase === 'reveal', q = s.q, K = q.kind;
+  const big = K === 'hanzi' && !rev ? q.m.charAt(0).toUpperCase() + q.m.slice(1) : q.hz;
+  $('q').textContent = big;
+  $('q').className = K === 'hanzi' && !rev ? 'q' + (big.length > 18 ? ' xlong' : big.length > 11 ? ' long' : '') : `q zh zhbig n${Math.min(4, [...big].length)}`;
+  const py = q.py ? `<span class="py zh">${esc(q.py)}</span>` : '';
+  $('sub').innerHTML = rev ? `${py} · <b>${esc((q.vi || [q.m]).slice(0, 3).join(', '))}</b>`
+    : K === 'pinyin' ? `Nghĩa: <b>${esc(q.m)}</b> · đọc thế nào?`
+    : K === 'hanzi' ? `${py} · ${q.n} chữ · viết thế nào?`
+    : `${py} · nghĩa là gì?`;
+  const sl = $('slots'), cells = q.slots.reduce((a, w) => a + w.length, 0) + q.slots.length - 1;
+  sl.className = 'slots emo' + (K === 'hanzi' ? ' zh' : '') + (rev ? ' reveal' : '') + (cells > 9 ? ' xmany' : cells > 6 ? ' many' : '');
+  const html = q.slots.map((w) => `<div class="wd">${w.map((x) => `<div class="slot ${x.kind} ko">${esc(x.ch)}</div>`).join('')}</div>`).join('');
+  if (sl.innerHTML !== html) sl.innerHTML = html;
+  $('howto').innerHTML = rev ? `${s.winners} người trả lời đúng` : ZH_HOW[K];
   renderSide(s);
 }
 
@@ -1577,7 +1610,7 @@ function renderFlag(s) {
     : !rev && s.winners ? '<div class="fw">✅ Đã có người đoán đúng · câu này <b>không có gợi ý</b></div>' : '';
   if (op.innerHTML !== oh) op.innerHTML = oh;
   if (flagView.key !== key) flagView = { key, opts: false };
-  if (on && !rev && !flagView.opts) { // 4 gợi ý vừa bật: Ninja nhắc một câu
+  if (on && !rev && !flagView.opts) { // 4 gợi ý vừa bật: Panda nhắc một câu
     flagView.opts = true;
     beep(880, .12, .12); setTimeout(() => beep(1175, .16, .12), 120);
     say([kb('goi_y_flag')]);
@@ -1621,7 +1654,7 @@ function renderIrrFill(s) {
 // s.q.tiles = 16 ô { k (chữ ô), img, vi, n (số chữ cái) }; đã có người hái thêm { w, by }; tới mức gợi ý thêm { h (chữ đầu) }; công bố thêm { w }.
 // Lưới dựng một lần cho mỗi bảng, sau đó chỉ đổi ô nào đổi trạng thái để hiệu ứng quả rơi không bị cắt ngang.
 // Flash card lúc công bố: dựng một lần mỗi bảng. Thẻ i chạy từ phải vào giữa (18% thời gian của thẻ), đứng giữa màn (64%), trôi sang trái (18%);
-// thẻ sau bắt đầu vào khi thẻ trước bắt đầu ra. Thời gian chia đều cho vừa hết lượt công bố (server cho dài theo số thẻ). Thẻ tới giữa thì Ninja đọc từ.
+// thẻ sau bắt đầu vào khi thẻ trước bắt đầu ra. Thời gian chia đều cho vừa hết lượt công bố (server cho dài theo số thẻ). Thẻ tới giữa thì Panda đọc từ.
 // Cỡ chữ trên flash card theo độ dài, để chữ dài (hand sanitizer, trung tâm mua sắm) vẫn nằm gọn trong 528px: ước bề rộng một ký tự ≈ k × cỡ chữ.
 const fcFont = (text, max, k) => Math.max(36, Math.min(max, Math.floor(528 / (Math.max(1, [...String(text)].length) * k))));
 function haituTicker(s, box, key) {
@@ -1697,7 +1730,7 @@ function renderBricky(s) {
     renderBricky.seen = new Set(q.extra.map((e) => e.w));
   }
   el.className = 'q brk' + (q.tiles.length > 5 ? ' six' : '');
-  // bảng cuối vừa mở: màn chuyển lửa + Ninja đỏ, một lần mỗi bảng, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa bảng thì không chạy lại)
+  // bảng cuối vừa mở: màn chuyển lửa + Panda đỏ, một lần mỗi bảng, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa bảng thì không chạy lại)
   if (q.final && !rev && boostFx.k !== 'bk' + key && Date.now() < (s.startedAt || 0)) {
     boostFx.k = 'bk' + key;
     boostFx(q, { title: 'BẢNG CUỐI', size: 156, sub: `<b>${q.tiles.length} chữ cái</b> · <b>${q.board.length} từ</b> · điểm <em class="two">×${q.mult}</em>` });
@@ -1741,7 +1774,7 @@ function renderOneLetter(s) {
   const key = `${s.game.no}.${s.game.qNo}.${q.s}.${rev ? 'r' : h.gap != null || h.pair ? 'h' : 'q'}`;
   if (el.dataset.one !== key) {
     const fresh = !(el.dataset.one || '').startsWith(`${s.game.no}.${s.game.qNo}.${q.s}.`); // câu mới: ô chữ lần lượt rơi vào
-    const base = $('stage').classList.contains('fly') ? 2300 : q.redFirst && !rev && Date.now() < (s.startedAt || 0) ? 2600 : 0; // đang đổi màn / màn chuyển Ninja đỏ: chờ xong rồi ô mới rơi
+    const base = $('stage').classList.contains('fly') ? 2300 : q.redFirst && !rev && Date.now() < (s.startedAt || 0) ? 2600 : 0; // đang đổi màn / màn chuyển Panda đỏ: chờ xong rồi ô mới rơi
     el.dataset.one = key;
     const tile = (c, j, cls = '') => `<b class="ko${cls}" style="--i:${j}">${esc(c)}</b>`;
     let row;
@@ -1752,7 +1785,7 @@ function renderOneLetter(s) {
       `<div class="olt${rev ? ' rev' : ''}${fresh ? ' in' : ''}" style="--tw:${tw}px;--base:${base}ms">${row}</div>`;
   }
   el.className = 'q one';
-  // về đích vừa mở: màn chuyển lửa + Ninja đỏ, một lần mỗi lượt, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa câu thì không chạy lại)
+  // về đích vừa mở: màn chuyển lửa + Panda đỏ, một lần mỗi lượt, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa câu thì không chạy lại)
   if (q.redFirst && !rev && boostFx.k !== `one${s.game.no}` && Date.now() < (s.startedAt || 0)) {
     boostFx.k = `one${s.game.no}`;
     boostFx(q, { title: 'VỀ ĐÍCH', sub: `<b>${q.redN} câu cuối</b> · từ <b>rất dễ nhầm</b> · điểm <em class="two">×${q.mult}</em>` });
@@ -1810,8 +1843,8 @@ function renderTeach(s, changed) {
   $('lMean').textContent = L.m.charAt(0).toUpperCase() + L.m.slice(1);
   $('lEx').innerHTML = L.ex ? `“${esc(L.ex)}”<i>${esc(L.exm || '')}</i>` : '';
   $('lDone').innerHTML = L.done.map((x) => `<span><b class="ko">${esc(x.w)}</b> ${esc(x.m)}</span>`).join('');
-  $('howto').innerHTML = '🗣 Đọc to theo Ninja nào! Lát nữa <b>kiểm tra</b> đó 😉';
-  bubble(L.i === 0 ? `Ninja dạy <b>${L.n} từ mới</b>, nghe kỹ để lát trả lời nhé!` : `Từ thứ <b>${L.i + 1}</b> nè, cả lớp chú ý!`);
+  $('howto').innerHTML = '🗣 Đọc to theo Panda nào! Lát nữa <b>kiểm tra</b> đó 😉';
+  bubble(L.i === 0 ? `Panda dạy <b>${L.n} từ mới</b>, nghe kỹ để lát trả lời nhé!` : `Từ thứ <b>${L.i + 1}</b> nè, cả lớp chú ý!`);
   if (changed) {
     beep(523, .1); setTimeout(() => beep(784, .14), 110);
     say(LINES.teach(s), { interrupt: true });
@@ -1963,9 +1996,15 @@ function renderMcq(s) {
   } else if (s.q.w) { q.textContent = s.q.w; q.className = 'q ko kw' + kwSize(s.q.w); }
   else { q.textContent = '🎧'; q.className = 'q kw'; }
   // Khung Word (wq): đáp án gắn chữ A–D; w2m = từ → nghĩa tiếng Việt, m2w = nghĩa → từ, syn/ant = tìm từ đồng/trái nghĩa (đáp án là từ tiếng Anh)
-  const rom = s.q.r ? ` <span style="color:var(--green)">/${esc(s.q.r)}/</span>` : '';
+  const rom = s.q.r ? ` <span class="py">${esc(s.q.r)}</span>` : '';
   const enOpts = s.q.rev || (wq && !['w2m', 'lm'].includes(wq.t));
-  $('sub').innerHTML = wq?.t === 'irr' ? (rev ? `Nghĩa: <b>${esc(s.q.irr?.m || '')}</b>` : 'Quá khứ <b>không</b> thêm <b>-ed</b> 👇') : wq?.t === 'read' ? (rev ? '📍 Đáp án nằm ở đoạn tô vàng' : '🔎 Tìm chi tiết trong bài · chọn <b>A–D</b> 👇') : wq?.t === 'fill' ? 'Chọn từ điền vào chỗ trống 👇' : wq?.t === 'lm' ? (rev ? `Nghĩa: <b>${esc(s.q.m || '')}</b>` : 'Nghe và chọn nghĩa đúng 👇') : wq && (wq.t === 'syn' || wq.t === 'ant') ? `Tìm từ <b>${wq.t === 'syn' ? 'ĐỒNG NGHĨA' : 'TRÁI NGHĨA'}</b> 👇`
+  const zhOpts = wq && ['m2w', 'zhnghe'].includes(wq.t); // đáp án là chữ Hán
+  if (s.q.w && /\p{Script=Han}/u.test(s.q.w) && !s.q.rev) q.className = 'q zh zhbig n' + Math.min(4, [...s.q.w].length);
+  $('sub').innerHTML = wq?.t === 'py' ? (rev ? `Nghĩa: <b>${esc(s.q.m || '')}</b>` : 'Phiên âm <b>pinyin</b> đúng là? 👇')
+    : wq?.t === 'zhnghe' ? (rev ? `${rom} · <b>${esc(s.q.m || '')}</b>` : '🎧 Nghe và chọn <b>chữ Hán</b> đúng 👇')
+    : wq?.t === 'w2m' ? `${rom} · nghĩa là gì? 👇`
+    : wq?.t === 'm2w' ? (rev ? `<span class="zh">${esc(s.q.w || '')}</span>${rom}` : 'chữ Hán là từ nào? 👇')
+    : wq?.t === 'irr' ? (rev ? `Nghĩa: <b>${esc(s.q.irr?.m || '')}</b>` : 'Quá khứ <b>không</b> thêm <b>-ed</b> 👇') : wq?.t === 'read' ? (rev ? '📍 Đáp án nằm ở đoạn tô vàng' : '🔎 Tìm chi tiết trong bài · chọn <b>A–D</b> 👇') : wq?.t === 'fill' ? 'Chọn từ điền vào chỗ trống 👇' : wq?.t === 'lm' ? (rev ? `Nghĩa: <b>${esc(s.q.m || '')}</b>` : 'Nghe và chọn nghĩa đúng 👇') : wq && (wq.t === 'syn' || wq.t === 'ant') ? `Tìm từ <b>${wq.t === 'syn' ? 'ĐỒNG NGHĨA' : 'TRÁI NGHĨA'}</b> 👇`
     : s.q.rev ? (rev ? `<span class="ko">${esc(s.q.w)}</span>${rom}` : 'tiếng Anh là từ nào?')
     : s.q.listen && !rev ? 'Nghe và chọn nghĩa đúng' :
     `${s.q.r ? `<span style="color:var(--green)">/${esc(s.q.r)}/</span> · ` : ''}${s.q.pos ? `(${esc(s.q.pos)}) · ` : ''}nghĩa là gì?`;
@@ -1978,7 +2017,7 @@ function renderMcq(s) {
   const html = s.q.options.map((o, i) => {
     const pct = rev ? Math.round((s.q.votes[i] / total) * 100) : 0;
     return `<div class="opt ${rev && i === s.q.answer ? 'right' : ''}" style="--w:${pct}%"><i class="bar2"></i>` +
-      `<span class="n">${wq ? 'ABCD'[i] : i + 1}</span><span class="t ${o.length > 22 ? 'sm' : ''} ${enOpts ? 'ko' : ''}">${esc(o)}${irrFm(i)}</span>${rev ? `<span class="pct">${pct}%</span>` : ''}</div>`;
+      `<span class="n">${wq ? 'ABCD'[i] : i + 1}</span><span class="t ${o.length > 22 ? 'sm' : ''} ${enOpts ? 'ko' : ''} ${zhOpts ? 'zh' : ''}">${esc(o)}${irrFm(i)}</span>${rev ? `<span class="pct">${pct}%</span>` : ''}</div>`;
   }).join('');
   const op = $('opts');
   op.className = 'opts' + (rev ? ' rev' : '') + (wq?.t === 'irr' ? ' irr' : '');
@@ -2139,7 +2178,7 @@ function renderHunt(s) {
   const fresh = g.dataset.key !== q.grid.join('');
   if (fresh) {
     // bảng mới hiện ra (lượt đầu, đổi bảng, mở trang giữa chừng): cả bảng nổi lên theo làn sóng chéo từ góc trên trái (--i = hàng + cột).
-    // Đang đổi màn (Ninja lướt, các khối bay vào) thì chờ ~2,3 giây cho bảng vào chỗ rồi mới nổi.
+    // Đang đổi màn (Panda lướt, các khối bay vào) thì chờ ~2,3 giây cho bảng vào chỗ rồi mới nổi.
     const base = $('stage').classList.contains('fly') ? 2300 : 0;
     huntBuild(q.grid, (r, c) => `class="hc intro" style="--i:${r + c};--base:${base}ms"`);
     R.seen = new Set(q.found.map((f) => f.w)); // mở trang giữa lượt: từ đã tìm tô luôn, không nổi lại
@@ -2307,7 +2346,7 @@ function huntPowerFx(q) {
   R.t5 = setTimeout(() => huntFall(q.next, (i) => hit.has(i)), late + 480);
 }
 
-// Ván cuối Thế chữ "tăng tốc": lớp lửa phủ màn ~3,4 giây, Ninja đỏ lướt qua (img/ninja-dash-red.png = 12 khung của ninja-dash.gif tô đỏ).
+// Ván cuối Thế chữ "tăng tốc": lớp lửa phủ màn ~3,4 giây, Panda đỏ lướt qua (img/ninja-dash-red.png = 12 khung của ninja-dash.gif tô đỏ).
 // Server cho đồng hồ đứng thêm (CHAIN_FINAL_GRACE) nên lớp này không ăn vào giờ chơi. Sau đó màn chơi mang lớp .fire (theme-light.css).
 // Bricky dùng lại cho bảng cuối: truyền o = { title, sub } để đổi chữ lớn và dòng phụ; Thế chữ gọi boostFx(q) như cũ.
 function boostFx(q, o) {
@@ -2385,7 +2424,7 @@ function renderChain(s) {
   const nCh = q.max > 1 ? '1 hoặc <em class="two">2 chữ cái</em>' : '1 chữ cái'; // ván tăng tốc: "2 chữ cái" là điểm mới → thẻ vàng nhấp nháy
   // dải ưu đãi quà (số xu = số hoa hồng). Quyền đổi 2 chữ chỉ có ở ván 4 chữ; ván 5 chữ ai cũng đổi 2 chữ được.
   const gifts = q.gift ? `<div class="cgift"><span>🌹 <b>${q.gift.x2}</b> thắng <b>×2</b> điểm</span>${q.max > 1 ? '' : `<span>🌹 <b>${q.gift.extra}</b> đổi <b>2 chữ</b></span>`}<span>🌹 <b>${q.gift.swap}</b> ra <b>từ mới</b> và giữ từ</span></div>` : '';
-  // ván tăng tốc vừa mở: màn chuyển lửa + Ninja đỏ (một lần mỗi ván; tải lại trang giữa ván thì không chạy lại)
+  // ván tăng tốc vừa mở: màn chuyển lửa + Panda đỏ (một lần mỗi ván; tải lại trang giữa ván thì không chạy lại)
   if (q.final && !rev && q.chainLen <= 1 && boostFx.k !== `${s.game?.no}.${q.match}` && Date.now() < (s.startedAt || 0)) { boostFx.k = `${s.game?.no}.${q.match}`; boostFx(q); }
   if (!rev) {
     tiles = chainTiles(q);
@@ -2451,7 +2490,7 @@ const PLANE_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="var(
   '<path d="M60 32 60 100" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M52 14C54 9 66 9 68 14L69 26 51 26Z" fill="#8fd6ee" stroke="var(--pls, #10201e)" stroke-width="2.5" stroke-linejoin="round"/>' +
   '<path d="M6 72 60 40 114 72 112 76 60 48 8 76Z" fill="#fff" opacity=".38"/><path d="M52 74 6 84 5 80 52 70ZM68 74 114 84 115 80 68 70Z" opacity=".16"/>' +
   '<path d="M60 97 60 114" stroke="var(--pls, #10201e)" stroke-width="5" stroke-linecap="round"/></svg>';
-const kmh = (t, on) => (on ? t.replace(/(\d+) điểm/g, '$1 cây số giờ') : t); // lời Ninja ở Word: "42 điểm" → "42 cây số giờ"
+const kmh = (t, on) => (on ? t.replace(/(\d+) điểm/g, '$1 cây số giờ') : t); // lời Panda ở Word: "42 điểm" → "42 cây số giờ"
 // Đặt đích bay cho từng chiếc theo el.dataset.pos; phi cơ luôn ở đúng vị trí trên đường bay, kể cả lúc đang hỏi (nằm sau thẻ câu hỏi).
 // Chuyển động do raceTick() vẽ từng khung hình, không dùng transition của CSS.
 function raceLayout() {
@@ -2830,9 +2869,10 @@ function playNext(g) {
       clearTimeout(watchdog);
       try {
         const u = vUtt = new SpeechSynthesisUtterance(en);
-        u.lang = 'en-US'; u.rate = 0.9;
-        const v = speechSynthesis.getVoices().filter((x) => x.lang?.startsWith('en'));
-        u.voice = v.find((x) => /premium|enhanced|samantha|google us/i.test(x.name)) || v[0] || null;
+        const isZh = /\p{Script=Han}/u.test(en); // bản Hanzii: chưa có dịch vụ đọc tiếng Trung thì đọc bằng giọng zh-CN của trình duyệt
+        u.lang = isZh ? 'zh-CN' : 'en-US'; u.rate = isZh ? 0.8 : 0.9;
+        const v = speechSynthesis.getVoices().filter((x) => (isZh ? /^zh[-_](CN|Hans)/i.test(x.lang || '') : x.lang?.startsWith('en')));
+        u.voice = isZh ? v.find((x) => /google|xiaoxiao|yunxi|huihui|tingting/i.test(x.name)) || v[0] || null : v.find((x) => /premium|enhanced|samantha|google us/i.test(x.name)) || v[0] || null;
         watchdog = setTimeout(next, seg.long ? 12000 : 4000);
         u.onend = u.onerror = next;
         speechSynthesis.speak(u);
@@ -2902,7 +2942,7 @@ const pickOne = (() => {
   };
 })();
 // Giọng đọc tiếng Việt đọc "Migii TOEIC" theo chữ cái → viết theo cách đọc (chỉ dùng trong lời nói, không hiện lên màn)
-const SAY_APP = 'Mi gi Tô ích', SAY_TOEIC = 'Tô ích';
+const SAY_APP = 'Han zi', SAY_TOEIC = 'tiếng Trung'; // bản Hanzii: giọng tiếng Việt đọc tên app theo cách đọc
 const KB = window.KB || {};
 // kb('mục', {ten, n…}): lấy một câu trong kịch bản, điền chỗ trống, viết hoa chữ đầu. Thiếu mục → chuỗi rỗng (say() tự bỏ qua).
 const kb = (key, v = {}, list = KB[key]) => {
@@ -2922,24 +2962,29 @@ function segIntro(id) {
   return [kb('sang_khung', { khung: g.ten }), 300, kb('khung:' + id, {}, g.gon)];
 }
 const SEG_INTRO = {
-  class: ['Đến giờ học rồi cả lớp ơi!', 300, `Ninja dạy từ vựng ${SAY_TOEIC} mới, lát kiểm tra và gọi tên từng bạn nhé!`],
+  // ---- Bản Hanzii ----
+  zhpinyin: ['Đến giờ gõ pinyin!', 300, 'Màn hình hiện chữ Hán kèm nghĩa. Gõ pinyin của từ đó vào bình luận, không cần dấu thanh nhé.', 250, 'Ai đúng nhanh nhất được mười điểm, chữ cái gợi ý sẽ mở dần!'],
+  zhhanzi: ['Thử thách viết chữ Hán!', 300, 'Panda cho nghĩa và pinyin, mọi người gõ chữ Hán vào bình luận nhé.', 250, 'Gõ sai thì gõ lại được, ai đúng nhanh nhất được mười điểm!'],
+  zhnghia: ['Đến giờ đoán nghĩa!', 300, 'Nhìn chữ Hán, gõ nghĩa tiếng Việt vào bình luận. Có dấu hay không dấu đều được nha!'],
+  zhnghe: ['Giờ luyện nghe!', 300, 'Panda đọc một từ tiếng Trung, mọi người chọn chữ Hán đúng bằng cách gõ A, B, C hoặc D nhé!'],
+  class: ['Đến giờ học rồi cả lớp ơi!', 300, `Panda dạy từ vựng ${SAY_TOEIC} mới, lát kiểm tra và gọi tên từng bạn nhé!`],
   quiz: ['Giờ giải trí! Đố nhanh nào!', 300, 'Gõ số một đến bốn, ai nhanh nhất được nhiều điểm nhất!'],
   scramble: ['Tiếp theo là trò ghép chữ!', 300, 'Các chữ cái bị xáo trộn, mọi người ghép lại rồi gõ từ tiếng Anh vào bình luận nhé!'],
-  reverse: ['Giờ học: chọn từ tiếng Anh!', 300, 'Ninja đọc nghĩa tiếng Việt, mọi người gõ số một đến bốn chọn đúng từ tiếng Anh nha!'],
-  listen: ['Giờ luyện tai nè!', 300, 'Ninja chỉ đọc, không hiện chữ. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
+  reverse: ['Giờ học: chọn từ tiếng Anh!', 300, 'Panda đọc nghĩa tiếng Việt, mọi người gõ số một đến bốn chọn đúng từ tiếng Anh nha!'],
+  listen: ['Giờ luyện tai nè!', 300, 'Panda chỉ đọc, không hiện chữ. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
   team: ['So găng hai đội bắt đầu!', 300, 'Gõ tên đội vào bình luận để chọn phe. Trả lời đúng và tặng quà để kéo điểm cho đội mình!'],
-  type: ['Thử thách nghe và gõ chính tả!', 300, 'Nghe Ninja đọc, nhìn nghĩa rồi gõ từ tiếng Anh vào bình luận, có gợi ý chữ cái mở dần nhé!'],
+  type: ['Thử thách nghe và gõ chính tả!', 300, 'Nghe Panda đọc, nhìn nghĩa rồi gõ từ tiếng Anh vào bình luận, có gợi ý chữ cái mở dần nhé!'],
   word: ['Đến giờ chơi Word, đua phi cơ nào!', 300, 'Mỗi bạn một phi cơ. Gõ A, B, C hoặc D, trả lời đúng thì phi cơ tăng tốc, ai nhanh nhất tăng nhiều nhất.', 250, 'Trả lời sai là hỏng động cơ đó nha. Câu cuối là chặng về đích!'],
   hunt: ['Đến giờ săn từ!', 300, 'Màn hình có một bảng chữ cái lớn. Tìm từ tiếng Anh theo hàng ngang, đọc từ trái sang phải, hoặc theo cột dọc, đọc từ trên xuống, rồi gõ vào bình luận.', 250, 'Ai gõ trước thì được hai điểm cho từ đó.', 250, 'Hết ba mươi giây các từ đã tìm sẽ nổ, chữ rơi xuống thành bảng mới.', 250, 'Mỗi từ nạp một mana, đủ mười, hai mươi hoặc ba mươi mana là có tên lửa, bom, hoặc nổ nửa bảng. Lượt cuối là về đích, điểm nhân đôi!'],
   speedread: ['Đến giờ đọc nhanh!', 300, 'Mỗi bài có một văn bản ngắn và một câu hỏi. Tìm chi tiết trong bài rồi gõ A, B, C hoặc D. Ai đúng nhanh nhất được mười điểm!'],
   dictate: ['Đến giờ nghe chép!', 300, 'Nghe câu tiếng Anh rồi gõ lại cả câu vào bình luận. Cứ hai giây màn hình hiện thêm một chữ cái. Ai đúng nhanh nhất được nhiều điểm nhất!'],
   errhunt: ['Đến giờ săn lỗi!', 300, 'Mỗi câu có đúng một từ sai. Gõ từ sai, dấu gạch, rồi từ đúng. Ví dụ goning gạch going. Ai nhanh nhất được nhiều điểm nhất!'],
   crossword: ['Đến giờ giải ô chữ!', 300, 'Gõ chữ thường để giải từng hàng. Giải được hơn nửa số hàng thì gõ chữ hoa để đoán từ khoá hàng dọc, được thưởng năm mươi điểm!'],
-  fillin: ['Đến giờ điền từ!', 300, 'Mỗi câu thiếu một từ, gõ A, B, C hoặc D để chọn. Sau mỗi câu Ninja sẽ giải thích vì sao đúng và vì sao mọi người hay nhầm!'],
-  listenmean: ['Đến giờ nghe và chọn nghĩa!', 300, 'Ninja chỉ đọc một lần, chữ cái sẽ hiện dần. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
+  fillin: ['Đến giờ điền từ!', 300, 'Mỗi câu thiếu một từ, gõ A, B, C hoặc D để chọn. Sau mỗi câu Panda sẽ giải thích vì sao đúng và vì sao mọi người hay nhầm!'],
+  listenmean: ['Đến giờ nghe và chọn nghĩa!', 300, 'Panda chỉ đọc một lần, chữ cái sẽ hiện dần. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
   chain: ['Đến giờ Thế chữ!', 300, 'Mọi người cùng chơi nhé. Đổi một chữ cái để ra từ mới, ai nhanh tay thì giữ từ.', 250, 'Chữ nào có ổ khoá thì phải giữ nguyên.', 250, 'Hết mười hai giây không ai thế được thì người giữ từ thắng, cộng mười điểm!', 250, 'Ván cuối là ván tăng tốc: từ năm chữ cái, được đổi tới hai chữ.'],
   emoji: ['Đến giờ đoán emoji!', 300, 'Mỗi câu có vài emoji, mọi người đoán xem đó là từ tiếng Anh nào rồi gõ vào bình luận. Chữ cái gợi ý sẽ mở dần, ai đúng nhanh nhất được nhiều điểm nhất!'],
-  flag: ['Đến giờ đoán quốc kỳ!', 300, 'Màn hình hiện quốc kỳ của một nước, mọi người gõ tên nước đó bằng tiếng Anh vào bình luận nhé. Gõ tiếng Việt là không tính đâu nha.', 250, 'Sau mười giây mà chưa ai đoán ra thì Ninja cho bốn đáp án gợi ý. Ai đúng nhanh nhất được nhiều điểm nhất!'],
+  flag: ['Đến giờ đoán quốc kỳ!', 300, 'Màn hình hiện quốc kỳ của một nước, mọi người gõ tên nước đó bằng tiếng Anh vào bình luận nhé. Gõ tiếng Việt là không tính đâu nha.', 250, 'Sau mười giây mà chưa ai đoán ra thì Panda cho bốn đáp án gợi ý. Ai đúng nhanh nhất được nhiều điểm nhất!'],
   startend: ['Thử thách Start or End!', 300, 'Gõ năm từ tiếng Anh bắt đầu hoặc kết thúc bằng chữ cho trước, cách nhau bằng dấu cách. Ai nhanh nhất được nhiều điểm nhất!'],
   irrfill: ['Đến giờ chia động từ bất quy tắc!', 300, 'Màn hình có bảng ba cột: nguyên mẫu, quá khứ và phân từ hai. Một ô đang bị khuyết, mọi người gõ từ còn thiếu vào bình luận nhé. Chữ cái gợi ý sẽ mở dần, ai đúng nhanh nhất được nhiều điểm nhất!'],
   haitu: ['Đến giờ Hái từ!', 300, 'Mỗi bảng là một chủ đề, có mười sáu ảnh kèm tên tiếng Việt. Biết hình nào thì gõ tên tiếng Anh của hình đó vào bình luận. Ai gõ đúng trước thì từ rụng và được hai điểm. Hết bảng, ai hái nhiều nhất được thưởng năm điểm!'],
@@ -2972,6 +3017,8 @@ const LINES = {
         if (t === 'lm') return [{ audio: s.q.audio }]; // phát đúng 1 lần, không lời dẫn để người xem không bị chậm
         if (t === 'irr') return [...lead, kb('hoi_irrfind'), ...nhac(g, 'nhac_abcd')];
         if (t === 'fill') return [...lead, kb('hoi_fill'), ...nhac(g, 'nhac_abcd')];
+        if (t === 'zhnghe') return [...lead, { audio: s.q.audio }, 900, { audio: s.q.audio }]; // phát 2 lần
+        if (t === 'py') return [...lead, 'Từ này phiên âm thế nào?', ...nhac(g, 'nhac_abcd')]; // không phát âm: đáp án nằm ở cách đọc
         if (t === 'm2w') return [...lead, `${s.q.mean}.`, 300, kb('hoi_m2w'), ...nhac(g, 'nhac_abcd')];
         if (t === 'w2m') return [...lead, kb('hoi_w2m'), 200, { audio: s.q.audio }, ...nhac(g, 'nhac_abcd')];
         return [...lead, 'Từ', 150, { audio: s.q.audio }, 250, t === 'syn' ? 'đồng nghĩa với từ nào?' : 'trái nghĩa với từ nào?', ...nhac(g, 'nhac_abcd')];
@@ -2985,6 +3032,9 @@ const LINES = {
         ['Ai biết không?', 200, { audio: s.q.audio }, 300, 'Gõ số vào bình luận nha!'],
       ])];
     }
+    if (s.q.mode === 'zhtype') return s.q.kind === 'pinyin' ? [...lead, `Nghĩa là ${s.q.m}. Đọc thế nào nhỉ?`]
+      : s.q.kind === 'hanzi' ? [...lead, `${s.q.m}.`, 250, { audio: s.q.audio }, 300, 'Viết chữ Hán thế nào?']
+      : [...lead, { audio: s.q.audio }, 300, 'Từ này nghĩa là gì?'];
     if (s.q.mode === 'emoji') return [...lead, kb('hoi_emoji'), ...nhac(g, 'nhac_emoji')];
     if (s.q.mode === 'flag') return [...lead, kb('hoi_flag'), ...nhac(g, 'nhac_flag')];
     if (s.q.mode === 'irrfill') return [...lead, kb('hoi_irrfill'), ...nhac(g, 'nhac_irrfill')];
@@ -3002,13 +3052,13 @@ const LINES = {
   },
   teach: (s) => {
     const L = s.lesson;
-    const lead = L.i === 0 ? [pickOne('tl', [`Ninja dạy ${L.n} từ mới nha, nghe kỹ để lát trả lời đúng nhé!`, `Học từ mới nào cả lớp! Có ${L.n} từ, chú ý nghe nhé!`]), 250] : [];
+    const lead = L.i === 0 ? [pickOne('tl', [`Panda dạy ${L.n} từ mới nha, nghe kỹ để lát trả lời đúng nhé!`, `Học từ mới nào cả lớp! Có ${L.n} từ, chú ý nghe nhé!`]), 250] : [];
     return [...lead, pickOne('tw', ['Từ này là', 'Từ tiếp theo', 'Nghe nè']), 150, { audio: L.audio }, 250,
-      `nghĩa là ${L.m}.`, 300, pickOne('tr', ['Cả lớp đọc theo Ninja!', 'Đọc theo nào!', 'Nhắc lại nhé!']), 150, { audio: L.audio }, 700, { audio: L.audio }];
+      `nghĩa là ${L.m}.`, 300, pickOne('tr', ['Cả lớp đọc theo Panda!', 'Đọc theo nào!', 'Nhắc lại nhé!']), 150, { audio: L.audio }, 700, { audio: L.audio }];
   },
   classQuestion: (s) => {
     const c = s.called;
-    return [...(c ? [pickOne('cq', [`Mời bạn ${spokenName(c.name)} trả lời!`, `Bạn ${spokenName(c.name)} ơi, câu này dành cho bạn!`, `Ninja gọi bạn ${spokenName(c.name)} nhé!`])] : ['Kiểm tra bài cũ nè!']),
+    return [...(c ? [pickOne('cq', [`Mời bạn ${spokenName(c.name)} trả lời!`, `Bạn ${spokenName(c.name)} ơi, câu này dành cho bạn!`, `Panda gọi bạn ${spokenName(c.name)} nhé!`])] : ['Kiểm tra bài cũ nè!']),
       200, { audio: s.q.audio }, 250, 'nghĩa là gì?', 200, pickOne('cq2', ['Cả lớp cũng gõ số nhé!', 'Ai biết gõ số vào bình luận nha!'])];
   },
   classReveal: (s) => {
@@ -3041,6 +3091,8 @@ const LINES = {
     : s.q.wq?.t === 'irr' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', ...(s.q.irr?.say || []).flatMap((a) => [200, { audio: a }])]
     : s.q.mode === 'irrfill' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, 250, ...(s.q.say || []).flatMap((a) => [200, { audio: a }])]
     : s.q.wq ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + (s.q.wq.t === 'w2m' ? `, ${s.q.m}` : '') + '!', ...(s.q.wq.t === 'w2m' ? [] : [150, { audio: s.q.ansAudio }]), ...fx.callout(s)]
+    : s.q.mode === 'zhtype' ? ['Đáp án là', 150, { audio: s.q.audio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
+    : s.q.wq?.t === 'zhnghe' || s.q.wq?.t === 'py' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 150, { audio: s.q.ansAudio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
     : s.q.mode === 'emoji' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, 200, `nghĩa là ${s.q.m}.`]
     : s.q.mode === 'flag' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, ...(s.q.m && s.q.m !== s.q.w ? [200, `tiếng Việt là ${s.q.m.replace(/\s*\(.*\)/, '')}.`] : [])]
     // Thêm bớt 1 chữ: cặp từ dễ nhầm thì đọc cả từ trên màn để so sánh
@@ -3124,7 +3176,7 @@ function nextThanks() {
   setTimeout(() => { box.classList.remove('on'); setTimeout(nextThanks, 400); }, busy ? 2500 : big ? 5500 : 4000);
 }
 
-// ---- AI "Ninja Migii": hiện lời đáp + đọc to, lần lượt ----
+// ---- AI "Panda Hanzii": hiện lời đáp + đọc to, lần lượt ----
 const aiQueue = [];
 let aiShowing = false;
 function nextAi() {
@@ -3266,7 +3318,7 @@ function connect() {
       if (m.ui) { if (!uiVer) uiVer = m.ui; else if (m.ui !== uiVer) pendingReload = true; }
       if (SKIN_FIXED == null && typeof m.skin === 'string') applySkin(m.skin); // bộ giao diện của kênh (đổi trên màn điều khiển)
       state = m; clockSkew = m.now - Date.now(); render(); applyMusic(); fx.onState(m);
-      if (m.program) document.title = `${kenhTen(m.program)}Đố từ vựng TOEIC · Migii`;
+      if (m.program) document.title = `${kenhTen(m.program)}Đố từ vựng tiếng Trung · Hanzii`;
     } else if (m.type === 'feed' && state) {
       state.feed = m.feed; renderFeed(m.feed);
     } else if (m.type === 'correct') {

@@ -1,0 +1,258 @@
+# Kho từ MẪU cho bản demo Hanzii (HSK 1–2). AI soạn, CHƯA AI DUYỆT — thay bằng kho của app Hanzii khi có (xem build_zh.js).
+# Cột: chữ Hán <TAB> pinyin (cách nhau dấu cách theo âm tiết) <TAB> nghĩa tiếng Việt (nhiều nghĩa ngăn bằng |) <TAB> từ loại <TAB> cấp HSK
+爱	ài	yêu|thích	v	1
+八	bā	số tám|tám	num	1
+爸爸	bà ba	bố|ba	n	1
+杯子	bēi zi	cái cốc|cái ly|cốc	n	1
+北京	běi jīng	Bắc Kinh	n	1
+不	bù	không	adv	1
+不客气	bú kè qi	không có gì|đừng khách sáo	phr	1
+菜	cài	món ăn|rau	n	1
+茶	chá	trà|chè	n	1
+吃	chī	ăn	v	1
+出租车	chū zū chē	taxi|xe tắc xi	n	1
+打电话	dǎ diàn huà	gọi điện thoại|gọi điện	v	1
+大	dà	to|lớn	adj	1
+电脑	diàn nǎo	máy tính	n	1
+电视	diàn shì	ti vi|tivi|truyền hình	n	1
+电影	diàn yǐng	phim|điện ảnh|bộ phim	n	1
+东西	dōng xi	đồ vật|đồ	n	1
+都	dōu	đều	adv	1
+读	dú	đọc	v	1
+对不起	duì bu qǐ	xin lỗi	phr	1
+多	duō	nhiều	adj	1
+多少	duō shao	bao nhiêu	pron	1
+儿子	ér zi	con trai	n	1
+二	èr	số hai|hai	num	1
+饭店	fàn diàn	nhà hàng|khách sạn	n	1
+飞机	fēi jī	máy bay	n	1
+分钟	fēn zhōng	phút	n	1
+高兴	gāo xìng	vui|vui vẻ|vui mừng	adj	1
+工作	gōng zuò	làm việc|công việc	v	1
+狗	gǒu	con chó|chó	n	1
+汉语	hàn yǔ	tiếng Hán|tiếng Trung	n	1
+好	hǎo	tốt|hay	adj	1
+喝	hē	uống	v	1
+和	hé	và	conj	1
+很	hěn	rất	adv	1
+后面	hòu miàn	phía sau|đằng sau	n	1
+回	huí	về|trở về	v	1
+会	huì	biết|có thể	v	1
+火车站	huǒ chē zhàn	ga tàu hỏa|nhà ga|ga tàu	n	1
+几	jǐ	mấy	pron	1
+家	jiā	nhà|gia đình	n	1
+叫	jiào	gọi|tên là	v	1
+今天	jīn tiān	hôm nay	n	1
+九	jiǔ	số chín|chín	num	1
+开	kāi	mở|lái	v	1
+看	kàn	xem|nhìn	v	1
+看见	kàn jiàn	nhìn thấy|trông thấy	v	1
+来	lái	đến|tới	v	1
+老师	lǎo shī	giáo viên|thầy giáo|cô giáo	n	1
+冷	lěng	lạnh	adj	1
+零	líng	số không	num	1
+六	liù	số sáu|sáu	num	1
+妈妈	mā ma	mẹ|má	n	1
+买	mǎi	mua	v	1
+猫	māo	con mèo|mèo	n	1
+没有	méi yǒu	không có	v	1
+米饭	mǐ fàn	cơm	n	1
+明天	míng tiān	ngày mai	n	1
+名字	míng zi	tên	n	1
+哪	nǎ	nào	pron	1
+那	nà	kia|đó	pron	1
+你	nǐ	bạn|anh|chị	pron	1
+年	nián	năm	n	1
+女儿	nǚ ér	con gái	n	1
+朋友	péng you	bạn bè|bạn	n	1
+漂亮	piào liang	đẹp|xinh đẹp|xinh	adj	1
+苹果	píng guǒ	quả táo|táo	n	1
+七	qī	số bảy|bảy	num	1
+钱	qián	tiền	n	1
+前面	qián miàn	phía trước|đằng trước	n	1
+请	qǐng	mời|xin	v	1
+去	qù	đi	v	1
+热	rè	nóng	adj	1
+人	rén	người	n	1
+认识	rèn shi	quen biết|làm quen	v	1
+三	sān	số ba|ba	num	1
+商店	shāng diàn	cửa hàng|cửa hiệu	n	1
+上午	shàng wǔ	buổi sáng	n	1
+少	shǎo	ít	adj	1
+谁	shéi	ai	pron	1
+什么	shén me	cái gì|gì	pron	1
+十	shí	số mười|mười	num	1
+是	shì	là	v	1
+书	shū	sách|quyển sách	n	1
+水	shuǐ	nước	n	1
+水果	shuǐ guǒ	hoa quả|trái cây	n	1
+睡觉	shuì jiào	ngủ|đi ngủ	v	1
+说话	shuō huà	nói chuyện|nói	v	1
+四	sì	số bốn|bốn	num	1
+岁	suì	tuổi	m	1
+他	tā	anh ấy|ông ấy	pron	1
+她	tā	cô ấy|chị ấy	pron	1
+太	tài	quá	adv	1
+天气	tiān qì	thời tiết	n	1
+听	tīng	nghe	v	1
+同学	tóng xué	bạn học|bạn cùng lớp	n	1
+我	wǒ	tôi	pron	1
+我们	wǒ men	chúng tôi|chúng ta	pron	1
+五	wǔ	số năm	num	1
+喜欢	xǐ huan	thích	v	1
+下午	xià wǔ	buổi chiều	n	1
+下雨	xià yǔ	mưa|trời mưa	v	1
+先生	xiān sheng	ông|ngài	n	1
+现在	xiàn zài	bây giờ|hiện tại	n	1
+想	xiǎng	muốn|nghĩ|nhớ	v	1
+小	xiǎo	nhỏ|bé	adj	1
+小姐	xiǎo jiě	cô|tiểu thư	n	1
+写	xiě	viết	v	1
+谢谢	xiè xie	cảm ơn	v	1
+星期	xīng qī	tuần|thứ	n	1
+学生	xué sheng	học sinh	n	1
+学习	xué xí	học|học tập	v	1
+学校	xué xiào	trường học|trường	n	1
+一	yī	số một|một	num	1
+衣服	yī fu	quần áo	n	1
+医生	yī shēng	bác sĩ	n	1
+医院	yī yuàn	bệnh viện	n	1
+椅子	yǐ zi	cái ghế|ghế	n	1
+有	yǒu	có	v	1
+月	yuè	tháng|mặt trăng	n	1
+在	zài	ở|tại	v	1
+再见	zài jiàn	tạm biệt	v	1
+怎么样	zěn me yàng	thế nào|ra sao	pron	1
+这	zhè	này|đây	pron	1
+中国	zhōng guó	Trung Quốc	n	1
+中午	zhōng wǔ	buổi trưa	n	1
+住	zhù	ở|sống	v	1
+桌子	zhuō zi	cái bàn|bàn	n	1
+字	zì	chữ	n	1
+昨天	zuó tiān	hôm qua	n	1
+坐	zuò	ngồi	v	1
+做	zuò	làm	v	1
+白	bái	trắng|màu trắng	adj	2
+百	bǎi	trăm|một trăm	num	2
+帮助	bāng zhù	giúp đỡ|giúp	v	2
+报纸	bào zhǐ	báo|tờ báo	n	2
+比	bǐ	so với|hơn	prep	2
+别	bié	đừng	adv	2
+宾馆	bīn guǎn	khách sạn|nhà nghỉ	n	2
+长	cháng	dài	adj	2
+唱歌	chàng gē	hát|ca hát	v	2
+穿	chuān	mặc	v	2
+次	cì	lần	m	2
+从	cóng	từ	prep	2
+错	cuò	sai	adj	2
+打篮球	dǎ lán qiú	chơi bóng rổ	v	2
+大家	dà jiā	mọi người	pron	2
+到	dào	đến	v	2
+等	děng	đợi|chờ	v	2
+弟弟	dì di	em trai	n	2
+第一	dì yī	thứ nhất|đầu tiên	num	2
+懂	dǒng	hiểu	v	2
+对	duì	đúng	adj	2
+房间	fáng jiān	phòng|căn phòng	n	2
+非常	fēi cháng	vô cùng|cực kỳ	adv	2
+服务员	fú wù yuán	nhân viên phục vụ|bồi bàn|phục vụ	n	2
+高	gāo	cao	adj	2
+告诉	gào su	nói cho biết|bảo	v	2
+哥哥	gē ge	anh trai	n	2
+给	gěi	cho|đưa	v	2
+公共汽车	gōng gòng qì chē	xe buýt	n	2
+公司	gōng sī	công ty	n	2
+贵	guì	đắt	adj	2
+孩子	hái zi	trẻ con|đứa trẻ|con	n	2
+好吃	hǎo chī	ngon	adj	2
+黑	hēi	đen|màu đen	adj	2
+红	hóng	đỏ|màu đỏ	adj	2
+欢迎	huān yíng	hoan nghênh|chào mừng	v	2
+回答	huí dá	trả lời	v	2
+机场	jī chǎng	sân bay	n	2
+鸡蛋	jī dàn	trứng gà|trứng	n	2
+教室	jiào shì	phòng học|lớp học	n	2
+姐姐	jiě jie	chị gái	n	2
+介绍	jiè shào	giới thiệu	v	2
+进	jìn	vào	v	2
+近	jìn	gần	adj	2
+觉得	jué de	cảm thấy|thấy	v	2
+咖啡	kā fēi	cà phê	n	2
+开始	kāi shǐ	bắt đầu	v	2
+考试	kǎo shì	thi|kỳ thi	v	2
+可能	kě néng	có lẽ|có khả năng	adv	2
+课	kè	bài học|tiết học	n	2
+快	kuài	nhanh	adj	2
+快乐	kuài lè	vui vẻ|hạnh phúc	adj	2
+累	lèi	mệt	adj	2
+离	lí	cách	prep	2
+路	lù	đường|con đường	n	2
+旅游	lǚ yóu	du lịch	v	2
+卖	mài	bán	v	2
+慢	màn	chậm	adj	2
+忙	máng	bận	adj	2
+每	měi	mỗi	pron	2
+妹妹	mèi mei	em gái	n	2
+门	mén	cửa	n	2
+面条	miàn tiáo	mì|sợi mì	n	2
+牛奶	niú nǎi	sữa bò|sữa	n	2
+旁边	páng biān	bên cạnh	n	2
+跑步	pǎo bù	chạy bộ	v	2
+便宜	pián yi	rẻ	adj	2
+票	piào	vé	n	2
+妻子	qī zi	vợ	n	2
+起床	qǐ chuáng	thức dậy|ngủ dậy	v	2
+千	qiān	nghìn|ngàn	num	2
+晴	qíng	nắng|trời nắng	adj	2
+去年	qù nián	năm ngoái	n	2
+上班	shàng bān	đi làm	v	2
+身体	shēn tǐ	cơ thể|sức khỏe	n	2
+生病	shēng bìng	bị ốm|ốm|bị bệnh	v	2
+生日	shēng rì	sinh nhật	n	2
+时间	shí jiān	thời gian	n	2
+事情	shì qing	việc|sự việc	n	2
+手表	shǒu biǎo	đồng hồ đeo tay	n	2
+手机	shǒu jī	điện thoại|điện thoại di động	n	2
+送	sòng	tặng|tiễn	v	2
+所以	suǒ yǐ	cho nên|vì vậy	conj	2
+它	tā	nó	pron	2
+踢足球	tī zú qiú	đá bóng|đá banh	v	2
+跳舞	tiào wǔ	nhảy múa|khiêu vũ|nhảy	v	2
+完	wán	xong|hết	v	2
+玩	wán	chơi	v	2
+晚上	wǎn shang	buổi tối	n	2
+为什么	wèi shén me	tại sao|vì sao	pron	2
+问	wèn	hỏi	v	2
+问题	wèn tí	vấn đề|câu hỏi	n	2
+西瓜	xī guā	dưa hấu	n	2
+希望	xī wàng	hy vọng|mong	v	2
+洗	xǐ	rửa|giặt	v	2
+小时	xiǎo shí	giờ đồng hồ|tiếng	n	2
+笑	xiào	cười	v	2
+新	xīn	mới	adj	2
+姓	xìng	họ	v	2
+休息	xiū xi	nghỉ ngơi|nghỉ	v	2
+雪	xuě	tuyết	n	2
+颜色	yán sè	màu sắc|màu	n	2
+眼睛	yǎn jing	mắt|con mắt	n	2
+药	yào	thuốc	n	2
+也	yě	cũng	adv	2
+已经	yǐ jīng	đã	adv	2
+一起	yì qǐ	cùng nhau	adv	2
+意思	yì si	ý nghĩa|ý	n	2
+因为	yīn wèi	bởi vì|vì	conj	2
+游泳	yóu yǒng	bơi|bơi lội	v	2
+右边	yòu bian	bên phải	n	2
+鱼	yú	cá|con cá	n	2
+远	yuǎn	xa	adj	2
+运动	yùn dòng	vận động|thể thao	v	2
+早上	zǎo shang	sáng sớm|buổi sáng	n	2
+丈夫	zhàng fu	chồng	n	2
+找	zhǎo	tìm	v	2
+真	zhēn	thật|thật sự	adv	2
+正在	zhèng zài	đang	adv	2
+知道	zhī dào	biết	v	2
+准备	zhǔn bèi	chuẩn bị	v	2
+走	zǒu	đi bộ|đi	v	2
+最	zuì	nhất	adv	2
+左边	zuǒ bian	bên trái	n	2

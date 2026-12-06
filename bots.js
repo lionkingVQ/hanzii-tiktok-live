@@ -39,6 +39,7 @@ function misfix(w) {
 
 // onChat(user, text): đưa bình luận vào game như bình luận TikTok. isLive(round): câu đó còn đang hỏi không
 // (đã sang công bố / câu khác thì bot thôi gõ, để đáp án không rơi vào màn công bố).
+const zhDecoy = (r, y) => (r.zh?.kind === 'pinyin' ? require('./zh').toneless(y.r) : r.zh?.kind === 'nghia' ? y.m : y.w); // bản Hanzii
 exports.create = ({ onChat, isLive = () => true }) => {
   const timers = [];
   const clear = () => timers.splice(0).forEach(clearTimeout);
@@ -153,7 +154,7 @@ exports.create = ({ onChat, isLive = () => true }) => {
       if (Math.random() < 0.5) {
         if (Math.random() < 0.2) at(r, u, g + rand(0.2, 0.45) * sec, miss());
         at(r, u, g + rand(0.4 * sec, sec - 1.5), w);
-      } else at(r, u, g + rand(0.2 * sec, sec - 1.5), Math.random() < 0.6 ? pick(bank()).w : miss());
+      } else at(r, u, g + rand(0.2 * sec, sec - 1.5), Math.random() < 0.6 ? zhDecoy(r, pick(bank())) : miss());
     }
   }
 

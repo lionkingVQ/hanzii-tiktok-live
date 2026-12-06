@@ -1,4 +1,4 @@
-// KỊCH BẢN LỜI DẪN của Ninja trên live Migii TOEIC (giọng đọc; không hiện chữ lên màn).
+// KỊCH BẢN LỜI DẪN của Panda trên live Migii TOEIC (giọng đọc; không hiện chữ lên màn).
 //
 // Mỗi mục là một danh sách câu. Game đọc hết danh sách theo thứ tự xáo ngẫu nhiên rồi mới quay lại câu cũ,
 // nên mục nào nghe lặp thì thêm câu vào mục đó. Sửa lời ngay trong file này, không cần đụng index.html.
@@ -12,7 +12,7 @@
 //   không nói app được ETS xác nhận; không hứa kết quả; không gọi tên người chơi ảo.
 window.KB = {
   // ---------- 1. Vào khung chơi (màn nghỉ giữa hai lượt) ----------
-  // Lần đầu một khung xuất hiện (và cứ 5 lần một lần) Ninja đọc đủ luật — lời đủ nằm ở SEG_INTRO trong index.html.
+  // Lần đầu một khung xuất hiện (và cứ 5 lần một lần) Panda đọc đủ luật — lời đủ nằm ở SEG_INTRO trong index.html.
   // Các lần còn lại: một câu "sang_khung" + một câu luật gọn của khung đó.
   sang_khung: [
     'Đến giờ {khung}!',
@@ -43,6 +43,31 @@ window.KB = {
       gon: ['Nhìn emoji, đoán từ tiếng Anh rồi gõ vào bình luận nhé!', 'Mỗi câu vài emoji, ghép nghĩa lại là ra từ tiếng Anh!', 'Chữ cái gợi ý sẽ mở dần, gõ sai thì gõ lại được nha!'],
       chao: ['Nhìn emoji trên màn hình rồi gõ từ tiếng Anh để chơi cùng nha!', 'Vào chơi luôn nè, đoán được từ nào gõ từ đó nhé!'],
       moi: ['Mọi người đang xem ơi, mấy emoji này là từ tiếng Anh nào? Gõ thử vào bình luận nhé!', 'Ai đoán ra chưa? Gõ từ tiếng Anh vào bình luận nha!'],
+    },
+    // ---- Bản Hanzii ----
+    zhpinyin: {
+      ten: 'gõ pinyin',
+      gon: ['Nhìn chữ Hán, gõ pinyin vào bình luận nhé, không cần dấu thanh!', 'Gõ pinyin không dấu là được, ví dụ xuexi nha!', 'Chữ cái gợi ý sẽ mở dần, gõ sai thì gõ lại nhé!'],
+      chao: ['Nhìn chữ Hán trên màn hình rồi gõ pinyin để chơi cùng nha!'],
+      moi: ['Mọi người đang xem ơi, chữ Hán này đọc thế nào? Gõ pinyin vào bình luận nhé!'],
+    },
+    zhhanzi: {
+      ten: 'viết chữ Hán',
+      gon: ['Nhìn nghĩa và pinyin, gõ chữ Hán vào bình luận nhé!', 'Bật bàn phím tiếng Trung lên và gõ chữ Hán nha!'],
+      chao: ['Có bàn phím tiếng Trung thì vào gõ chữ Hán cùng nha!'],
+      moi: ['Từ này viết chữ Hán thế nào? Gõ vào bình luận nhé!'],
+    },
+    zhnghia: {
+      ten: 'đoán nghĩa',
+      gon: ['Nhìn chữ Hán, gõ nghĩa tiếng Việt vào bình luận nhé!', 'Gõ không dấu cũng được tính nha!'],
+      chao: ['Biết nghĩa chữ Hán này không? Gõ vào bình luận để chơi cùng nha!'],
+      moi: ['Mọi người đang xem ơi, chữ Hán này nghĩa là gì? Gõ tiếng Việt vào bình luận nhé!'],
+    },
+    zhnghe: {
+      ten: 'nghe chọn chữ',
+      gon: ['Nghe Panda đọc rồi chọn chữ Hán đúng, gõ A, B, C hoặc D nhé!'],
+      chao: ['Nghe từ tiếng Trung rồi gõ A, B, C hoặc D để chơi cùng nha!'],
+      moi: ['Nghe kỹ nè, chữ Hán nào đúng? Gõ A, B, C hoặc D nhé!'],
     },
     flag: {
       ten: 'đoán quốc kỳ',
@@ -88,7 +113,7 @@ window.KB = {
     },
     listenmean: {
       ten: 'nghe và chọn nghĩa',
-      gon: ['Ninja đọc một lần thôi, nghe kỹ rồi chọn nghĩa nha!', 'Chữ cái hiện dần, ai nghe ra trước thì chọn nghĩa liền!', 'Nghe xong gõ A, B, C hoặc D nhé!'],
+      gon: ['Panda đọc một lần thôi, nghe kỹ rồi chọn nghĩa nha!', 'Chữ cái hiện dần, ai nghe ra trước thì chọn nghĩa liền!', 'Nghe xong gõ A, B, C hoặc D nhé!'],
       chao: ['Nghe từ tiếng Anh rồi gõ A, B, C hoặc D để chơi cùng nha!', 'Vào chơi luôn nè, nghe rồi chọn nghĩa nhé!'],
       moi: ['Mọi người đang xem ơi, nghe rồi gõ A, B, C hoặc D vào bình luận nha!', 'Ai nghe ra từ này không? Chọn nghĩa đi nào!'],
     },
@@ -106,13 +131,13 @@ window.KB = {
     },
     fillin: {
       ten: 'điền từ',
-      gon: ['Chọn từ điền vào chỗ trống, gõ A, B, C hoặc D!', 'Sau mỗi câu Ninja giải thích vì sao đúng nha!', 'Đọc cả câu rồi chọn từ hợp nhất nhé!'],
+      gon: ['Chọn từ điền vào chỗ trống, gõ A, B, C hoặc D!', 'Sau mỗi câu Panda giải thích vì sao đúng nha!', 'Đọc cả câu rồi chọn từ hợp nhất nhé!'],
       chao: ['Gõ A, B, C hoặc D vào bình luận để chơi cùng nha!', 'Vào chơi luôn nè, chọn từ điền vào chỗ trống nhé!'],
       moi: ['Mọi người đang xem ơi, gõ A, B, C hoặc D vào bình luận để chơi cùng nha!', 'Chỗ trống này điền từ gì? Ai thử nào!'],
     },
     errhunt: {
       ten: 'săn lỗi',
-      gon: ['Mỗi câu sai một từ. Gõ từ sai, dấu gạch, rồi từ đúng nhé!', 'Tìm từ viết sai rồi sửa lại giúp Ninja nha!', 'Soi kỹ từng từ, ai sửa trước được nhiều điểm hơn!'],
+      gon: ['Mỗi câu sai một từ. Gõ từ sai, dấu gạch, rồi từ đúng nhé!', 'Tìm từ viết sai rồi sửa lại giúp Panda nha!', 'Soi kỹ từng từ, ai sửa trước được nhiều điểm hơn!'],
       chao: ['Gõ từ sai, dấu gạch, rồi từ đúng để chơi cùng nha!', 'Vào chơi luôn nè, tìm từ sai trong câu rồi sửa lại nhé!'],
       moi: ['Mọi người đang xem ơi, tìm từ sai trong câu rồi gõ từ sai gạch từ đúng nhé!', 'Ai thấy lỗi chưa? Gõ vào bình luận nha!'],
     },
@@ -135,12 +160,12 @@ window.KB = {
       moi: ['Mọi người đang xem ơi, nghe câu tiếng Anh rồi gõ lại cả câu vào bình luận nhé!', 'Ai nghe ra câu này chưa? Gõ thử đi nào!'],
     },
     // Các khung chưa nằm trong chương trình của kênh nào: chỉ cần tên và luật gọn.
-    class: { ten: 'học từ mới', gon: ['Nghe Ninja dạy từ mới, lát nữa kiểm tra nhé!', 'Học xong là Ninja gọi tên từng bạn đó!'] },
+    class: { ten: 'học từ mới', gon: ['Nghe Panda dạy từ mới, lát nữa kiểm tra nhé!', 'Học xong là Panda gọi tên từng bạn đó!'] },
     quiz: { ten: 'đố nhanh', gon: ['Gõ số một đến bốn, càng nhanh càng nhiều điểm!', 'Thấy đáp án là gõ số liền nha!'] },
-    reverse: { ten: 'chọn từ tiếng Anh', gon: ['Ninja đọc nghĩa tiếng Việt, mọi người gõ số chọn từ nha!', 'Nghe nghĩa, chọn đúng từ tiếng Anh nhé!'] },
+    reverse: { ten: 'chọn từ tiếng Anh', gon: ['Panda đọc nghĩa tiếng Việt, mọi người gõ số chọn từ nha!', 'Nghe nghĩa, chọn đúng từ tiếng Anh nhé!'] },
     listen: { ten: 'luyện tai', gon: ['Không hiện chữ đâu, nghe kỹ rồi chọn nghĩa nhé!', 'Chỉ nghe thôi nha, gõ số chọn nghĩa đúng!'] },
     team: { ten: 'so găng hai đội', gon: ['Gõ tên đội để chọn phe, trả lời đúng để kéo điểm cho đội!', 'Chọn phe đi nào, đội nào thắng đây?'] },
-    type: { ten: 'nghe và gõ chính tả', gon: ['Nghe Ninja đọc rồi gõ từ tiếng Anh vào bình luận nhé!', 'Nhìn nghĩa, nghe đọc, gõ lại cho đúng chính tả nha!'] },
+    type: { ten: 'nghe và gõ chính tả', gon: ['Nghe Panda đọc rồi gõ từ tiếng Anh vào bình luận nhé!', 'Nhìn nghĩa, nghe đọc, gõ lại cho đúng chính tả nha!'] },
   },
   // Khung không có câu riêng ở trên thì dùng hai mục này.
   chao_cach_choi: ['Gõ số từ một đến bốn vào bình luận để chơi cùng nha!', 'Vào chơi luôn nè, gõ số một, hai, ba hoặc bốn nhé!', 'Trả lời đúng nhanh nhất được mười điểm đó!'],
@@ -167,18 +192,18 @@ window.KB = {
   tang_toc: ['Ván cuối, tăng tốc! Từ năm chữ cái, mọi người được đổi một hoặc hai chữ nhé!', 'Tăng tốc nào cả nhà! Ván này từ năm chữ, đổi được tới hai chữ cái!', 'Ván quyết định đây! Từ năm chữ cái, đổi một hoặc hai chữ để giành từ!'],
   // Thế chữ: {ten} tặng quà đổi sang từ mới và thành người giữ từ · hệ thống tự ra từ mới khi chuỗi đã dài
   chain_qua_doi_tu: ['{ten} đổi sang từ mới và đang giữ từ!', 'Từ mới của {ten} đây, ai thế được nào?', '{ten} vừa ra từ mới, mọi người thế thử xem!'],
-  chain_tu_moi: ['Chuỗi dài quá rồi, Ninja đổi từ mới nhé!', 'Đổi gió chút nào, từ mới đây!', 'Chuỗi này dài ghê! Ninja ra từ mới nha!'],
+  chain_tu_moi: ['Chuỗi dài quá rồi, Panda đổi từ mới nhé!', 'Đổi gió chút nào, từ mới đây!', 'Chuỗi này dài ghê! Panda ra từ mới nha!'],
   nhac_emoji: ['Gõ từ tiếng Anh vào bình luận nhé!', 'Đoán ra thì gõ liền nha!'],
   hoi_emoji: ['Mấy emoji này là từ gì?', 'Đoán xem đây là từ tiếng Anh nào!', 'Nhìn emoji, đoán từ nào!', 'Ai đoán ra trước nào?', 'Ghép nghĩa các emoji lại xem!', 'Từ nào đây cả nhà?', 'Emoji này nói gì nhỉ?'],
   dap_an_emoji: ['Đáp án là', 'Đáp án đúng là', 'Chính là'],
-  // Đoán quốc kỳ: câu hỏi, câu nhắc, và câu Ninja nói lúc 4 đáp án gợi ý vừa hiện (sau 10 giây chưa ai đúng)
+  // Đoán quốc kỳ: câu hỏi, câu nhắc, và câu Panda nói lúc 4 đáp án gợi ý vừa hiện (sau 10 giây chưa ai đúng)
   nhac_flag: ['Gõ tên nước bằng tiếng Anh nhé!', 'Nhớ gõ tiếng Anh mới tính điểm nha!'],
   hoi_flag: ['Đây là quốc kỳ nước nào?', 'Lá cờ này của nước nào nhỉ?', 'Ai nhận ra lá cờ này nào?', 'Cờ nước nào đây cả nhà?', 'Nước nào đây ta?', 'Nhìn cờ, đoán tên nước nào!'],
-  goi_y_flag: ['Gợi ý nè! Chọn một trong bốn tên rồi gõ lại nhé!', 'Bốn đáp án đây, chọn một tên rồi gõ vào bình luận nha!', 'Khó hả? Ninja gợi ý bốn tên nè, gõ lại tên đúng nhé!', 'Gợi ý tới rồi! Một trong bốn tên này đó, gõ thử đi nào!'],
+  goi_y_flag: ['Gợi ý nè! Chọn một trong bốn tên rồi gõ lại nhé!', 'Bốn đáp án đây, chọn một tên rồi gõ vào bình luận nha!', 'Khó hả? Panda gợi ý bốn tên nè, gõ lại tên đúng nhé!', 'Gợi ý tới rồi! Một trong bốn tên này đó, gõ thử đi nào!'],
   nhac_haitu: ['Gõ tên tiếng Anh của hình nhé!', 'Biết từ nào gõ từ đó nha!'],
   // Hái từ: {chu_de} = tên chủ đề của bảng (Trường học, Động vật hoang dã…)
   hoi_haitu: ['Chủ đề {chu_de}! Hái từ nào cả nhà!', 'Bảng mới, chủ đề {chu_de}. Ai hái được nhiều nhất nào?', 'Chủ đề {chu_de} nè, hình nào bạn biết tên tiếng Anh?', 'Nhanh tay hái từ nào, chủ đề {chu_de}!'],
-  het_gio_haitu: ['Hết giờ! Cùng học các từ chưa ai hái nhé!', 'Hết giờ rồi! Học nhanh mấy từ mới nào!', 'Hết giờ! Nhìn thẻ, nghe Ninja đọc và nhớ từ mới nha!'],
+  het_gio_haitu: ['Hết giờ! Cùng học các từ chưa ai hái nhé!', 'Hết giờ rồi! Học nhanh mấy từ mới nào!', 'Hết giờ! Nhìn thẻ, nghe Panda đọc và nhớ từ mới nha!'],
   // Hái từ: {ten} là người thật hái nhiều nhất bảng ({n} từ), được thưởng năm điểm
   haitu_top: ['{ten} hái nhiều nhất, {n} từ, thưởng năm điểm!', 'Vua hái từ bảng này là {ten} với {n} từ! Cộng năm điểm!', '{ten} hái được {n} từ, nhiều nhất bảng! Thêm năm điểm nhé!'],
   nhac_bricky: ['Ghép được từ nào gõ từ đó nhé!', 'Từ ba chữ cái trở lên nha!'],
@@ -189,7 +214,7 @@ window.KB = {
   // Bricky, bảng cuối của lượt (về đích): 6 chữ cái, nhiều từ hơn, thời gian dài hơn, mọi điểm nhân đôi
   bricky_cuoi: ['Bảng cuối! Sáu chữ cái, nhiều từ hơn, và mọi điểm nhân đôi!', 'Bảng cuối đây cả nhà! Khó hơn nhưng điểm nhân đôi, cơ hội lật kèo nhé!', 'Bảng quyết định! Sáu chữ cái, mỗi từ hai điểm, điền đủ bảng thưởng hai mươi điểm!'],
   bricky_du_cuoi: ['{ten} điền đủ bảng cuối đầu tiên, cộng hai mươi điểm!', 'Wow, {ten} điền đủ cả bảng cuối rồi! Thưởng hai mươi điểm!'],
-  // Thêm bớt 1 chữ: hỏi theo lệnh trên màn (sau câu hỏi Ninja đọc "Nghĩa là …"), mot_chu_do = mở chặng về đích, mot_chu_nham = công bố cặp từ dễ nhầm ("Đáp án là X. Đừng nhầm với Y là …")
+  // Thêm bớt 1 chữ: hỏi theo lệnh trên màn (sau câu hỏi Panda đọc "Nghĩa là …"), mot_chu_do = mở chặng về đích, mot_chu_nham = công bố cặp từ dễ nhầm ("Đáp án là X. Đừng nhầm với Y là …")
   hoi_mot_chu_them: ['Thêm một chữ cái để thành từ đúng!', 'Chữ này đang thiếu một chữ cái!', 'Thiếu một chữ, ai thêm được nào?', 'Thêm một chữ là ra từ gì đây?', 'Chữ nào bị mất nhỉ?'],
   hoi_mot_chu_bot: ['Bớt một chữ cái để thành từ đúng!', 'Chữ này đang thừa một chữ cái!', 'Thừa một chữ, ai bớt được nào?', 'Bớt một chữ là ra từ gì đây?', 'Chữ nào bị thừa nhỉ?'],
   nhac_mot_chu: ['Gõ cả từ đúng vào bình luận nhé!', 'Sai thì gõ lại được nha!'],
@@ -222,7 +247,7 @@ window.KB = {
   hunt_bomb: ['Đủ hai mươi mana! Thả bom nào!', 'Hai mươi mana, bom nổ chữ thập luôn!', 'Bom tới đây, tránh ra nào!'],
   hunt_checker: ['Ba mươi mana! Nổ nửa bàn cờ luôn!', 'Đầy mana rồi, cả bàn cờ nổ tung!', 'Tuyệt vời! Ba mươi mana, nổ hết ô đen!'],
   hunt_doi_bang: ['Chưa ai tìm ra, đổi bảng mới nhé!', 'Bảng này khó quá, đổi bảng nào!'],
-  het_gio_startend: ['Hết giờ! Ví dụ đáp án nè.', 'Hết giờ rồi! Vài từ gợi ý nhé.', 'Dừng tay nào! Ninja đọc vài đáp án nha.'],
+  het_gio_startend: ['Hết giờ! Ví dụ đáp án nè.', 'Hết giờ rồi! Vài từ gợi ý nhé.', 'Dừng tay nào! Panda đọc vài đáp án nha.'],
   chain_thang: ['{ten} thắng ván! Cộng mười điểm!', '{ten} giữ được từ đến cùng, cộng mười điểm!', 'Ván này thuộc về {ten}! Cộng mười điểm!'],
   chain_thang_x2: ['{ten} thắng ván, điểm nhân đôi! Cộng hai mươi điểm!', '{ten} giữ được từ đến cùng, nhân đôi thành hai mươi điểm!', 'Ván này thuộc về {ten}! Nhân đôi, cộng hai mươi điểm!'],
   chain_hoa: ['Ván này chưa ai thế được từ!', 'Chưa ai đổi được chữ nào, ván sau nhé!'],
@@ -267,7 +292,7 @@ window.KB = {
     'Cảm ơn {ten} đã tặng {qua}!',
     'Cảm ơn {ten} nha, {qua} đẹp quá!',
     '{ten} vừa tặng {qua}, cảm ơn bạn!',
-    'Ninja nhận được {qua} từ {ten} rồi, cảm ơn nhé!',
+    'Panda nhận được {qua} từ {ten} rồi, cảm ơn nhé!',
     'Cảm ơn {qua} của {ten}!',
   ],
   qua_to: [
