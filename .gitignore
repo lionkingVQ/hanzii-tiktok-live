@@ -39,3 +39,4 @@ data/thu-giong/
 public/fonts/SVN-Avo*.ttf
 # giao diện chọn trên màn điều khiển, mỗi server một file (server.js setSkin)
 data/giao-dien-*.json
+data/chrome-*/

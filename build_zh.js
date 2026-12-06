@@ -13,8 +13,14 @@ const path = require('path');
 const zh = require('./zh');
 
 const args = process.argv.slice(2);
-const IN = path.resolve(__dirname, args.includes('--in') ? args[args.indexOf('--in') + 1] : 'data/zh/sheet');
-const OUT = path.join(__dirname, 'data', 'zh');
+const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
+// --topic <mã>: kênh chủ đề (data/zh/topic/kenh.json). Đọc data/zh/topic/src/<mã>.json, ghi data/zh/topic/<mã>/bank.json + word.json
+const TOPIC = opt('--topic');
+const KENH = TOPIC ? JSON.parse(fs.readFileSync(path.join(__dirname, 'data/zh/topic/kenh.json'), 'utf8'))[TOPIC] : null;
+if (TOPIC && !KENH) { console.error(`Không có kênh chủ đề "${TOPIC}" trong data/zh/topic/kenh.json`); process.exit(1); }
+const IN = path.resolve(__dirname, opt('--in') || (TOPIC ? `data/zh/topic/src/${TOPIC}.json` : 'data/zh/sheet'));
+const OUT = path.join(__dirname, 'data', 'zh', ...(TOPIC ? ['topic', TOPIC] : []));
+const rel = (f) => path.relative(__dirname, f).replace(/\\/g, '/');
 
 function fromTsv(text) {
   return text.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l, i) => {
@@ -26,11 +32,26 @@ function fromTsv(text) {
 const fromJson = (arr) => arr.map((x) => ({ w: x.w, py: x.py, vi: [].concat(x.vi), pos: x.pos || '', hsk: Number(x.hsk) || 1 }));
 
 let raw;
-if (fs.statSync(IN).isDirectory()) {
-  const r = require('./sheet_zh').fromSheetDir(IN);
-  raw = r.raw;
-  if (r.notes.length) { fs.writeFileSync(path.join(OUT, 'sheet-ghi-chu.txt'), r.notes.join('\n') + '\n'); console.log(`${r.notes.length} ghi chú (từ bỏ / gộp) → data/zh/sheet-ghi-chu.txt`); }
-} else raw = IN.endsWith('.json') ? fromJson(JSON.parse(fs.readFileSync(IN, 'utf8'))) : fromTsv(fs.readFileSync(IN, 'utf8'));
+fs.mkdirSync(OUT, { recursive: true });
+const sheetNotes = (r) => {
+  if (!r.notes.length) return r.raw;
+  const f = path.join(OUT, TOPIC ? 'ghi-chu.txt' : 'sheet-ghi-chu.txt');
+  fs.writeFileSync(f, r.notes.join('\n') + '\n');
+  console.log(`${r.notes.length} ghi chú (từ bỏ / gộp) → ${rel(f)}`);
+  return r.raw;
+};
+if (TOPIC) {
+  // dòng sai trong sổ chủ đề: data/zh/topic/bo-qua.tsv (kênh, chữ Hán, lý do)
+  const skip = new Map();
+  try {
+    for (const l of fs.readFileSync(path.join(__dirname, 'data/zh/topic/bo-qua.tsv'), 'utf8').split(/\r?\n/)) {
+      const [k, w, why] = l.split('\t');
+      if (k === TOPIC && w) skip.set(w.trim(), (why || '').trim());
+    }
+  } catch {}
+  raw = sheetNotes(require('./sheet_zh').fromSheetFile(IN, skip));
+} else if (fs.statSync(IN).isDirectory()) raw = sheetNotes(require('./sheet_zh').fromSheetDir(IN));
+else raw = IN.endsWith('.json') ? fromJson(JSON.parse(fs.readFileSync(IN, 'utf8'))) : fromTsv(fs.readFileSync(IN, 'utf8'));
 for (const x of raw) x.m = x.m || x.vi[0]; // nghĩa hiển thị
 
 // Kiểm kho: chữ Hán thật, pinyin có số âm tiết = số chữ, không trùng
@@ -88,20 +109,21 @@ function questionsFor(level, all) {
   return { words, qs };
 }
 
-fs.mkdirSync(OUT, { recursive: true });
-// Kho chung: r = pinyin (trường phiên âm của bản gốc), m = nghĩa chính, vi = mọi nghĩa được chấm đúng, cid = cấp HSK (lọc bằng --level)
-const bank = raw.map((x) => ({ w: x.w, r: zh.pyShow(x.py), m: x.m, vi: x.vi, pos: x.pos, cid: String(x.hsk), course: `HSK ${x.hsk}`, lesson: '' }));
+// Kho chung: r = pinyin (trường phiên âm của bản gốc), m = nghĩa chính, vi = mọi nghĩa được chấm đúng,
+// cid = cấp HSK (lọc bằng --level); kênh chủ đề: cid = mã chủ đề (server chạy --level all)
+const label = (x) => (KENH ? KENH.ten : `HSK ${x.hsk}`);
+const bank = raw.map((x) => ({ w: x.w, r: zh.pyShow(x.py), m: x.m, vi: x.vi, pos: x.pos, cid: TOPIC || String(x.hsk), course: label(x), lesson: '' }));
 fs.writeFileSync(path.join(OUT, 'bank.json'), '[\n' + bank.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
-console.log(`data/zh/bank.json: ${bank.length} từ (nguồn ${path.relative(__dirname, IN)})`);
+console.log(`${rel(path.join(OUT, 'bank.json'))}: ${bank.length} từ (nguồn ${rel(IN)})`);
 
 for (const lv of [...new Set(raw.map((x) => x.hsk))].sort()) {
   const { words, qs } = questionsFor(lv, raw);
   const by = qs.reduce((o, q) => ((o[q.t] = (o[q.t] || 0) + 1), o), {});
-  const file = path.join(OUT, `word-hsk${lv}.json`);
+  const file = path.join(OUT, TOPIC ? 'word.json' : `word-hsk${lv}.json`);
   fs.writeFileSync(file, JSON.stringify({
-    moc: `HSK ${lv}`, nguon: path.relative(__dirname, IN),
+    moc: KENH ? KENH.ten : `HSK ${lv}`, nguon: rel(IN),
     words: words.map((x) => ({ w: x.w, pos: x.pos, vi: x.vi, py: zh.pyShow(x.py) })),
     questions: qs,
   }, null, 1));
-  console.log(`${path.relative(__dirname, file)}: ${words.length} từ, ${qs.length} câu (${Object.entries(by).map(([t, n]) => `${t} ${n}`).join(' · ')})`);
+  console.log(`${rel(file)}: ${words.length} từ, ${qs.length} câu (${Object.entries(by).map(([t, n]) => `${t} ${n}`).join(' · ')})`);
 }

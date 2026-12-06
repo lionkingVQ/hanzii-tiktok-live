@@ -1,0 +1,6211 @@
+{
+ "moc": "Giấc ngủ",
+ "nguon": "data/zh/topic/src/giac-ngu.json",
+ "words": [
+  {
+   "w": "梦魇",
+   "pos": "",
+   "vi": [
+    "Ác mộng"
+   ],
+   "py": "mèng yǎn"
+  },
+  {
+   "w": "睡袍",
+   "pos": "",
+   "vi": [
+    "Áo ngủ (của đàn bà",
+    "trẻ con)"
+   ],
+   "py": "shuì páo"
+  },
+  {
+   "w": "寝饭",
+   "pos": "",
+   "vi": [
+    "Ăn uống trên giường"
+   ],
+   "py": "qǐn fàn"
+  },
+  {
+   "w": "寝食",
+   "pos": "",
+   "vi": [
+    "Ăn và ngủ"
+   ],
+   "py": "qǐn shí"
+  },
+  {
+   "w": "发作性睡病",
+   "pos": "",
+   "vi": [
+    "Bệnh ngủ rũ"
+   ],
+   "py": "fā zuò xìng shuì bìng"
+  },
+  {
+   "w": "箍眼",
+   "pos": "",
+   "vi": [
+    "Bịt che mắt"
+   ],
+   "py": "gū yǎn"
+  },
+  {
+   "w": "寝具",
+   "pos": "",
+   "vi": [
+    "Bộ đồ giường (giường",
+    "chăn )"
+   ],
+   "py": "qǐn jù"
+  },
+  {
+   "w": "困惑",
+   "pos": "",
+   "vi": [
+    "Bối rối",
+    "mơ màng"
+   ],
+   "py": "kùn huò"
+  },
+  {
+   "w": "早晨",
+   "pos": "",
+   "vi": [
+    "Buổi sáng"
+   ],
+   "py": "zǎo chén"
+  },
+  {
+   "w": "困",
+   "pos": "",
+   "vi": [
+    "Buồn ngủ"
+   ],
+   "py": "kùn"
+  },
+  {
+   "w": "困睡",
+   "pos": "",
+   "vi": [
+    "Buồn ngủ"
+   ],
+   "py": "kùn shuì"
+  },
+  {
+   "w": "渴睡",
+   "pos": "",
+   "vi": [
+    "Buồn ngủ"
+   ],
+   "py": "kě shuì"
+  },
+  {
+   "w": "昏昏欲睡",
+   "pos": "",
+   "vi": [
+    "Buồn ngủ mơ màng"
+   ],
+   "py": "hūn hūn yù shuì"
+  },
+  {
+   "w": "困倦",
+   "pos": "",
+   "vi": [
+    "Buồn ngủ",
+    "mệt mỏi"
+   ],
+   "py": "kùn juàn"
+  },
+  {
+   "w": "情绪不稳定",
+   "pos": "",
+   "vi": [
+    "Cảm xúc không ổn định"
+   ],
+   "py": "qíng xù bù wěn dìng"
+  },
+  {
+   "w": "高血压",
+   "pos": "",
+   "vi": [
+    "Cao huyết áp"
+   ],
+   "py": "gāo xuè yā"
+  },
+  {
+   "w": "被窝",
+   "pos": "",
+   "vi": [
+    "Chăn mền"
+   ],
+   "py": "bèi wō"
+  },
+  {
+   "w": "睡眠质量",
+   "pos": "",
+   "vi": [
+    "Chất lượng giấc ngủ"
+   ],
+   "py": "shuì mián zhì liàng"
+  },
+  {
+   "w": "合眼",
+   "pos": "",
+   "vi": [
+    "Chợp mắt"
+   ],
+   "py": "hé yǎn"
+  },
+  {
+   "w": "小睡",
+   "pos": "",
+   "vi": [
+    "Chợp mắt"
+   ],
+   "py": "xiǎo shuì"
+  },
+  {
+   "w": "打盹",
+   "pos": "",
+   "vi": [
+    "Chợp mắt",
+    "ngủ gật"
+   ],
+   "py": "dǎ dǔn"
+  },
+  {
+   "w": "闹铃",
+   "pos": "",
+   "vi": [
+    "Chuông báo thức"
+   ],
+   "py": "nào líng"
+  },
+  {
+   "w": "夜惊症",
+   "pos": "",
+   "vi": [
+    "Chứng kinh hoàng ban đêm"
+   ],
+   "py": "yè jīng zhèng"
+  },
+  {
+   "w": "睡眠瘫痪",
+   "pos": "",
+   "vi": [
+    "Chứng liệt khi ngủ",
+    "liệt trong giấc ngủ"
+   ],
+   "py": "shuì mián tān huàn"
+  },
+  {
+   "w": "失眠症",
+   "pos": "",
+   "vi": [
+    "Chứng mất ngủ"
+   ],
+   "py": "shī mián zhèng"
+  },
+  {
+   "w": "多梦症",
+   "pos": "",
+   "vi": [
+    "Chứng mơ nhiều"
+   ],
+   "py": "duō mèng zhèng"
+  },
+  {
+   "w": "磨牙症",
+   "pos": "",
+   "vi": [
+    "Chứng nghiến răng khi ngủ"
+   ],
+   "py": "mó yá zhèng"
+  },
+  {
+   "w": "昏睡症",
+   "pos": "",
+   "vi": [
+    "Chứng ngủ lịm"
+   ],
+   "py": "hūn shuì zhèng"
+  },
+  {
+   "w": "睡意",
+   "pos": "",
+   "vi": [
+    "Cơn buồn ngủ"
+   ],
+   "py": "shuì yì"
+  },
+  {
+   "w": "渐入梦乡",
+   "pos": "",
+   "vi": [
+    "Dần dần vào giấc ngủ"
+   ],
+   "py": "jiàn rù mèng xiāng"
+  },
+  {
+   "w": "早起",
+   "pos": "",
+   "vi": [
+    "Dậy sớm"
+   ],
+   "py": "zǎo qǐ"
+  },
+  {
+   "w": "易怒",
+   "pos": "",
+   "vi": [
+    "Dễ cáu kỉnh"
+   ],
+   "py": "yì nù"
+  },
+  {
+   "w": "叫早服务",
+   "pos": "",
+   "vi": [
+    "Dịch vụ báo thức"
+   ],
+   "py": "jiào zǎo fú wù"
+  },
+  {
+   "w": "叫醒",
+   "pos": "",
+   "vi": [
+    "Đánh thức"
+   ],
+   "py": "jiào xǐng"
+  },
+  {
+   "w": "头痛",
+   "pos": "",
+   "vi": [
+    "Đau đầu"
+   ],
+   "py": "tóu tòng"
+  },
+  {
+   "w": "更阑人静",
+   "pos": "",
+   "vi": [
+    "Đêm khuya thanh vắng"
+   ],
+   "py": "gèng lán rén jìng"
+  },
+  {
+   "w": "入寝",
+   "pos": "",
+   "vi": [
+    "Đi ngủ"
+   ],
+   "py": "rù qǐn"
+  },
+  {
+   "w": "就寝",
+   "pos": "",
+   "vi": [
+    "Đi ngủ"
+   ],
+   "py": "jiù qǐn"
+  },
+  {
+   "w": "归寝",
+   "pos": "",
+   "vi": [
+    "Đi ngủ"
+   ],
+   "py": "guī qǐn"
+  },
+  {
+   "w": "打睡",
+   "pos": "",
+   "vi": [
+    "Đi ngủ"
+   ],
+   "py": "dǎ shuì"
+  },
+  {
+   "w": "入睡",
+   "pos": "",
+   "vi": [
+    "Đi vào giấc ngủ"
+   ],
+   "py": "rù shuì"
+  },
+  {
+   "w": "闹钟",
+   "pos": "",
+   "vi": [
+    "Đồng hồ báo thức"
+   ],
+   "py": "nào zhōng"
+  },
+  {
+   "w": "早晨闹钟",
+   "pos": "",
+   "vi": [
+    "Đồng hồ báo thức buổi sáng"
+   ],
+   "py": "zǎo chén nào zhōng"
+  },
+  {
+   "w": "睡椅",
+   "pos": "",
+   "vi": [
+    "Ghế ngủ"
+   ],
+   "py": "shuì yǐ"
+  },
+  {
+   "w": "免疫力下降",
+   "pos": "",
+   "vi": [
+    "Giảm khả năng miễn dịch"
+   ],
+   "py": "miǎn yì lì xià jiàng"
+  },
+  {
+   "w": "记忆力下降",
+   "pos": "",
+   "vi": [
+    "Giảm trí nhớ"
+   ],
+   "py": "jì yì lì xià jiàng"
+  },
+  {
+   "w": "睡梦",
+   "pos": "",
+   "vi": [
+    "Giấc mơ"
+   ],
+   "py": "shuì mèng"
+  },
+  {
+   "w": "黄粱梦",
+   "pos": "",
+   "vi": [
+    "Giấc mơ vàng"
+   ],
+   "py": "huáng liáng mèng"
+  },
+  {
+   "w": "睡眠",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ"
+   ],
+   "py": "shuì mián"
+  },
+  {
+   "w": "瞑眠",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ cuối cùng"
+   ],
+   "py": "míng mián"
+  },
+  {
+   "w": "充足睡眠",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ đủ"
+   ],
+   "py": "chōng zú shuì mián"
+  },
+  {
+   "w": "健康睡眠",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ lành mạnh"
+   ],
+   "py": "jiàn kāng shuì mián"
+  },
+  {
+   "w": "盹儿",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ ngắn"
+   ],
+   "py": "dǔnr"
+  },
+  {
+   "w": "深睡眠",
+   "pos": "",
+   "vi": [
+    "Giấc ngủ sâu"
+   ],
+   "py": "shēn shuì mián"
+  },
+  {
+   "w": "被台",
+   "pos": "",
+   "vi": [
+    "Giường"
+   ],
+   "py": "bèi tái"
+  },
+  {
+   "w": "卧铺",
+   "pos": "",
+   "vi": [
+    "Giường nằm"
+   ],
+   "py": "wò pù"
+  },
+  {
+   "w": "寝床",
+   "pos": "",
+   "vi": [
+    "Giường ngủ"
+   ],
+   "py": "qǐn chuáng"
+  },
+  {
+   "w": "床位",
+   "pos": "",
+   "vi": [
+    "Giường ngủ"
+   ],
+   "py": "chuáng wèi"
+  },
+  {
+   "w": "暖炕",
+   "pos": "",
+   "vi": [
+    "Giường sưởi ấm"
+   ],
+   "py": "nuǎn kàng"
+  },
+  {
+   "w": "枕头",
+   "pos": "",
+   "vi": [
+    "Gối"
+   ],
+   "py": "zhěn tou"
+  },
+  {
+   "w": "高枕",
+   "pos": "",
+   "vi": [
+    "Gối cao"
+   ],
+   "py": "gāo zhěn"
+  },
+  {
+   "w": "安枕",
+   "pos": "",
+   "vi": [
+    "Gối ngủ"
+   ],
+   "py": "ān zhěn"
+  },
+  {
+   "w": "睡眠相位后移综合症",
+   "pos": "",
+   "vi": [
+    "Hội chứng chậm pha giấc ngủ"
+   ],
+   "py": "shuì mián xiàng wèi hòu yí zòng hé zhèng"
+  },
+  {
+   "w": "不宁腿综合症",
+   "pos": "",
+   "vi": [
+    "Hội chứng chân không yên"
+   ],
+   "py": "bù níng tuǐ zòng hé zhèng"
+  },
+  {
+   "w": "慢性疲劳综合症",
+   "pos": "",
+   "vi": [
+    "Hội chứng mệt mỏi mãn tính"
+   ],
+   "py": "màn xìng pí láo zòng hé zhèng"
+  },
+  {
+   "w": "睡眠呼吸暂停综合症",
+   "pos": "",
+   "vi": [
+    "Hội chứng ngưng thở khi ngủ"
+   ],
+   "py": "shuì mián hū xī zàn tíng zòng hé zhèng"
+  },
+  {
+   "w": "睡不着",
+   "pos": "",
+   "vi": [
+    "Không ngủ được"
+   ],
+   "py": "shuì bu zháo"
+  },
+  {
+   "w": "半夜",
+   "pos": "",
+   "vi": [
+    "Khuya"
+   ],
+   "py": "bàn yè"
+  },
+  {
+   "w": "精疲力尽",
+   "pos": "",
+   "vi": [
+    "Kiệt quệ"
+   ],
+   "py": "jīng pí lì jìn"
+  },
+  {
+   "w": "劳累",
+   "pos": "",
+   "vi": [
+    "Kiệt sức"
+   ],
+   "py": "láo lèi"
+  },
+  {
+   "w": "开夜车",
+   "pos": "",
+   "vi": [
+    "Làm thâu đêm"
+   ],
+   "py": "kāi yè chē"
+  },
+  {
+   "w": "焦虑",
+   "pos": "",
+   "vi": [
+    "Lo âu"
+   ],
+   "py": "jiāo lǜ"
+  },
+  {
+   "w": "睡魔",
+   "pos": "",
+   "vi": [
+    "Ma ngủ"
+   ],
+   "py": "shuì mó"
+  },
+  {
+   "w": "眼惺忪",
+   "pos": "",
+   "vi": [
+    "Mắt ngái ngủ"
+   ],
+   "py": "yǎn xīng sōng"
+  },
+  {
+   "w": "睡眼",
+   "pos": "",
+   "vi": [
+    "Mắt ngái ngủ"
+   ],
+   "py": "shuì yǎn"
+  },
+  {
+   "w": "睡眼惺忪",
+   "pos": "",
+   "vi": [
+    "Mắt nhắm mắt mở"
+   ],
+   "py": "shuì yǎn xīng sōng"
+  },
+  {
+   "w": "失眠",
+   "pos": "",
+   "vi": [
+    "Mất ngủ"
+   ],
+   "py": "shī mián"
+  },
+  {
+   "w": "疲劳",
+   "pos": "",
+   "vi": [
+    "Mệt mỏi"
+   ],
+   "py": "pí láo"
+  },
+  {
+   "w": "疲惫",
+   "pos": "",
+   "vi": [
+    "Mệt mỏi"
+   ],
+   "py": "pí bèi"
+  },
+  {
+   "w": "困乏",
+   "pos": "",
+   "vi": [
+    "Mệt mỏi",
+    "buồn ngủ"
+   ],
+   "py": "kùn fá"
+  },
+  {
+   "w": "梦游症",
+   "pos": "",
+   "vi": [
+    "Mộng du"
+   ],
+   "py": "mèng yóu zhèng"
+  },
+  {
+   "w": "梦",
+   "pos": "",
+   "vi": [
+    "Mơ"
+   ],
+   "py": "mèng"
+  },
+  {
+   "w": "睡意朦胧",
+   "pos": "",
+   "vi": [
+    "Mơ màng buồn ngủ"
+   ],
+   "py": "shuì yì méng lóng"
+  },
+  {
+   "w": "昏沉",
+   "pos": "",
+   "vi": [
+    "Mơ màng",
+    "lờ đờ"
+   ],
+   "py": "hūn chén"
+  },
+  {
+   "w": "睡帽",
+   "pos": "",
+   "vi": [
+    "Mũ ngủ"
+   ],
+   "py": "shuì mào"
+  },
+  {
+   "w": "打哈欠",
+   "pos": "",
+   "vi": [
+    "Ngáp ngủ"
+   ],
+   "py": "dǎ hā qian"
+  },
+  {
+   "w": "打呼噜",
+   "pos": "",
+   "vi": [
+    "Ngáy"
+   ],
+   "py": "dǎ hū lū"
+  },
+  {
+   "w": "打鼾",
+   "pos": "",
+   "vi": [
+    "Ngáy"
+   ],
+   "py": "dǎ hān"
+  },
+  {
+   "w": "鼾声如雷",
+   "pos": "",
+   "vi": [
+    "Ngáy như sấm"
+   ],
+   "py": "hān shēng rú léi"
+  },
+  {
+   "w": "安歇",
+   "pos": "",
+   "vi": [
+    "Nghỉ ngơi"
+   ],
+   "py": "ān xiē"
+  },
+  {
+   "w": "养精蓄锐",
+   "pos": "",
+   "vi": [
+    "Nghỉ ngơi"
+   ],
+   "py": "yǎng jīng xù ruì"
+  },
+  {
+   "w": "充分休息",
+   "pos": "",
+   "vi": [
+    "Nghỉ ngơi dưỡng sức"
+   ],
+   "py": "chōng fèn xiū xi"
+  },
+  {
+   "w": "卯睡",
+   "pos": "",
+   "vi": [
+    "Nghỉ ngơi đầy đủ"
+   ],
+   "py": "mǎo shuì"
+  },
+  {
+   "w": "睡着",
+   "pos": "",
+   "vi": [
+    "Ngủ"
+   ],
+   "py": "shuì zháo"
+  },
+  {
+   "w": "睡觉",
+   "pos": "",
+   "vi": [
+    "Ngủ"
+   ],
+   "py": "shuì jiào"
+  },
+  {
+   "w": "夜眠",
+   "pos": "",
+   "vi": [
+    "Ngủ"
+   ],
+   "py": "yè mián"
+  },
+  {
+   "w": "冬眠",
+   "pos": "",
+   "vi": [
+    "Ngủ đông"
+   ],
+   "py": "dōng mián"
+  },
+  {
+   "w": "打瞌睡",
+   "pos": "",
+   "vi": [
+    "Ngủ gật"
+   ],
+   "py": "dǎ kē shuì"
+  },
+  {
+   "w": "瞌睡",
+   "pos": "",
+   "vi": [
+    "Ngủ gật"
+   ],
+   "py": "kē shuì"
+  },
+  {
+   "w": "寝不安席",
+   "pos": "",
+   "vi": [
+    "Ngủ không yên"
+   ],
+   "py": "qǐn bù ān xí"
+  },
+  {
+   "w": "睡卧不宁",
+   "pos": "",
+   "vi": [
+    "Ngủ không yên"
+   ],
+   "py": "shuì wò bù níng"
+  },
+  {
+   "w": "昏睡",
+   "pos": "",
+   "vi": [
+    "Ngủ mê"
+   ],
+   "py": "hūn shuì"
+  },
+  {
+   "w": "鼾睡",
+   "pos": "",
+   "vi": [
+    "Ngủ ngáy"
+   ],
+   "py": "hān shuì"
+  },
+  {
+   "w": "呼呼大睡",
+   "pos": "",
+   "vi": [
+    "Ngủ ngáy to"
+   ],
+   "py": "hū hū dà shuì"
+  },
+  {
+   "w": "安睡",
+   "pos": "",
+   "vi": [
+    "Ngủ ngon"
+   ],
+   "py": "ān shuì"
+  },
+  {
+   "w": "睡得很沉",
+   "pos": "",
+   "vi": [
+    "Ngủ ngon"
+   ],
+   "py": "shuì dé hěn chén"
+  },
+  {
+   "w": "安然入睡",
+   "pos": "",
+   "vi": [
+    "Ngủ ngon"
+   ],
+   "py": "ān rán rù shuì"
+  },
+  {
+   "w": "甜睡",
+   "pos": "",
+   "vi": [
+    "Ngủ ngon lành"
+   ],
+   "py": "tián shuì"
+  },
+  {
+   "w": "借榻",
+   "pos": "",
+   "vi": [
+    "Ngủ nhờ qua đêm"
+   ],
+   "py": "jiè tà"
+  },
+  {
+   "w": "死睡睡",
+   "pos": "",
+   "vi": [
+    "Ngủ như chết"
+   ],
+   "py": "sǐ shuì shuì"
+  },
+  {
+   "w": "懒虫睡",
+   "pos": "",
+   "vi": [
+    "Ngủ nướng"
+   ],
+   "py": "lǎn chóng shuì"
+  },
+  {
+   "w": "睡懒觉",
+   "pos": "",
+   "vi": [
+    "Ngủ nướng"
+   ],
+   "py": "shuì lǎn jiào"
+  },
+  {
+   "w": "睡过头",
+   "pos": "",
+   "vi": [
+    "Ngủ quá giấc"
+   ],
+   "py": "shuì guò tóu"
+  },
+  {
+   "w": "睡得很香",
+   "pos": "",
+   "vi": [
+    "Ngủ say"
+   ],
+   "py": "shuì dé hěn xiāng"
+  },
+  {
+   "w": "酣睡",
+   "pos": "",
+   "vi": [
+    "Ngủ say"
+   ],
+   "py": "hān shuì"
+  },
+  {
+   "w": "沉睡",
+   "pos": "",
+   "vi": [
+    "Ngủ sâu"
+   ],
+   "py": "chén shuì"
+  },
+  {
+   "w": "熟睡",
+   "pos": "",
+   "vi": [
+    "Ngủ sâu"
+   ],
+   "py": "shú shuì"
+  },
+  {
+   "w": "早睡早起",
+   "pos": "",
+   "vi": [
+    "Ngủ sớm dậy sớm"
+   ],
+   "py": "zǎo shuì zǎo qǐ"
+  },
+  {
+   "w": "睡回笼觉",
+   "pos": "",
+   "vi": [
+    "Ngủ thêm sau khi thức dậy"
+   ],
+   "py": "shuì huí lóng jiào"
+  },
+  {
+   "w": "午睡",
+   "pos": "",
+   "vi": [
+    "Ngủ trưa"
+   ],
+   "py": "wǔ shuì"
+  },
+  {
+   "w": "昼瞑",
+   "pos": "",
+   "vi": [
+    "Ngủ trưa"
+   ],
+   "py": "zhòu míng"
+  },
+  {
+   "w": "困觉",
+   "pos": "",
+   "vi": [
+    "Ngủ vì mệt"
+   ],
+   "py": "kùn jiào"
+  },
+  {
+   "w": "安寝",
+   "pos": "",
+   "vi": [
+    "Ngủ yên"
+   ],
+   "py": "ān qǐn"
+  },
+  {
+   "w": "阖眼",
+   "pos": "",
+   "vi": [
+    "Nhắm mắt"
+   ],
+   "py": "hé yǎn"
+  },
+  {
+   "w": "半睡半醒",
+   "pos": "",
+   "vi": [
+    "Nửa tỉnh nửa mê"
+   ],
+   "py": "bàn shuì bàn xǐng"
+  },
+  {
+   "w": "反应迟钝",
+   "pos": "",
+   "vi": [
+    "Phản ứng chậm chạp"
+   ],
+   "py": "fǎn yìng chí dùn"
+  },
+  {
+   "w": "卧室",
+   "pos": "",
+   "vi": [
+    "Phòng ngủ"
+   ],
+   "py": "wò shì"
+  },
+  {
+   "w": "卧房",
+   "pos": "",
+   "vi": [
+    "Phòng ngủ"
+   ],
+   "py": "wò fáng"
+  },
+  {
+   "w": "恢复体力",
+   "pos": "",
+   "vi": [
+    "Phục hồi thể lực"
+   ],
+   "py": "huī fù tǐ lì"
+  },
+  {
+   "w": "睡衣",
+   "pos": "",
+   "vi": [
+    "Quần áo ngủ"
+   ],
+   "py": "shuì yī"
+  },
+  {
+   "w": "睡裤",
+   "pos": "",
+   "vi": [
+    "Quần ngủ"
+   ],
+   "py": "shuì kù"
+  },
+  {
+   "w": "废寝忘食",
+   "pos": "",
+   "vi": [
+    "Quên ăn quên ngủ"
+   ],
+   "py": "fèi qǐn wàng shí"
+  },
+  {
+   "w": "睡眠障碍",
+   "pos": "",
+   "vi": [
+    "Rối loạn giấc ngủ"
+   ],
+   "py": "shuì mián zhàng ài"
+  },
+  {
+   "w": "神清气爽",
+   "pos": "",
+   "vi": [
+    "Sảng khoái"
+   ],
+   "py": "shén qīng qì shuǎng"
+  },
+  {
+   "w": "酣然入梦",
+   "pos": "",
+   "vi": [
+    "Say giấc"
+   ],
+   "py": "hān rán rù mèng"
+  },
+  {
+   "w": "瞌睡虫",
+   "pos": "",
+   "vi": [
+    "Sâu ngủ"
+   ],
+   "py": "kē shuì chóng"
+  },
+  {
+   "w": "彻夜",
+   "pos": "",
+   "vi": [
+    "Suốt đêm"
+   ],
+   "py": "chè yè"
+  },
+  {
+   "w": "身心健康",
+   "pos": "",
+   "vi": [
+    "Sức khỏe toàn diện"
+   ],
+   "py": "shēn xīn jiàn kāng"
+  },
+  {
+   "w": "睡神",
+   "pos": "",
+   "vi": [
+    "Thần ngủ"
+   ],
+   "py": "shuì shén"
+  },
+  {
+   "w": "通宵达旦",
+   "pos": "",
+   "vi": [
+    "Thâu đêm suốt sáng"
+   ],
+   "py": "tōng xiāo dá dàn"
+  },
+  {
+   "w": "报警器",
+   "pos": "",
+   "vi": [
+    "Thiết bị báo động"
+   ],
+   "py": "bào jǐng qì"
+  },
+  {
+   "w": "睡眠不足",
+   "pos": "",
+   "vi": [
+    "Thiếu ngủ"
+   ],
+   "py": "shuì mián bù zú"
+  },
+  {
+   "w": "乏力",
+   "pos": "",
+   "vi": [
+    "Thiếu sức lực"
+   ],
+   "py": "fá lì"
+  },
+  {
+   "w": "注意力不集中",
+   "pos": "",
+   "vi": [
+    "Thiếu tập trung"
+   ],
+   "py": "zhù yì lì bù jí zhōng"
+  },
+  {
+   "w": "起床时间",
+   "pos": "",
+   "vi": [
+    "Thời gian thức dậy"
+   ],
+   "py": "qǐ chuáng shí jiān"
+  },
+  {
+   "w": "安眠药",
+   "pos": "",
+   "vi": [
+    "Thuốc ngủ"
+   ],
+   "py": "ān mián yào"
+  },
+  {
+   "w": "起床",
+   "pos": "",
+   "vi": [
+    "Thức dậy",
+    "ra khỏi giường"
+   ],
+   "py": "qǐ chuáng"
+  },
+  {
+   "w": "熬夜",
+   "pos": "",
+   "vi": [
+    "Thức khuya"
+   ],
+   "py": "áo yè"
+  },
+  {
+   "w": "起早贪黑",
+   "pos": "",
+   "vi": [
+    "Thức khuya dậy sớm"
+   ],
+   "py": "qǐ zǎo tān hēi"
+  },
+  {
+   "w": "鼾声",
+   "pos": "",
+   "vi": [
+    "Tiếng ngáy"
+   ],
+   "py": "hān shēng"
+  },
+  {
+   "w": "醒来",
+   "pos": "",
+   "vi": [
+    "Tỉnh dậy"
+   ],
+   "py": "xǐng lái"
+  },
+  {
+   "w": "睡醒",
+   "pos": "",
+   "vi": [
+    "Tỉnh giấc"
+   ],
+   "py": "shuì xǐng"
+  },
+  {
+   "w": "清醒",
+   "pos": "",
+   "vi": [
+    "Tỉnh táo"
+   ],
+   "py": "qīng xǐng"
+  },
+  {
+   "w": "精神饱满",
+   "pos": "",
+   "vi": [
+    "Tinh thần sảng khoái"
+   ],
+   "py": "jīng shén bǎo mǎn"
+  },
+  {
+   "w": "打地铺",
+   "pos": "",
+   "vi": [
+    "Trải giường trên sàn"
+   ],
+   "py": "dǎ dì pù"
+  },
+  {
+   "w": "精力充沛",
+   "pos": "",
+   "vi": [
+    "Tràn đầy năng lượng"
+   ],
+   "py": "jīng lì chōng pèi"
+  },
+  {
+   "w": "抑郁",
+   "pos": "",
+   "vi": [
+    "Trầm cảm"
+   ],
+   "py": "yì yù"
+  },
+  {
+   "w": "睡前",
+   "pos": "",
+   "vi": [
+    "Trước khi ngủ"
+   ],
+   "py": "shuì qián"
+  },
+  {
+   "w": "睡袋",
+   "pos": "",
+   "vi": [
+    "Túi ngủ"
+   ],
+   "py": "shuì dài"
+  },
+  {
+   "w": "睡相",
+   "pos": "",
+   "vi": [
+    "Tướng ngủ"
+   ],
+   "py": "shuì xiàng"
+  },
+  {
+   "w": "健康问题",
+   "pos": "",
+   "vi": [
+    "Vấn đề sức khỏe"
+   ],
+   "py": "jiàn kāng wèn tí"
+  },
+  {
+   "w": "立盹行眠",
+   "pos": "",
+   "vi": [
+    "Vô cùng mệt mỏi"
+   ],
+   "py": "lì dǔn xíng mián"
+  },
+  {
+   "w": "睡王",
+   "pos": "",
+   "vi": [
+    "Vua ngủ"
+   ],
+   "py": "shuì wáng"
+  }
+ ],
+ "questions": [
+  {
+   "t": "w2m",
+   "q": "梦魇",
+   "a": "Ác mộng",
+   "d": [
+    "Ngủ say",
+    "Tỉnh táo",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ác mộng",
+   "a": "梦魇",
+   "d": [
+    "睡裤",
+    "疲劳",
+    "被台"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "梦魇",
+   "a": "mèng yǎn",
+   "d": [
+    "měng yán",
+    "mēng yān",
+    "shuì wáng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡袍",
+   "a": "Áo ngủ (của đàn bà, trẻ con)",
+   "d": [
+    "Ngủ",
+    "Hội chứng mệt mỏi mãn tính",
+    "Ma ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Áo ngủ (của đàn bà, trẻ con)",
+   "a": "睡袍",
+   "d": [
+    "寝具",
+    "早晨",
+    "床位"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡袍",
+   "a": "shuì páo",
+   "d": [
+    "shuí pǎo",
+    "shuí pào",
+    "shuì xiàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "寝饭",
+   "a": "Ăn uống trên giường",
+   "d": [
+    "Bệnh ngủ rũ",
+    "Chợp mắt, ngủ gật",
+    "Rối loạn giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ăn uống trên giường",
+   "a": "寝饭",
+   "d": [
+    "睡前",
+    "酣睡",
+    "归寝"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "寝饭",
+   "a": "qǐn fàn",
+   "d": [
+    "qìn fǎn",
+    "qín fǎn",
+    "hān shēng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "寝食",
+   "a": "Ăn và ngủ",
+   "d": [
+    "Ngủ sâu",
+    "Thời gian thức dậy",
+    "Dịch vụ báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ăn và ngủ",
+   "a": "寝食",
+   "d": [
+    "半夜",
+    "寝具",
+    "安睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "寝食",
+   "a": "qǐn shí",
+   "d": [
+    "qīn shì",
+    "qín shí",
+    "shuì shén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "发作性睡病",
+   "a": "Bệnh ngủ rũ",
+   "d": [
+    "Buồn ngủ mơ màng",
+    "Ngủ gật",
+    "Quần áo ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Bệnh ngủ rũ",
+   "a": "发作性睡病",
+   "d": [
+    "情绪不稳定",
+    "免疫力下降",
+    "记忆力下降"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "发作性睡病",
+   "a": "fā zuò xìng shuì bìng",
+   "d": [
+    "fā zuò xìng shuǐ bìng",
+    "fā zuò xìng shuì bíng",
+    "qíng xù bù wěn dìng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "箍眼",
+   "a": "Bịt che mắt",
+   "d": [
+    "Chứng mơ nhiều",
+    "Ăn và ngủ",
+    "Dịch vụ báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Bịt che mắt",
+   "a": "箍眼",
+   "d": [
+    "午睡",
+    "打睡",
+    "瞌睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "箍眼",
+   "a": "gū yǎn",
+   "d": [
+    "gú yàn",
+    "gù yán",
+    "xǐng lái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "寝具",
+   "a": "Bộ đồ giường (giường, chăn ...)",
+   "d": [
+    "Đi vào giấc ngủ",
+    "Nghỉ ngơi",
+    "Mệt mỏi, buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Bộ đồ giường (giường, chăn ...)",
+   "a": "寝具",
+   "d": [
+    "高枕",
+    "抑郁",
+    "睡椅"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "寝具",
+   "a": "qǐn jù",
+   "d": [
+    "qín jǔ",
+    "qín jū",
+    "ān xiē"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困惑",
+   "a": "Bối rối, mơ màng",
+   "d": [
+    "Đi ngủ",
+    "Ngủ nướng",
+    "Phòng ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Bối rối, mơ màng",
+   "a": "困惑",
+   "d": [
+    "睡椅",
+    "醒来",
+    "睡眼"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困惑",
+   "a": "kùn huò",
+   "d": [
+    "kún huǒ",
+    "kún huó",
+    "mǎo shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "早晨",
+   "a": "Buổi sáng",
+   "d": [
+    "Ngáp ngủ",
+    "Say giấc",
+    "Thức khuya dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buổi sáng",
+   "a": "早晨",
+   "d": [
+    "渴睡",
+    "闹钟",
+    "被窝"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "早晨",
+   "a": "zǎo chén",
+   "d": [
+    "záo chèn",
+    "zāo chén",
+    "kùn huò"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困",
+   "a": "Buồn ngủ",
+   "d": [
+    "Giường sưởi ấm",
+    "Ngủ trưa",
+    "Sâu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buồn ngủ",
+   "a": "困",
+   "d": [
+    "梦",
+    "反应迟钝",
+    "焦虑"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困",
+   "a": "kùn",
+   "d": [
+    "kún",
+    "kǔn",
+    "mèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困睡",
+   "a": "Buồn ngủ",
+   "d": [
+    "Chợp mắt",
+    "Giường sưởi ấm",
+    "Chứng liệt khi ngủ; liệt trong giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buồn ngủ",
+   "a": "困睡",
+   "d": [
+    "睡衣",
+    "鼾睡",
+    "枕头"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困睡",
+   "a": "kùn shuì",
+   "d": [
+    "kùn shuí",
+    "kǔn shuì",
+    "wò shì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "渴睡",
+   "a": "Buồn ngủ",
+   "d": [
+    "Quần ngủ",
+    "Áo ngủ (của đàn bà, trẻ con)",
+    "Giảm trí nhớ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buồn ngủ",
+   "a": "渴睡",
+   "d": [
+    "乏力",
+    "寝食",
+    "盹儿"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "渴睡",
+   "a": "kě shuì",
+   "d": [
+    "kē shuī",
+    "kě shuí",
+    "yì nù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "昏昏欲睡",
+   "a": "Buồn ngủ mơ màng",
+   "d": [
+    "Chợp mắt",
+    "Sức khỏe toàn diện",
+    "Chứng nghiến răng khi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buồn ngủ mơ màng",
+   "a": "昏昏欲睡",
+   "d": [
+    "早晨闹钟",
+    "立盹行眠",
+    "渐入梦乡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "昏昏欲睡",
+   "a": "hūn hūn yù shuì",
+   "d": [
+    "hùn hūn yù shuì",
+    "hūn hǔn yù shuì",
+    "shuì mián tān huàn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困倦",
+   "a": "Buồn ngủ, mệt mỏi",
+   "d": [
+    "Bịt che mắt",
+    "Giấc mơ vàng",
+    "Trước khi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Buồn ngủ, mệt mỏi",
+   "a": "困倦",
+   "d": [
+    "睡眠",
+    "沉睡",
+    "安歇"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困倦",
+   "a": "kùn juàn",
+   "d": [
+    "kūn juán",
+    "kún juān",
+    "jiào xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "情绪不稳定",
+   "a": "Cảm xúc không ổn định",
+   "d": [
+    "Thiết bị báo động",
+    "Túi ngủ",
+    "Chứng kinh hoàng ban đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Cảm xúc không ổn định",
+   "a": "情绪不稳定",
+   "d": [
+    "发作性睡病",
+    "免疫力下降",
+    "记忆力下降"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "情绪不稳定",
+   "a": "qíng xù bù wěn dìng",
+   "d": [
+    "qìng xǔ bù wěn dìng",
+    "qíng xù bú wěn dìng",
+    "fā zuò xìng shuì bìng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "高血压",
+   "a": "Cao huyết áp",
+   "d": [
+    "Chứng mất ngủ",
+    "Vấn đề sức khỏe",
+    "Say giấc"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Cao huyết áp",
+   "a": "高血压",
+   "d": [
+    "睡不着",
+    "安眠药",
+    "梦游症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "高血压",
+   "a": "gāo xuè yā",
+   "d": [
+    "gào xuē yā",
+    "gǎo xuě yā",
+    "mó yá zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "被窝",
+   "a": "Chăn mền",
+   "d": [
+    "Lo âu",
+    "Giấc mơ vàng",
+    "Bối rối, mơ màng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chăn mền",
+   "a": "被窝",
+   "d": [
+    "被台",
+    "睡眠",
+    "鼾睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "被窝",
+   "a": "bèi wō",
+   "d": [
+    "běi wō",
+    "bèi wò",
+    "zǎo chén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠质量",
+   "a": "Chất lượng giấc ngủ",
+   "d": [
+    "Tràn đầy năng lượng",
+    "Mơ màng, lờ đờ",
+    "Giấc ngủ cuối cùng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chất lượng giấc ngủ",
+   "a": "睡眠质量",
+   "d": [
+    "睡眠瘫痪",
+    "充足睡眠",
+    "半睡半醒"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠质量",
+   "a": "shuì mián zhì liàng",
+   "d": [
+    "shuì mián zhì liāng",
+    "shuī miān zhì liàng",
+    "shuì dé hěn xiāng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "合眼",
+   "a": "Chợp mắt",
+   "d": [
+    "Buổi sáng",
+    "Chứng mơ nhiều",
+    "Ngủ trưa"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chợp mắt",
+   "a": "合眼",
+   "d": [
+    "昼瞑",
+    "劳累",
+    "寝具"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "合眼",
+   "a": "hé yǎn",
+   "d": [
+    "hē yán",
+    "hè yǎn",
+    "pí láo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "小睡",
+   "a": "Chợp mắt",
+   "d": [
+    "Thức khuya",
+    "Thuốc ngủ",
+    "Giường ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chợp mắt",
+   "a": "小睡",
+   "d": [
+    "叫醒",
+    "午睡",
+    "酣睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "小睡",
+   "a": "xiǎo shuì",
+   "d": [
+    "xiáo shuì",
+    "xiào shuī",
+    "wǔ shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打盹",
+   "a": "Chợp mắt, ngủ gật",
+   "d": [
+    "Tiếng ngáy",
+    "Ăn uống trên giường",
+    "Đêm khuya thanh vắng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chợp mắt, ngủ gật",
+   "a": "打盹",
+   "d": [
+    "阖眼",
+    "困觉",
+    "半夜"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打盹",
+   "a": "dǎ dǔn",
+   "d": [
+    "dǎ dún",
+    "dà dùn",
+    "ān shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "闹铃",
+   "a": "Chuông báo thức",
+   "d": [
+    "Tỉnh táo",
+    "Ngủ không yên",
+    "Ác mộng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chuông báo thức",
+   "a": "闹铃",
+   "d": [
+    "打鼾",
+    "安枕",
+    "睡王"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "闹铃",
+   "a": "nào líng",
+   "d": [
+    "náo līng",
+    "nào līng",
+    "dōng mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "夜惊症",
+   "a": "Chứng kinh hoàng ban đêm",
+   "d": [
+    "Mắt ngái ngủ",
+    "Giường ngủ",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng kinh hoàng ban đêm",
+   "a": "夜惊症",
+   "d": [
+    "睡懒觉",
+    "开夜车",
+    "失眠症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "夜惊症",
+   "a": "yè jīng zhèng",
+   "d": [
+    "yé jǐng zhèng",
+    "yé jíng zhèng",
+    "sǐ shuì shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠瘫痪",
+   "a": "Chứng liệt khi ngủ; liệt trong giấc ngủ",
+   "d": [
+    "Giường ngủ",
+    "Thâu đêm suốt sáng",
+    "Tỉnh dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng liệt khi ngủ; liệt trong giấc ngủ",
+   "a": "睡眠瘫痪",
+   "d": [
+    "叫早服务",
+    "更阑人静",
+    "睡眼惺忪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠瘫痪",
+   "a": "shuì mián tān huàn",
+   "d": [
+    "shuǐ miǎn tān huàn",
+    "shuí miān tān huàn",
+    "ān rán rù shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "失眠症",
+   "a": "Chứng mất ngủ",
+   "d": [
+    "Gối cao",
+    "Ghế ngủ",
+    "Tỉnh táo"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng mất ngủ",
+   "a": "失眠症",
+   "d": [
+    "昏睡症",
+    "夜惊症",
+    "深睡眠"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "失眠症",
+   "a": "shī mián zhèng",
+   "d": [
+    "shǐ miǎn zhèng",
+    "shí miǎn zhèng",
+    "sǐ shuì shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "多梦症",
+   "a": "Chứng mơ nhiều",
+   "d": [
+    "Buồn ngủ",
+    "Buồn ngủ mơ màng",
+    "Ngủ ngon lành"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng mơ nhiều",
+   "a": "多梦症",
+   "d": [
+    "打呼噜",
+    "睡懒觉",
+    "磨牙症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "多梦症",
+   "a": "duō mèng zhèng",
+   "d": [
+    "duō mèng zhēng",
+    "duó mèng zhèng",
+    "dǎ kē shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "磨牙症",
+   "a": "Chứng nghiến răng khi ngủ",
+   "d": [
+    "Dậy sớm",
+    "Thức khuya",
+    "Chuông báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng nghiến răng khi ngủ",
+   "a": "磨牙症",
+   "d": [
+    "开夜车",
+    "报警器",
+    "眼惺忪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "磨牙症",
+   "a": "mó yá zhèng",
+   "d": [
+    "mó yǎ zhèng",
+    "mó yá zhēng",
+    "gāo xuè yā"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "昏睡症",
+   "a": "Chứng ngủ lịm",
+   "d": [
+    "Thiếu tập trung",
+    "Đau đầu",
+    "Giấc mơ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Chứng ngủ lịm",
+   "a": "昏睡症",
+   "d": [
+    "死睡睡",
+    "睡过头",
+    "睡不着"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "昏睡症",
+   "a": "hūn shuì zhèng",
+   "d": [
+    "hǔn shuǐ zhèng",
+    "hūn shuī zhèng",
+    "shuì bu zháo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡意",
+   "a": "Cơn buồn ngủ",
+   "d": [
+    "Ngủ",
+    "Giấc ngủ lành mạnh",
+    "Suốt đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Cơn buồn ngủ",
+   "a": "睡意",
+   "d": [
+    "清醒",
+    "熬夜",
+    "床位"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡意",
+   "a": "shuì yì",
+   "d": [
+    "shuī yī",
+    "shuì yǐ",
+    "pí láo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "渐入梦乡",
+   "a": "Dần dần vào giấc ngủ",
+   "d": [
+    "Chứng kinh hoàng ban đêm",
+    "Giấc ngủ sâu",
+    "Buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Dần dần vào giấc ngủ",
+   "a": "渐入梦乡",
+   "d": [
+    "早睡早起",
+    "养精蓄锐",
+    "通宵达旦"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "渐入梦乡",
+   "a": "jiàn rù mèng xiāng",
+   "d": [
+    "jiàn rù méng xiāng",
+    "jiàn rù mèng xiàng",
+    "qǐn bù ān xí"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "早起",
+   "a": "Dậy sớm",
+   "d": [
+    "Phục hồi thể lực",
+    "Thiếu ngủ",
+    "Mất ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Dậy sớm",
+   "a": "早起",
+   "d": [
+    "睡王",
+    "闹钟",
+    "睡着"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "早起",
+   "a": "zǎo qǐ",
+   "d": [
+    "zǎo qì",
+    "záo qì",
+    "gū yǎn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "易怒",
+   "a": "Dễ cáu kỉnh",
+   "d": [
+    "Ngủ vì mệt",
+    "Kiệt quệ",
+    "Thức dậy, ra khỏi giường"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Dễ cáu kỉnh",
+   "a": "易怒",
+   "d": [
+    "醒来",
+    "昼瞑",
+    "冬眠"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "易怒",
+   "a": "yì nù",
+   "d": [
+    "yī nú",
+    "yì nǔ",
+    "hān shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "叫早服务",
+   "a": "Dịch vụ báo thức",
+   "d": [
+    "Nghỉ ngơi dưỡng sức",
+    "Mắt nhắm mắt mở",
+    "Ngủ sâu"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Dịch vụ báo thức",
+   "a": "叫早服务",
+   "d": [
+    "渐入梦乡",
+    "通宵达旦",
+    "更阑人静"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "叫早服务",
+   "a": "jiào zǎo fú wù",
+   "d": [
+    "jiǎo zǎo fú wù",
+    "jiào zào fú wù",
+    "shuì yǎn xīng sōng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "叫醒",
+   "a": "Đánh thức",
+   "d": [
+    "Ăn và ngủ",
+    "Đi vào giấc ngủ",
+    "Giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đánh thức",
+   "a": "叫醒",
+   "d": [
+    "冬眠",
+    "困乏",
+    "抑郁"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "叫醒",
+   "a": "jiào xǐng",
+   "d": [
+    "jiǎo xǐng",
+    "jiāo xìng",
+    "hān shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "头痛",
+   "a": "Đau đầu",
+   "d": [
+    "Vô cùng mệt mỏi",
+    "Ngủ",
+    "Giường sưởi ấm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đau đầu",
+   "a": "头痛",
+   "d": [
+    "瞌睡",
+    "渴睡",
+    "打鼾"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "头痛",
+   "a": "tóu tòng",
+   "d": [
+    "tòu tōng",
+    "tōu tòng",
+    "shuì kù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "更阑人静",
+   "a": "Đêm khuya thanh vắng",
+   "d": [
+    "Hội chứng chậm pha giấc ngủ",
+    "Ngủ",
+    "Sảng khoái"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đêm khuya thanh vắng",
+   "a": "更阑人静",
+   "d": [
+    "昏昏欲睡",
+    "睡回笼觉",
+    "恢复体力"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "更阑人静",
+   "a": "gèng lán rén jìng",
+   "d": [
+    "gèng làn rén jìng",
+    "gēng lǎn rén jìng",
+    "tōng xiāo dá dàn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "入寝",
+   "a": "Đi ngủ",
+   "d": [
+    "Tiếng ngáy",
+    "Suốt đêm",
+    "Ngủ say"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đi ngủ",
+   "a": "入寝",
+   "d": [
+    "箍眼",
+    "失眠",
+    "卧铺"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "入寝",
+   "a": "rù qǐn",
+   "d": [
+    "rū qīn",
+    "rǔ qǐn",
+    "xǐng lái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "就寝",
+   "a": "Đi ngủ",
+   "d": [
+    "Nghỉ ngơi",
+    "Đi vào giấc ngủ",
+    "Buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đi ngủ",
+   "a": "就寝",
+   "d": [
+    "抑郁",
+    "睡衣",
+    "阖眼"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "就寝",
+   "a": "jiù qǐn",
+   "d": [
+    "jiù qín",
+    "jiú qǐn",
+    "rù qǐn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "归寝",
+   "a": "Đi ngủ",
+   "d": [
+    "Ngủ say",
+    "Ngủ mê",
+    "Giấc mơ vàng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đi ngủ",
+   "a": "归寝",
+   "d": [
+    "酣睡",
+    "睡意",
+    "暖炕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "归寝",
+   "a": "guī qǐn",
+   "d": [
+    "guǐ qīn",
+    "guí qìn",
+    "nào líng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打睡",
+   "a": "Đi ngủ",
+   "d": [
+    "Áo ngủ (của đàn bà, trẻ con)",
+    "Lo âu",
+    "Chăn mền"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đi ngủ",
+   "a": "打睡",
+   "d": [
+    "闹钟",
+    "困乏",
+    "睡王"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打睡",
+   "a": "dǎ shuì",
+   "d": [
+    "dà shuì",
+    "dǎ shuǐ",
+    "bèi tái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "入睡",
+   "a": "Đi vào giấc ngủ",
+   "d": [
+    "Buồn ngủ",
+    "Ác mộng",
+    "Sâu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đi vào giấc ngủ",
+   "a": "入睡",
+   "d": [
+    "睡眼",
+    "被窝",
+    "头痛"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "入睡",
+   "a": "rù shuì",
+   "d": [
+    "rǔ shuī",
+    "rú shuí",
+    "kě shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "闹钟",
+   "a": "Đồng hồ báo thức",
+   "d": [
+    "Ngủ không yên",
+    "Chợp mắt",
+    "Làm thâu đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đồng hồ báo thức",
+   "a": "闹钟",
+   "d": [
+    "打鼾",
+    "昼瞑",
+    "安睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "闹钟",
+   "a": "nào zhōng",
+   "d": [
+    "nāo zhōng",
+    "náo zhōng",
+    "shuì yǎn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "早晨闹钟",
+   "a": "Đồng hồ báo thức buổi sáng",
+   "d": [
+    "Chứng kinh hoàng ban đêm",
+    "Đau đầu",
+    "Ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Đồng hồ báo thức buổi sáng",
+   "a": "早晨闹钟",
+   "d": [
+    "反应迟钝",
+    "睡得很香",
+    "起床时间"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "早晨闹钟",
+   "a": "zǎo chén nào zhōng",
+   "d": [
+    "zǎo chén nǎo zhōng",
+    "záo chēn nào zhōng",
+    "shuì mián zhì liàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡椅",
+   "a": "Ghế ngủ",
+   "d": [
+    "Nghỉ ngơi dưỡng sức",
+    "Chứng liệt khi ngủ; liệt trong giấc ngủ",
+    "Thiếu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ghế ngủ",
+   "a": "睡椅",
+   "d": [
+    "睡醒",
+    "睡相",
+    "安枕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡椅",
+   "a": "shuì yǐ",
+   "d": [
+    "shuí yì",
+    "shuī yì",
+    "rù qǐn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "免疫力下降",
+   "a": "Giảm khả năng miễn dịch",
+   "d": [
+    "Ngủ yên",
+    "Kiệt quệ",
+    "Vô cùng mệt mỏi"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giảm khả năng miễn dịch",
+   "a": "免疫力下降",
+   "d": [
+    "情绪不稳定",
+    "记忆力下降",
+    "发作性睡病"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "免疫力下降",
+   "a": "miǎn yì lì xià jiàng",
+   "d": [
+    "miǎn yī lì xià jiàng",
+    "miǎn yì lì xiā jiàng",
+    "fā zuò xìng shuì bìng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "记忆力下降",
+   "a": "Giảm trí nhớ",
+   "d": [
+    "Ngủ đông",
+    "Giường",
+    "Buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giảm trí nhớ",
+   "a": "记忆力下降",
+   "d": [
+    "情绪不稳定",
+    "发作性睡病",
+    "免疫力下降"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "记忆力下降",
+   "a": "jì yì lì xià jiàng",
+   "d": [
+    "jì yì lì xiá jiàng",
+    "jì yì lì xiǎ jiàng",
+    "qíng xù bù wěn dìng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡梦",
+   "a": "Giấc mơ",
+   "d": [
+    "Mệt mỏi, buồn ngủ",
+    "Thần ngủ",
+    "Ngủ như chết"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc mơ",
+   "a": "睡梦",
+   "d": [
+    "乏力",
+    "困觉",
+    "困惑"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡梦",
+   "a": "shuì mèng",
+   "d": [
+    "shuǐ méng",
+    "shuí měng",
+    "shuì shén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "黄粱梦",
+   "a": "Giấc mơ vàng",
+   "d": [
+    "Mơ màng, lờ đờ",
+    "Mất ngủ",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc mơ vàng",
+   "a": "黄粱梦",
+   "d": [
+    "夜惊症",
+    "梦游症",
+    "安眠药"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "黄粱梦",
+   "a": "huáng liáng mèng",
+   "d": [
+    "huǎng liàng mèng",
+    "huáng liāng mèng",
+    "kē shuì chóng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠",
+   "a": "Giấc ngủ",
+   "d": [
+    "Chứng ngủ lịm",
+    "Ngủ như chết",
+    "Ăn uống trên giường"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ",
+   "a": "睡眠",
+   "d": [
+    "安睡",
+    "头痛",
+    "困惑"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠",
+   "a": "shuì mián",
+   "d": [
+    "shuǐ miǎn",
+    "shuǐ mián",
+    "chén shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "瞑眠",
+   "a": "Giấc ngủ cuối cùng",
+   "d": [
+    "Mệt mỏi, buồn ngủ",
+    "Chứng liệt khi ngủ; liệt trong giấc ngủ",
+    "Tướng ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ cuối cùng",
+   "a": "瞑眠",
+   "d": [
+    "卧房",
+    "睡魔",
+    "甜睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "瞑眠",
+   "a": "míng mián",
+   "d": [
+    "míng miǎn",
+    "mīng miǎn",
+    "láo lèi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "充足睡眠",
+   "a": "Giấc ngủ đủ",
+   "d": [
+    "Chứng ngủ lịm",
+    "Tiếng ngáy",
+    "Ngủ thêm sau khi thức dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ đủ",
+   "a": "充足睡眠",
+   "d": [
+    "半睡半醒",
+    "早晨闹钟",
+    "呼呼大睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "充足睡眠",
+   "a": "chōng zú shuì mián",
+   "d": [
+    "chōng zú shuǐ mián",
+    "chòng zū shuì mián",
+    "jiàn rù mèng xiāng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "健康睡眠",
+   "a": "Giấc ngủ lành mạnh",
+   "d": [
+    "Thiếu sức lực",
+    "Ngủ",
+    "Mắt nhắm mắt mở"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ lành mạnh",
+   "a": "健康睡眠",
+   "d": [
+    "半睡半醒",
+    "反应迟钝",
+    "身心健康"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "健康睡眠",
+   "a": "jiàn kāng shuì mián",
+   "d": [
+    "jiàn kāng shuī mián",
+    "jiàn kǎng shuì mián",
+    "shuì wò bù níng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "盹儿",
+   "a": "Giấc ngủ ngắn",
+   "d": [
+    "Nghỉ ngơi đầy đủ",
+    "Ngủ ngáy to",
+    "Ngủ vì mệt"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ ngắn",
+   "a": "盹儿",
+   "d": [
+    "劳累",
+    "困乏",
+    "卧铺"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "盹儿",
+   "a": "dǔnr",
+   "d": [
+    "dúnr",
+    "dùnr",
+    "mèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "深睡眠",
+   "a": "Giấc ngủ sâu",
+   "d": [
+    "Hội chứng ngưng thở khi ngủ",
+    "Mệt mỏi, buồn ngủ",
+    "Quên ăn quên ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giấc ngủ sâu",
+   "a": "深睡眠",
+   "d": [
+    "梦游症",
+    "开夜车",
+    "多梦症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "深睡眠",
+   "a": "shēn shuì mián",
+   "d": [
+    "shěn shuī mián",
+    "shěn shuì mián",
+    "shuì bu zháo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "被台",
+   "a": "Giường",
+   "d": [
+    "Sức khỏe toàn diện",
+    "Đêm khuya thanh vắng",
+    "Sâu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giường",
+   "a": "被台",
+   "d": [
+    "打鼾",
+    "睡眠",
+    "熬夜"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "被台",
+   "a": "bèi tái",
+   "d": [
+    "běi tǎi",
+    "bèi tǎi",
+    "shuì yī"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "卧铺",
+   "a": "Giường nằm",
+   "d": [
+    "Phản ứng chậm chạp",
+    "Mắt ngái ngủ",
+    "Giấc ngủ lành mạnh"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giường nằm",
+   "a": "卧铺",
+   "d": [
+    "睡王",
+    "床位",
+    "睡相"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "卧铺",
+   "a": "wò pù",
+   "d": [
+    "wō pú",
+    "wō pū",
+    "hé yǎn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "寝床",
+   "a": "Giường ngủ",
+   "d": [
+    "Ngủ quá giấc",
+    "Lo âu",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giường ngủ",
+   "a": "寝床",
+   "d": [
+    "睡眼",
+    "高枕",
+    "暖炕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "寝床",
+   "a": "qǐn chuáng",
+   "d": [
+    "qín chuāng",
+    "qīn chuǎng",
+    "jiāo lǜ"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "床位",
+   "a": "Giường ngủ",
+   "d": [
+    "Ngủ nướng",
+    "Trầm cảm",
+    "Suốt đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giường ngủ",
+   "a": "床位",
+   "d": [
+    "梦魇",
+    "早起",
+    "被台"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "床位",
+   "a": "chuáng wèi",
+   "d": [
+    "chuāng wěi",
+    "chuàng wěi",
+    "hūn shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "暖炕",
+   "a": "Giường sưởi ấm",
+   "d": [
+    "Đi ngủ",
+    "Tỉnh táo",
+    "Chứng kinh hoàng ban đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Giường sưởi ấm",
+   "a": "暖炕",
+   "d": [
+    "卧室",
+    "沉睡",
+    "寝具"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "暖炕",
+   "a": "nuǎn kàng",
+   "d": [
+    "nuán kāng",
+    "nuān kāng",
+    "hān shēng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "枕头",
+   "a": "Gối",
+   "d": [
+    "Tỉnh dậy",
+    "Giấc ngủ lành mạnh",
+    "Giấc ngủ cuối cùng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Gối",
+   "a": "枕头",
+   "d": [
+    "昏睡",
+    "熟睡",
+    "瞌睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "枕头",
+   "a": "zhěn tou",
+   "d": [
+    "zhèn tou",
+    "zhén tou",
+    "qǐn fàn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "高枕",
+   "a": "Gối cao",
+   "d": [
+    "Ngủ nướng",
+    "Mơ màng, lờ đờ",
+    "Vô cùng mệt mỏi"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Gối cao",
+   "a": "高枕",
+   "d": [
+    "冬眠",
+    "睡衣",
+    "失眠"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "高枕",
+   "a": "gāo zhěn",
+   "d": [
+    "gǎo zhèn",
+    "gáo zhěn",
+    "chuáng wèi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安枕",
+   "a": "Gối ngủ",
+   "d": [
+    "Mơ màng, lờ đờ",
+    "Mệt mỏi, buồn ngủ",
+    "Ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Gối ngủ",
+   "a": "安枕",
+   "d": [
+    "起床",
+    "闹铃",
+    "借榻"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安枕",
+   "a": "ān zhěn",
+   "d": [
+    "ǎn zhèn",
+    "án zhén",
+    "xǐng lái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠相位后移综合症",
+   "a": "Hội chứng chậm pha giấc ngủ",
+   "d": [
+    "Đánh thức",
+    "Mất ngủ",
+    "Bệnh ngủ rũ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Hội chứng chậm pha giấc ngủ",
+   "a": "睡眠相位后移综合症",
+   "d": [
+    "睡眠呼吸暂停综合症",
+    "寝饭",
+    "精神饱满"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠相位后移综合症",
+   "a": "shuì mián xiàng wèi hòu yí zòng hé zhèng",
+   "d": [
+    "shuì miǎn xiàng wèi hòu yí zòng hé zhèng",
+    "shuì mián xiàng wèi hòu yí zòng hè zhèng",
+    "shuì mián hū xī zàn tíng zòng hé zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "不宁腿综合症",
+   "a": "Hội chứng chân không yên",
+   "d": [
+    "Trầm cảm",
+    "Sức khỏe toàn diện",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Hội chứng chân không yên",
+   "a": "不宁腿综合症",
+   "d": [
+    "注意力不集中",
+    "睡眼",
+    "打睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "不宁腿综合症",
+   "a": "bù níng tuǐ zòng hé zhèng",
+   "d": [
+    "bù níng tuǐ zōng hé zhèng",
+    "bù níng tuǐ zòng hé zhēng",
+    "zhù yì lì bù jí zhōng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "慢性疲劳综合症",
+   "a": "Hội chứng mệt mỏi mãn tính",
+   "d": [
+    "Giấc mơ vàng",
+    "Quần áo ngủ",
+    "Vấn đề sức khỏe"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Hội chứng mệt mỏi mãn tính",
+   "a": "慢性疲劳综合症",
+   "d": [
+    "就寝",
+    "睡意朦胧",
+    "懒虫睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "慢性疲劳综合症",
+   "a": "màn xìng pí láo zòng hé zhèng",
+   "d": [
+    "mán xīng pí láo zòng hé zhèng",
+    "màn xìng pí láo zóng hé zhèng",
+    "mān xìng pí láo zòng hé zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠呼吸暂停综合症",
+   "a": "Hội chứng ngưng thở khi ngủ",
+   "d": [
+    "Dịch vụ báo thức",
+    "Ngủ nhờ qua đêm",
+    "Chất lượng giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Hội chứng ngưng thở khi ngủ",
+   "a": "睡眠呼吸暂停综合症",
+   "d": [
+    "睡眠相位后移综合症",
+    "渴睡",
+    "易怒"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠呼吸暂停综合症",
+   "a": "shuì mián hū xī zàn tíng zòng hé zhèng",
+   "d": [
+    "shuì mián hū xī zàn tīng zòng hé zhèng",
+    "shuì mián hū xī zàn tíng zòng hě zhèng",
+    "shuì mián xiàng wèi hòu yí zòng hé zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡不着",
+   "a": "Không ngủ được",
+   "d": [
+    "Làm thâu đêm",
+    "Thiết bị báo động",
+    "Đau đầu"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Không ngủ được",
+   "a": "睡不着",
+   "d": [
+    "高血压",
+    "安眠药",
+    "黄粱梦"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡不着",
+   "a": "shuì bu zháo",
+   "d": [
+    "shuǐ bu zhào",
+    "shuī bu zhāo",
+    "dǎ hā qian"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "半夜",
+   "a": "Khuya",
+   "d": [
+    "Chợp mắt, ngủ gật",
+    "Nghỉ ngơi",
+    "Trước khi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Khuya",
+   "a": "半夜",
+   "d": [
+    "困觉",
+    "清醒",
+    "睡椅"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "半夜",
+   "a": "bàn yè",
+   "d": [
+    "bàn yē",
+    "bán yé",
+    "qǐn fàn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "精疲力尽",
+   "a": "Kiệt quệ",
+   "d": [
+    "Áo ngủ (của đàn bà, trẻ con)",
+    "Chứng mơ nhiều",
+    "Tiếng ngáy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Kiệt quệ",
+   "a": "精疲力尽",
+   "d": [
+    "昏昏欲睡",
+    "神清气爽",
+    "寝不安席"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "精疲力尽",
+   "a": "jīng pí lì jìn",
+   "d": [
+    "jíng pǐ lì jìn",
+    "jǐng pí lì jìn",
+    "jīng lì chōng pèi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "劳累",
+   "a": "Kiệt sức",
+   "d": [
+    "Thâu đêm suốt sáng",
+    "Đi ngủ",
+    "Quần ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Kiệt sức",
+   "a": "劳累",
+   "d": [
+    "抑郁",
+    "困睡",
+    "半夜"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "劳累",
+   "a": "láo lèi",
+   "d": [
+    "lào léi",
+    "lāo lèi",
+    "nuǎn kàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "开夜车",
+   "a": "Làm thâu đêm",
+   "d": [
+    "Giường ngủ",
+    "Thuốc ngủ",
+    "Gối cao"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Làm thâu đêm",
+   "a": "开夜车",
+   "d": [
+    "高血压",
+    "夜惊症",
+    "睡懒觉"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "开夜车",
+   "a": "kāi yè chē",
+   "d": [
+    "kǎi yè chē",
+    "kāi yè chè",
+    "mèng yóu zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "焦虑",
+   "a": "Lo âu",
+   "d": [
+    "Ngủ mê",
+    "Phòng ngủ",
+    "Sâu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Lo âu",
+   "a": "焦虑",
+   "d": [
+    "睡衣",
+    "彻夜",
+    "卯睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "焦虑",
+   "a": "jiāo lǜ",
+   "d": [
+    "jiáo lǖ",
+    "jiào lǜ",
+    "ān shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡魔",
+   "a": "Ma ngủ",
+   "d": [
+    "Ngủ say",
+    "Chất lượng giấc ngủ",
+    "Đi vào giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ma ngủ",
+   "a": "睡魔",
+   "d": [
+    "暖炕",
+    "睡衣",
+    "睡醒"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡魔",
+   "a": "shuì mó",
+   "d": [
+    "shuí mǒ",
+    "shuī mò",
+    "kùn jiào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "眼惺忪",
+   "a": "Mắt ngái ngủ",
+   "d": [
+    "Giấc ngủ lành mạnh",
+    "Khuya",
+    "Giường"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mắt ngái ngủ",
+   "a": "眼惺忪",
+   "d": [
+    "瞌睡虫",
+    "开夜车",
+    "失眠症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "眼惺忪",
+   "a": "yǎn xīng sōng",
+   "d": [
+    "yàn xǐng sōng",
+    "yàn xīng sōng",
+    "gāo xuè yā"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眼",
+   "a": "Mắt ngái ngủ",
+   "d": [
+    "Ngủ ngon",
+    "Hội chứng chân không yên",
+    "Thâu đêm suốt sáng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mắt ngái ngủ",
+   "a": "睡眼",
+   "d": [
+    "睡王",
+    "梦魇",
+    "睡衣"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眼",
+   "a": "shuì yǎn",
+   "d": [
+    "shuǐ yàn",
+    "shuí yān",
+    "yì nù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眼惺忪",
+   "a": "Mắt nhắm mắt mở",
+   "d": [
+    "Đi ngủ",
+    "Hội chứng mệt mỏi mãn tính",
+    "Đồng hồ báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mắt nhắm mắt mở",
+   "a": "睡眼惺忪",
+   "d": [
+    "睡得很沉",
+    "起早贪黑",
+    "渐入梦乡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眼惺忪",
+   "a": "shuì yǎn xīng sōng",
+   "d": [
+    "shuì yān xīng sōng",
+    "shuì yǎn xǐng sōng",
+    "yǎng jīng xù ruì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "失眠",
+   "a": "Mất ngủ",
+   "d": [
+    "Ngủ gật",
+    "Ngủ sâu",
+    "Mệt mỏi"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mất ngủ",
+   "a": "失眠",
+   "d": [
+    "乏力",
+    "早晨",
+    "打鼾"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "失眠",
+   "a": "shī mián",
+   "d": [
+    "shì miàn",
+    "shī miān",
+    "shuì yì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "疲劳",
+   "a": "Mệt mỏi",
+   "d": [
+    "Tiếng ngáy",
+    "Buồn ngủ mơ màng",
+    "Ngủ thêm sau khi thức dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mệt mỏi",
+   "a": "疲劳",
+   "d": [
+    "小睡",
+    "昏睡",
+    "熟睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "疲劳",
+   "a": "pí láo",
+   "d": [
+    "pī lǎo",
+    "pǐ lāo",
+    "zhòu míng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "疲惫",
+   "a": "Mệt mỏi",
+   "d": [
+    "Ngủ trưa",
+    "Nghỉ ngơi đầy đủ",
+    "Đánh thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mệt mỏi",
+   "a": "疲惫",
+   "d": [
+    "睡帽",
+    "鼾睡",
+    "安枕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "疲惫",
+   "a": "pí bèi",
+   "d": [
+    "pí běi",
+    "pǐ běi",
+    "fá lì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困乏",
+   "a": "Mệt mỏi, buồn ngủ",
+   "d": [
+    "Nghỉ ngơi",
+    "Nghỉ ngơi đầy đủ",
+    "Không ngủ được"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mệt mỏi, buồn ngủ",
+   "a": "困乏",
+   "d": [
+    "归寝",
+    "睡眼",
+    "睡觉"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困乏",
+   "a": "kùn fá",
+   "d": [
+    "kǔn fā",
+    "kūn fǎ",
+    "shuì jiào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "梦游症",
+   "a": "Mộng du",
+   "d": [
+    "Cao huyết áp",
+    "Thời gian thức dậy",
+    "Ngủ nướng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mộng du",
+   "a": "梦游症",
+   "d": [
+    "失眠症",
+    "打瞌睡",
+    "开夜车"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "梦游症",
+   "a": "mèng yóu zhèng",
+   "d": [
+    "měng yóu zhèng",
+    "mēng yóu zhèng",
+    "dǎ hū lū"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "梦",
+   "a": "Mơ",
+   "d": [
+    "Quần ngủ",
+    "Túi ngủ",
+    "Kiệt quệ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mơ",
+   "a": "梦",
+   "d": [
+    "困",
+    "寝床",
+    "醒来"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "梦",
+   "a": "mèng",
+   "d": [
+    "měng",
+    "mēng",
+    "dǔnr"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡意朦胧",
+   "a": "Mơ màng buồn ngủ",
+   "d": [
+    "Buổi sáng",
+    "Chứng nghiến răng khi ngủ",
+    "Ngủ yên"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mơ màng buồn ngủ",
+   "a": "睡意朦胧",
+   "d": [
+    "睡得很沉",
+    "立盹行眠",
+    "充分休息"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡意朦胧",
+   "a": "shuì yì méng lóng",
+   "d": [
+    "shuǐ yì méng lóng",
+    "shuí yī méng lóng",
+    "chōng fèn xiū xi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "昏沉",
+   "a": "Mơ màng, lờ đờ",
+   "d": [
+    "Giấc ngủ lành mạnh",
+    "Dịch vụ báo thức",
+    "Trầm cảm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mơ màng, lờ đờ",
+   "a": "昏沉",
+   "d": [
+    "睡相",
+    "甜睡",
+    "梦魇"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "昏沉",
+   "a": "hūn chén",
+   "d": [
+    "hún chèn",
+    "hǔn chèn",
+    "chè yè"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡帽",
+   "a": "Mũ ngủ",
+   "d": [
+    "Nghỉ ngơi đầy đủ",
+    "Hội chứng mệt mỏi mãn tính",
+    "Chất lượng giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Mũ ngủ",
+   "a": "睡帽",
+   "d": [
+    "寝饭",
+    "渴睡",
+    "早起"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡帽",
+   "a": "shuì mào",
+   "d": [
+    "shuǐ máo",
+    "shuì máo",
+    "bèi wō"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打哈欠",
+   "a": "Ngáp ngủ",
+   "d": [
+    "Giường sưởi ấm",
+    "Ngủ nhờ qua đêm",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngáp ngủ",
+   "a": "打哈欠",
+   "d": [
+    "黄粱梦",
+    "睡懒觉",
+    "多梦症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打哈欠",
+   "a": "dǎ hā qian",
+   "d": [
+    "dǎ hà qian",
+    "dá há qian",
+    "gāo xuè yā"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打呼噜",
+   "a": "Ngáy",
+   "d": [
+    "Mắt ngái ngủ",
+    "Thiếu tập trung",
+    "Ghế ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngáy",
+   "a": "打呼噜",
+   "d": [
+    "打哈欠",
+    "睡懒觉",
+    "眼惺忪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打呼噜",
+   "a": "dǎ hū lū",
+   "d": [
+    "dá hū lū",
+    "dà hū lū",
+    "mèng yóu zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打鼾",
+   "a": "Ngáy",
+   "d": [
+    "Ngáp ngủ",
+    "Đi ngủ",
+    "Chứng nghiến răng khi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngáy",
+   "a": "打鼾",
+   "d": [
+    "早晨",
+    "寝具",
+    "打睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打鼾",
+   "a": "dǎ hān",
+   "d": [
+    "dà hān",
+    "dá hǎn",
+    "tóu tòng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "鼾声如雷",
+   "a": "Ngáy như sấm",
+   "d": [
+    "Buồn ngủ",
+    "Sức khỏe toàn diện",
+    "Hội chứng ngưng thở khi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngáy như sấm",
+   "a": "鼾声如雷",
+   "d": [
+    "恢复体力",
+    "睡回笼觉",
+    "通宵达旦"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "鼾声如雷",
+   "a": "hān shēng rú léi",
+   "d": [
+    "hān shèng rú léi",
+    "hàn shěng rú léi",
+    "jiào zǎo fú wù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安歇",
+   "a": "Nghỉ ngơi",
+   "d": [
+    "Tiếng ngáy",
+    "Trước khi ngủ",
+    "Cao huyết áp"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nghỉ ngơi",
+   "a": "安歇",
+   "d": [
+    "劳累",
+    "闹钟",
+    "高枕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安歇",
+   "a": "ān xiē",
+   "d": [
+    "ǎn xiě",
+    "ān xiè",
+    "gū yǎn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "养精蓄锐",
+   "a": "Nghỉ ngơi",
+   "d": [
+    "Vấn đề sức khỏe",
+    "Mắt nhắm mắt mở",
+    "Giảm khả năng miễn dịch"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nghỉ ngơi",
+   "a": "养精蓄锐",
+   "d": [
+    "充分休息",
+    "立盹行眠",
+    "半睡半醒"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "养精蓄锐",
+   "a": "yǎng jīng xù ruì",
+   "d": [
+    "yàng jǐng xù ruì",
+    "yǎng jīng xú ruì",
+    "fèi qǐn wàng shí"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "充分休息",
+   "a": "Nghỉ ngơi dưỡng sức",
+   "d": [
+    "Chợp mắt",
+    "Chứng mơ nhiều",
+    "Ngủ như chết"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nghỉ ngơi dưỡng sức",
+   "a": "充分休息",
+   "d": [
+    "睡意朦胧",
+    "精神饱满",
+    "废寝忘食"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "充分休息",
+   "a": "chōng fèn xiū xi",
+   "d": [
+    "chòng fěn xiū xi",
+    "chōng fèn xiù xi",
+    "shuì dé hěn xiāng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "卯睡",
+   "a": "Nghỉ ngơi đầy đủ",
+   "d": [
+    "Ngủ trưa",
+    "Ngủ đông",
+    "Ngáy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nghỉ ngơi đầy đủ",
+   "a": "卯睡",
+   "d": [
+    "鼾睡",
+    "盹儿",
+    "被台"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "卯睡",
+   "a": "mǎo shuì",
+   "d": [
+    "mào shuì",
+    "mǎo shuí",
+    "shuì yī"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡着",
+   "a": "Ngủ",
+   "d": [
+    "Dễ cáu kỉnh",
+    "Ngủ say",
+    "Giấc mơ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ",
+   "a": "睡着",
+   "d": [
+    "睡魔",
+    "闹钟",
+    "打睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡着",
+   "a": "shuì zháo",
+   "d": [
+    "shuì zhào",
+    "shuǐ zhǎo",
+    "shuì shén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡觉",
+   "a": "Ngủ",
+   "d": [
+    "Ngủ trưa",
+    "Đồng hồ báo thức",
+    "Nửa tỉnh nửa mê"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ",
+   "a": "睡觉",
+   "d": [
+    "打鼾",
+    "叫醒",
+    "酣睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡觉",
+   "a": "shuì jiào",
+   "d": [
+    "shuì jiāo",
+    "shuǐ jiǎo",
+    "nuǎn kàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "夜眠",
+   "a": "Ngủ",
+   "d": [
+    "Làm thâu đêm",
+    "Buồn ngủ",
+    "Kiệt sức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ",
+   "a": "夜眠",
+   "d": [
+    "床位",
+    "闹铃",
+    "焦虑"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "夜眠",
+   "a": "yè mián",
+   "d": [
+    "yé miǎn",
+    "yé miān",
+    "rù shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "冬眠",
+   "a": "Ngủ đông",
+   "d": [
+    "Bịt che mắt",
+    "Hội chứng chân không yên",
+    "Ngủ sớm dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ đông",
+   "a": "冬眠",
+   "d": [
+    "困乏",
+    "焦虑",
+    "睡魔"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "冬眠",
+   "a": "dōng mián",
+   "d": [
+    "dōng miān",
+    "dóng miǎn",
+    "qǐ chuáng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打瞌睡",
+   "a": "Ngủ gật",
+   "d": [
+    "Túi ngủ",
+    "Nửa tỉnh nửa mê",
+    "Ngủ mê"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ gật",
+   "a": "打瞌睡",
+   "d": [
+    "睡过头",
+    "打地铺",
+    "多梦症"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打瞌睡",
+   "a": "dǎ kē shuì",
+   "d": [
+    "dǎ kē shuǐ",
+    "dǎ kě shuì",
+    "shī mián zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "瞌睡",
+   "a": "Ngủ gật",
+   "d": [
+    "Chứng liệt khi ngủ; liệt trong giấc ngủ",
+    "Đồng hồ báo thức",
+    "Ăn uống trên giường"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ gật",
+   "a": "瞌睡",
+   "d": [
+    "睡觉",
+    "困睡",
+    "安枕"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "瞌睡",
+   "a": "kē shuì",
+   "d": [
+    "kē shuí",
+    "ké shuí",
+    "mǎo shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "寝不安席",
+   "a": "Ngủ không yên",
+   "d": [
+    "Vấn đề sức khỏe",
+    "Giường ngủ",
+    "Giấc ngủ lành mạnh"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ không yên",
+   "a": "寝不安席",
+   "d": [
+    "更阑人静",
+    "起床时间",
+    "反应迟钝"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "寝不安席",
+   "a": "qǐn bù ān xí",
+   "d": [
+    "qīn bǔ ān xí",
+    "qǐn bǔ ān xí",
+    "jiàn rù mèng xiāng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡卧不宁",
+   "a": "Ngủ không yên",
+   "d": [
+    "Ngủ gật",
+    "Giường nằm",
+    "Thức khuya dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ không yên",
+   "a": "睡卧不宁",
+   "d": [
+    "通宵达旦",
+    "睡意朦胧",
+    "精力充沛"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡卧不宁",
+   "a": "shuì wò bù níng",
+   "d": [
+    "shuí wó bù níng",
+    "shuì wò bù nīng",
+    "jīng lì chōng pèi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "昏睡",
+   "a": "Ngủ mê",
+   "d": [
+    "Buồn ngủ, mệt mỏi",
+    "Kiệt quệ",
+    "Cao huyết áp"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ mê",
+   "a": "昏睡",
+   "d": [
+    "冬眠",
+    "乏力",
+    "醒来"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "昏睡",
+   "a": "hūn shuì",
+   "d": [
+    "hǔn shuí",
+    "hún shuǐ",
+    "yè mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "鼾睡",
+   "a": "Ngủ ngáy",
+   "d": [
+    "Ngủ như chết",
+    "Giấc ngủ",
+    "Ghế ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngáy",
+   "a": "鼾睡",
+   "d": [
+    "鼾声",
+    "困惑",
+    "睡前"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "鼾睡",
+   "a": "hān shuì",
+   "d": [
+    "hàn shuí",
+    "hān shuí",
+    "guī qǐn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "呼呼大睡",
+   "a": "Ngủ ngáy to",
+   "d": [
+    "Trầm cảm",
+    "Ngủ quá giấc",
+    "Ngủ ngon"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngáy to",
+   "a": "呼呼大睡",
+   "d": [
+    "反应迟钝",
+    "睡得很香",
+    "充分休息"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "呼呼大睡",
+   "a": "hū hū dà shuì",
+   "d": [
+    "hū hú dà shuì",
+    "hū hǔ dà shuì",
+    "shuì dé hěn chén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安睡",
+   "a": "Ngủ ngon",
+   "d": [
+    "Giảm khả năng miễn dịch",
+    "Khuya",
+    "Ngủ ngáy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngon",
+   "a": "安睡",
+   "d": [
+    "睡椅",
+    "易怒",
+    "困乏"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安睡",
+   "a": "ān shuì",
+   "d": [
+    "ǎn shuí",
+    "àn shuí",
+    "hān shēng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡得很沉",
+   "a": "Ngủ ngon",
+   "d": [
+    "Ngáy",
+    "Đi ngủ",
+    "Kiệt quệ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngon",
+   "a": "睡得很沉",
+   "d": [
+    "睡眠不足",
+    "寝不安席",
+    "睡意朦胧"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡得很沉",
+   "a": "shuì dé hěn chén",
+   "d": [
+    "shuí dē hěn chén",
+    "shuí dé hěn chén",
+    "chōng fèn xiū xi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安然入睡",
+   "a": "Ngủ ngon",
+   "d": [
+    "Giường sưởi ấm",
+    "Cao huyết áp",
+    "Thức khuya dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngon",
+   "a": "安然入睡",
+   "d": [
+    "睡回笼觉",
+    "充足睡眠",
+    "睡眼惺忪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安然入睡",
+   "a": "ān rán rù shuì",
+   "d": [
+    "ān rán rǔ shuì",
+    "àn rán rù shuì",
+    "jiàn rù mèng xiāng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "甜睡",
+   "a": "Ngủ ngon lành",
+   "d": [
+    "Sảng khoái",
+    "Đau đầu",
+    "Mũ ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ ngon lành",
+   "a": "甜睡",
+   "d": [
+    "睡衣",
+    "困倦",
+    "打睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "甜睡",
+   "a": "tián shuì",
+   "d": [
+    "tiàn shuī",
+    "tián shuī",
+    "shuì kù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "借榻",
+   "a": "Ngủ nhờ qua đêm",
+   "d": [
+    "Thiếu tập trung",
+    "Tỉnh giấc",
+    "Say giấc"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ nhờ qua đêm",
+   "a": "借榻",
+   "d": [
+    "酣睡",
+    "睡着",
+    "阖眼"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "借榻",
+   "a": "jiè tà",
+   "d": [
+    "jié tá",
+    "jiē tà",
+    "bàn yè"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "死睡睡",
+   "a": "Ngủ như chết",
+   "d": [
+    "Thời gian thức dậy",
+    "Gối ngủ",
+    "Chuông báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ như chết",
+   "a": "死睡睡",
+   "d": [
+    "打地铺",
+    "梦游症",
+    "高血压"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "死睡睡",
+   "a": "sǐ shuì shuì",
+   "d": [
+    "sǐ shuǐ shuì",
+    "sì shuǐ shuì",
+    "shuì bu zháo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "懒虫睡",
+   "a": "Ngủ nướng",
+   "d": [
+    "Mũ ngủ",
+    "Khuya",
+    "Giường ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ nướng",
+   "a": "懒虫睡",
+   "d": [
+    "瞌睡虫",
+    "安眠药",
+    "黄粱梦"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "懒虫睡",
+   "a": "lǎn chóng shuì",
+   "d": [
+    "làn chóng shuì",
+    "làn chǒng shuì",
+    "huáng liáng mèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡懒觉",
+   "a": "Ngủ nướng",
+   "d": [
+    "Ngủ không yên",
+    "Buồn ngủ, mệt mỏi",
+    "Ngủ ngon"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ nướng",
+   "a": "睡懒觉",
+   "d": [
+    "睡过头",
+    "磨牙症",
+    "深睡眠"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡懒觉",
+   "a": "shuì lǎn jiào",
+   "d": [
+    "shuì lǎn jiǎo",
+    "shuǐ làn jiào",
+    "ān mián yào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡过头",
+   "a": "Ngủ quá giấc",
+   "d": [
+    "Ngủ trưa",
+    "Mệt mỏi",
+    "Bộ đồ giường (giường, chăn ...)"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ quá giấc",
+   "a": "睡过头",
+   "d": [
+    "多梦症",
+    "打呼噜",
+    "眼惺忪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡过头",
+   "a": "shuì guò tóu",
+   "d": [
+    "shuí guǒ tóu",
+    "shuì guǒ tóu",
+    "mèng yóu zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡得很香",
+   "a": "Ngủ say",
+   "d": [
+    "Phòng ngủ",
+    "Nghỉ ngơi",
+    "Ngáp ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ say",
+   "a": "睡得很香",
+   "d": [
+    "睡眠质量",
+    "呼呼大睡",
+    "立盹行眠"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡得很香",
+   "a": "shuì dé hěn xiāng",
+   "d": [
+    "shuì dē hěn xiāng",
+    "shuī dě hěn xiāng",
+    "fǎn yìng chí dùn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "酣睡",
+   "a": "Ngủ say",
+   "d": [
+    "Ngủ ngáy",
+    "Bộ đồ giường (giường, chăn ...)",
+    "Ngủ gật"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ say",
+   "a": "酣睡",
+   "d": [
+    "困乏",
+    "瞌睡",
+    "抑郁"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "酣睡",
+   "a": "hān shuì",
+   "d": [
+    "hàn shuí",
+    "hàn shuǐ",
+    "dǎ shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "沉睡",
+   "a": "Ngủ sâu",
+   "d": [
+    "Áo ngủ (của đàn bà, trẻ con)",
+    "Ngủ",
+    "Buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ sâu",
+   "a": "沉睡",
+   "d": [
+    "睡魔",
+    "困乏",
+    "卯睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "沉睡",
+   "a": "chén shuì",
+   "d": [
+    "chèn shuí",
+    "chén shuí",
+    "xiǎo shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "熟睡",
+   "a": "Ngủ sâu",
+   "d": [
+    "Mơ màng buồn ngủ",
+    "Giấc ngủ",
+    "Thiết bị báo động"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ sâu",
+   "a": "熟睡",
+   "d": [
+    "昏睡",
+    "睡前",
+    "困觉"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "熟睡",
+   "a": "shú shuì",
+   "d": [
+    "shū shuī",
+    "shú shuǐ",
+    "shuì mào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "早睡早起",
+   "a": "Ngủ sớm dậy sớm",
+   "d": [
+    "Bịt che mắt",
+    "Giảm khả năng miễn dịch",
+    "Nghỉ ngơi dưỡng sức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ sớm dậy sớm",
+   "a": "早睡早起",
+   "d": [
+    "废寝忘食",
+    "更阑人静",
+    "恢复体力"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "早睡早起",
+   "a": "zǎo shuì zǎo qǐ",
+   "d": [
+    "zǎo shuǐ zǎo qǐ",
+    "zāo shuī zǎo qǐ",
+    "jiàn kāng shuì mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡回笼觉",
+   "a": "Ngủ thêm sau khi thức dậy",
+   "d": [
+    "Giấc ngủ lành mạnh",
+    "Tướng ngủ",
+    "Ngủ vì mệt"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ thêm sau khi thức dậy",
+   "a": "睡回笼觉",
+   "d": [
+    "睡眠质量",
+    "反应迟钝",
+    "起早贪黑"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡回笼觉",
+   "a": "shuì huí lóng jiào",
+   "d": [
+    "shuì huí lóng jiǎo",
+    "shuǐ huǐ lóng jiào",
+    "fèi qǐn wàng shí"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "午睡",
+   "a": "Ngủ trưa",
+   "d": [
+    "Phục hồi thể lực",
+    "Túi ngủ",
+    "Thiết bị báo động"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ trưa",
+   "a": "午睡",
+   "d": [
+    "抑郁",
+    "卯睡",
+    "睡眼"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "午睡",
+   "a": "wǔ shuì",
+   "d": [
+    "wǔ shuǐ",
+    "wū shuǐ",
+    "hān shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "昼瞑",
+   "a": "Ngủ trưa",
+   "d": [
+    "Mất ngủ",
+    "Thức dậy, ra khỏi giường",
+    "Buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ trưa",
+   "a": "昼瞑",
+   "d": [
+    "睡梦",
+    "熬夜",
+    "睡神"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "昼瞑",
+   "a": "zhòu míng",
+   "d": [
+    "zhōu míng",
+    "zhóu míng",
+    "qīng xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "困觉",
+   "a": "Ngủ vì mệt",
+   "d": [
+    "Cao huyết áp",
+    "Chứng nghiến răng khi ngủ",
+    "Gối cao"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ vì mệt",
+   "a": "困觉",
+   "d": [
+    "入睡",
+    "沉睡",
+    "睡椅"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "困觉",
+   "a": "kùn jiào",
+   "d": [
+    "kǔn jiào",
+    "kūn jiào",
+    "jiào xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安寝",
+   "a": "Ngủ yên",
+   "d": [
+    "Mệt mỏi",
+    "Thuốc ngủ",
+    "Ngủ trưa"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Ngủ yên",
+   "a": "安寝",
+   "d": [
+    "鼾声",
+    "安枕",
+    "甜睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安寝",
+   "a": "ān qǐn",
+   "d": [
+    "án qìn",
+    "ān qìn",
+    "shú shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "阖眼",
+   "a": "Nhắm mắt",
+   "d": [
+    "Giấc ngủ ngắn",
+    "Bối rối, mơ màng",
+    "Ngủ thêm sau khi thức dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nhắm mắt",
+   "a": "阖眼",
+   "d": [
+    "寝床",
+    "睡梦",
+    "疲惫"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "阖眼",
+   "a": "hé yǎn",
+   "d": [
+    "hě yàn",
+    "hē yàn",
+    "kùn juàn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "半睡半醒",
+   "a": "Nửa tỉnh nửa mê",
+   "d": [
+    "Thời gian thức dậy",
+    "Ngủ sâu",
+    "Cơn buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Nửa tỉnh nửa mê",
+   "a": "半睡半醒",
+   "d": [
+    "睡得很沉",
+    "寝不安席",
+    "充分休息"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "半睡半醒",
+   "a": "bàn shuì bàn xǐng",
+   "d": [
+    "bān shuī bàn xǐng",
+    "bàn shuì bàn xìng",
+    "chōng zú shuì mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "反应迟钝",
+   "a": "Phản ứng chậm chạp",
+   "d": [
+    "Mơ màng, lờ đờ",
+    "Đánh thức",
+    "Nghỉ ngơi đầy đủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Phản ứng chậm chạp",
+   "a": "反应迟钝",
+   "d": [
+    "鼾声如雷",
+    "睡得很香",
+    "睡眠质量"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "反应迟钝",
+   "a": "fǎn yìng chí dùn",
+   "d": [
+    "fàn yīng chí dùn",
+    "fǎn yìng chǐ dùn",
+    "bàn shuì bàn xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "卧室",
+   "a": "Phòng ngủ",
+   "d": [
+    "Nghỉ ngơi",
+    "Đồng hồ báo thức buổi sáng",
+    "Thức khuya"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Phòng ngủ",
+   "a": "卧室",
+   "d": [
+    "睡衣",
+    "渴睡",
+    "入寝"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "卧室",
+   "a": "wò shì",
+   "d": [
+    "wǒ shǐ",
+    "wò shí",
+    "shuì jiào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "卧房",
+   "a": "Phòng ngủ",
+   "d": [
+    "Ngủ gật",
+    "Tỉnh dậy",
+    "Tiếng ngáy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Phòng ngủ",
+   "a": "卧房",
+   "d": [
+    "睡意",
+    "易怒",
+    "疲劳"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "卧房",
+   "a": "wò fáng",
+   "d": [
+    "wò fǎng",
+    "wó fǎng",
+    "qǐ chuáng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "恢复体力",
+   "a": "Phục hồi thể lực",
+   "d": [
+    "Tỉnh dậy",
+    "Giường nằm",
+    "Giấc ngủ cuối cùng"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Phục hồi thể lực",
+   "a": "恢复体力",
+   "d": [
+    "起床时间",
+    "精神饱满",
+    "精力充沛"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "恢复体力",
+   "a": "huī fù tǐ lì",
+   "d": [
+    "huì fù tǐ lì",
+    "huǐ fū tǐ lì",
+    "bàn shuì bàn xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡衣",
+   "a": "Quần áo ngủ",
+   "d": [
+    "Thần ngủ",
+    "Ngủ gật",
+    "Chăn mền"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Quần áo ngủ",
+   "a": "睡衣",
+   "d": [
+    "床位",
+    "睡前",
+    "乏力"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡衣",
+   "a": "shuì yī",
+   "d": [
+    "shuī yí",
+    "shuǐ yǐ",
+    "mǎo shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡裤",
+   "a": "Quần ngủ",
+   "d": [
+    "Vô cùng mệt mỏi",
+    "Mũ ngủ",
+    "Mệt mỏi, buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Quần ngủ",
+   "a": "睡裤",
+   "d": [
+    "就寝",
+    "打鼾",
+    "寝具"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡裤",
+   "a": "shuì kù",
+   "d": [
+    "shuǐ kǔ",
+    "shuǐ kū",
+    "dǎ shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "废寝忘食",
+   "a": "Quên ăn quên ngủ",
+   "d": [
+    "Vua ngủ",
+    "Dậy sớm",
+    "Giường ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Quên ăn quên ngủ",
+   "a": "废寝忘食",
+   "d": [
+    "通宵达旦",
+    "健康问题",
+    "充分休息"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "废寝忘食",
+   "a": "fèi qǐn wàng shí",
+   "d": [
+    "fèi qín wàng shí",
+    "fěi qín wàng shí",
+    "hān rán rù mèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠障碍",
+   "a": "Rối loạn giấc ngủ",
+   "d": [
+    "Đi ngủ",
+    "Thời gian thức dậy",
+    "Cơn buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Rối loạn giấc ngủ",
+   "a": "睡眠障碍",
+   "d": [
+    "睡眠不足",
+    "健康问题",
+    "叫早服务"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠障碍",
+   "a": "shuì mián zhàng ài",
+   "d": [
+    "shuī miǎn zhàng ài",
+    "shuǐ miān zhàng ài",
+    "shuì mián bù zú"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "神清气爽",
+   "a": "Sảng khoái",
+   "d": [
+    "Giấc ngủ đủ",
+    "Ngủ say",
+    "Tỉnh dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Sảng khoái",
+   "a": "神清气爽",
+   "d": [
+    "鼾声如雷",
+    "睡眠障碍",
+    "睡得很香"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "神清气爽",
+   "a": "shén qīng qì shuǎng",
+   "d": [
+    "shēn qíng qì shuǎng",
+    "shén qíng qì shuǎng",
+    "yǎng jīng xù ruì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "酣然入梦",
+   "a": "Say giấc",
+   "d": [
+    "Chăn mền",
+    "Trầm cảm",
+    "Rối loạn giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Say giấc",
+   "a": "酣然入梦",
+   "d": [
+    "睡得很香",
+    "身心健康",
+    "安然入睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "酣然入梦",
+   "a": "hān rán rù mèng",
+   "d": [
+    "hàn rán rù mèng",
+    "hān rán rù mēng",
+    "ān rán rù shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "瞌睡虫",
+   "a": "Sâu ngủ",
+   "d": [
+    "Ngủ trưa",
+    "Ngủ nướng",
+    "Tỉnh giấc"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Sâu ngủ",
+   "a": "瞌睡虫",
+   "d": [
+    "报警器",
+    "睡过头",
+    "睡不着"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "瞌睡虫",
+   "a": "kē shuì chóng",
+   "d": [
+    "ké shuī chóng",
+    "kē shuǐ chóng",
+    "ān mián yào"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "彻夜",
+   "a": "Suốt đêm",
+   "d": [
+    "Thuốc ngủ",
+    "Trước khi ngủ",
+    "Chứng liệt khi ngủ; liệt trong giấc ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Suốt đêm",
+   "a": "彻夜",
+   "d": [
+    "鼾声",
+    "困睡",
+    "早晨"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "彻夜",
+   "a": "chè yè",
+   "d": [
+    "chě yè",
+    "chè yé",
+    "bèi tái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "身心健康",
+   "a": "Sức khỏe toàn diện",
+   "d": [
+    "Phản ứng chậm chạp",
+    "Ngủ ngáy to",
+    "Dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Sức khỏe toàn diện",
+   "a": "身心健康",
+   "d": [
+    "起早贪黑",
+    "起床时间",
+    "睡眠瘫痪"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "身心健康",
+   "a": "shēn xīn jiàn kāng",
+   "d": [
+    "shěn xīn jiàn kāng",
+    "shén xǐn jiàn kāng",
+    "bàn shuì bàn xǐng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡神",
+   "a": "Thần ngủ",
+   "d": [
+    "Ngủ vì mệt",
+    "Ngủ say",
+    "Thời gian thức dậy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thần ngủ",
+   "a": "睡神",
+   "d": [
+    "睡前",
+    "困惑",
+    "劳累"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡神",
+   "a": "shuì shén",
+   "d": [
+    "shuì shēn",
+    "shuī shén",
+    "shuì mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "通宵达旦",
+   "a": "Thâu đêm suốt sáng",
+   "d": [
+    "Đi ngủ",
+    "Sức khỏe toàn diện",
+    "Ma ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thâu đêm suốt sáng",
+   "a": "通宵达旦",
+   "d": [
+    "安然入睡",
+    "早晨闹钟",
+    "呼呼大睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "通宵达旦",
+   "a": "tōng xiāo dá dàn",
+   "d": [
+    "tóng xiǎo dá dàn",
+    "tǒng xiǎo dá dàn",
+    "qǐ zǎo tān hēi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "报警器",
+   "a": "Thiết bị báo động",
+   "d": [
+    "Trước khi ngủ",
+    "Giảm khả năng miễn dịch",
+    "Làm thâu đêm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thiết bị báo động",
+   "a": "报警器",
+   "d": [
+    "多梦症",
+    "梦游症",
+    "安眠药"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "报警器",
+   "a": "bào jǐng qì",
+   "d": [
+    "báo jìng qì",
+    "bǎo jíng qì",
+    "yǎn xīng sōng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡眠不足",
+   "a": "Thiếu ngủ",
+   "d": [
+    "Thiếu tập trung",
+    "Cao huyết áp",
+    "Ngủ đông"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thiếu ngủ",
+   "a": "睡眠不足",
+   "d": [
+    "昏昏欲睡",
+    "精力充沛",
+    "身心健康"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡眠不足",
+   "a": "shuì mián bù zú",
+   "d": [
+    "shuī miǎn bù zú",
+    "shuì mián bù zǔ",
+    "hān shēng rú léi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "乏力",
+   "a": "Thiếu sức lực",
+   "d": [
+    "Bịt che mắt",
+    "Mệt mỏi",
+    "Giường ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thiếu sức lực",
+   "a": "乏力",
+   "d": [
+    "失眠",
+    "昼瞑",
+    "劳累"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "乏力",
+   "a": "fá lì",
+   "d": [
+    "fǎ lī",
+    "fà lī",
+    "guī qǐn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "注意力不集中",
+   "a": "Thiếu tập trung",
+   "d": [
+    "Ngủ đông",
+    "Ăn và ngủ",
+    "Chuông báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thiếu tập trung",
+   "a": "注意力不集中",
+   "d": [
+    "不宁腿综合症",
+    "半夜",
+    "熬夜"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "注意力不集中",
+   "a": "zhù yì lì bù jí zhōng",
+   "d": [
+    "zhū yī lì bù jí zhōng",
+    "zhù yì lì bú jí zhōng",
+    "bù níng tuǐ zòng hé zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "起床时间",
+   "a": "Thời gian thức dậy",
+   "d": [
+    "Giấc ngủ sâu",
+    "Ngáy như sấm",
+    "Dậy sớm"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thời gian thức dậy",
+   "a": "起床时间",
+   "d": [
+    "早睡早起",
+    "更阑人静",
+    "睡眠质量"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "起床时间",
+   "a": "qǐ chuáng shí jiān",
+   "d": [
+    "qì chuǎng shí jiān",
+    "qī chuǎng shí jiān",
+    "hān shēng rú léi"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "安眠药",
+   "a": "Thuốc ngủ",
+   "d": [
+    "Giường sưởi ấm",
+    "Thiếu sức lực",
+    "Sâu ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thuốc ngủ",
+   "a": "安眠药",
+   "d": [
+    "多梦症",
+    "懒虫睡",
+    "开夜车"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "安眠药",
+   "a": "ān mián yào",
+   "d": [
+    "án miān yào",
+    "àn miǎn yào",
+    "shuì bu zháo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "起床",
+   "a": "Thức dậy, ra khỏi giường",
+   "d": [
+    "Chứng ngủ lịm",
+    "Giảm khả năng miễn dịch",
+    "Buồn ngủ, mệt mỏi"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thức dậy, ra khỏi giường",
+   "a": "起床",
+   "d": [
+    "劳累",
+    "睡王",
+    "睡魔"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "起床",
+   "a": "qǐ chuáng",
+   "d": [
+    "qì chuàng",
+    "qì chuǎng",
+    "pí láo"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "熬夜",
+   "a": "Thức khuya",
+   "d": [
+    "Mắt nhắm mắt mở",
+    "Thiết bị báo động",
+    "Ngủ ngon lành"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thức khuya",
+   "a": "熬夜",
+   "d": [
+    "安寝",
+    "沉睡",
+    "打盹"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "熬夜",
+   "a": "áo yè",
+   "d": [
+    "āo yē",
+    "āo yé",
+    "nuǎn kàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "起早贪黑",
+   "a": "Thức khuya dậy sớm",
+   "d": [
+    "Ngủ sớm dậy sớm",
+    "Nghỉ ngơi",
+    "Thần ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Thức khuya dậy sớm",
+   "a": "起早贪黑",
+   "d": [
+    "安然入睡",
+    "酣然入梦",
+    "废寝忘食"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "起早贪黑",
+   "a": "qǐ zǎo tān hēi",
+   "d": [
+    "qí zāo tān hēi",
+    "qì zāo tān hēi",
+    "hān rán rù mèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "鼾声",
+   "a": "Tiếng ngáy",
+   "d": [
+    "Thời gian thức dậy",
+    "Ăn và ngủ",
+    "Giấc ngủ ngắn"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tiếng ngáy",
+   "a": "鼾声",
+   "d": [
+    "沉睡",
+    "抑郁",
+    "闹铃"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "鼾声",
+   "a": "hān shēng",
+   "d": [
+    "hán shéng",
+    "hān shěng",
+    "jiè tà"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "醒来",
+   "a": "Tỉnh dậy",
+   "d": [
+    "Ngủ say",
+    "Ngủ sâu",
+    "Đi ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tỉnh dậy",
+   "a": "醒来",
+   "d": [
+    "瞌睡",
+    "闹钟",
+    "箍眼"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "醒来",
+   "a": "xǐng lái",
+   "d": [
+    "xìng lǎi",
+    "xīng lāi",
+    "shuì kù"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡醒",
+   "a": "Tỉnh giấc",
+   "d": [
+    "Ngủ",
+    "Giấc ngủ cuối cùng",
+    "Kiệt sức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tỉnh giấc",
+   "a": "睡醒",
+   "d": [
+    "起床",
+    "睡椅",
+    "睡神"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡醒",
+   "a": "shuì xǐng",
+   "d": [
+    "shuī xīng",
+    "shuì xìng",
+    "yè mián"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "清醒",
+   "a": "Tỉnh táo",
+   "d": [
+    "Cao huyết áp",
+    "Mệt mỏi",
+    "Ngủ như chết"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tỉnh táo",
+   "a": "清醒",
+   "d": [
+    "甜睡",
+    "劳累",
+    "被台"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "清醒",
+   "a": "qīng xǐng",
+   "d": [
+    "qǐng xīng",
+    "qǐng xìng",
+    "hé yǎn"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "精神饱满",
+   "a": "Tinh thần sảng khoái",
+   "d": [
+    "Quần ngủ",
+    "Đi ngủ",
+    "Buồn ngủ, mệt mỏi"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tinh thần sảng khoái",
+   "a": "精神饱满",
+   "d": [
+    "立盹行眠",
+    "睡眠质量",
+    "精力充沛"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "精神饱满",
+   "a": "jīng shén bǎo mǎn",
+   "d": [
+    "jíng shěn bǎo mǎn",
+    "jīng shěn bǎo mǎn",
+    "shuì mián zhì liàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "打地铺",
+   "a": "Trải giường trên sàn",
+   "d": [
+    "Gối ngủ",
+    "Giảm trí nhớ",
+    "Chuông báo thức"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Trải giường trên sàn",
+   "a": "打地铺",
+   "d": [
+    "开夜车",
+    "死睡睡",
+    "打瞌睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "打地铺",
+   "a": "dǎ dì pù",
+   "d": [
+    "dā dì pù",
+    "dà dī pù",
+    "shī mián zhèng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "精力充沛",
+   "a": "Tràn đầy năng lượng",
+   "d": [
+    "Mệt mỏi",
+    "Áo ngủ (của đàn bà, trẻ con)",
+    "Mộng du"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tràn đầy năng lượng",
+   "a": "精力充沛",
+   "d": [
+    "安然入睡",
+    "健康睡眠",
+    "睡回笼觉"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "精力充沛",
+   "a": "jīng lì chōng pèi",
+   "d": [
+    "jǐng lì chōng pèi",
+    "jíng lī chōng pèi",
+    "hūn hūn yù shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "抑郁",
+   "a": "Trầm cảm",
+   "d": [
+    "Quên ăn quên ngủ",
+    "Hội chứng chậm pha giấc ngủ",
+    "Nghỉ ngơi đầy đủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Trầm cảm",
+   "a": "抑郁",
+   "d": [
+    "睡王",
+    "鼾声",
+    "疲惫"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "抑郁",
+   "a": "yì yù",
+   "d": [
+    "yǐ yū",
+    "yì yǔ",
+    "nuǎn kàng"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡前",
+   "a": "Trước khi ngủ",
+   "d": [
+    "Mắt ngái ngủ",
+    "Ngủ",
+    "Ngủ quá giấc"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Trước khi ngủ",
+   "a": "睡前",
+   "d": [
+    "安歇",
+    "打睡",
+    "酣睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡前",
+   "a": "shuì qián",
+   "d": [
+    "shuǐ qiǎn",
+    "shuì qiǎn",
+    "xǐng lái"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡袋",
+   "a": "Túi ngủ",
+   "d": [
+    "Mộng du",
+    "Trải giường trên sàn",
+    "Mơ màng buồn ngủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Túi ngủ",
+   "a": "睡袋",
+   "d": [
+    "睡意",
+    "睡觉",
+    "小睡"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡袋",
+   "a": "shuì dài",
+   "d": [
+    "shuì dāi",
+    "shuí dāi",
+    "hūn shuì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡相",
+   "a": "Tướng ngủ",
+   "d": [
+    "Ngủ ngon",
+    "Nghỉ ngơi đầy đủ",
+    "Ngáy"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Tướng ngủ",
+   "a": "睡相",
+   "d": [
+    "合眼",
+    "叫醒",
+    "睡神"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡相",
+   "a": "shuì xiàng",
+   "d": [
+    "shuī xiáng",
+    "shuī xiǎng",
+    "fá lì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "健康问题",
+   "a": "Vấn đề sức khỏe",
+   "d": [
+    "Nghỉ ngơi đầy đủ",
+    "Sảng khoái",
+    "Ngủ ngon"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Vấn đề sức khỏe",
+   "a": "健康问题",
+   "d": [
+    "睡意朦胧",
+    "起早贪黑",
+    "通宵达旦"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "健康问题",
+   "a": "jiàn kāng wèn tí",
+   "d": [
+    "jiàn kāng wēn tí",
+    "jiǎn kāng wèn tí",
+    "shuì dé hěn chén"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "立盹行眠",
+   "a": "Vô cùng mệt mỏi",
+   "d": [
+    "Mắt ngái ngủ",
+    "Ngủ ngon",
+    "Giấc ngủ đủ"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Vô cùng mệt mỏi",
+   "a": "立盹行眠",
+   "d": [
+    "恢复体力",
+    "叫早服务",
+    "起床时间"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "立盹行眠",
+   "a": "lì dǔn xíng mián",
+   "d": [
+    "lī dún xíng mián",
+    "lí dún xíng mián",
+    "huī fù tǐ lì"
+   ]
+  },
+  {
+   "t": "w2m",
+   "q": "睡王",
+   "a": "Vua ngủ",
+   "d": [
+    "Gối cao",
+    "Nghỉ ngơi",
+    "Dễ cáu kỉnh"
+   ]
+  },
+  {
+   "t": "m2w",
+   "q": "Vua ngủ",
+   "a": "睡王",
+   "d": [
+    "渴睡",
+    "熬夜",
+    "睡觉"
+   ]
+  },
+  {
+   "t": "py",
+   "q": "睡王",
+   "a": "shuì wáng",
+   "d": [
+    "shuǐ wàng",
+    "shuí wǎng",
+    "hé yǎn"
+   ]
+  }
+ ]
+}

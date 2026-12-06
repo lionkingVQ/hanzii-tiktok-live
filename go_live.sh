@@ -4,7 +4,8 @@
 #                           để TikTok LIVE Studio chụp; bấm Go LIVE trong LIVE Studio. Chỉ cần TIKTOK_USER trong .env.
 #   ./go_live.sh studio --sim → như trên nhưng khán giả ảo, để canh khung trong LIVE Studio trước
 #   Kênh theo mức điểm (game của kênh nào): KENH trong .env hoặc thêm tên kênh sau lệnh, vd ./go_live.sh studio 450-650
-#     hsk12 (mặc định; bản Hanzii mới có kênh này) — giống npm run demo:hsk12
+#     hsk12 (mặc định) — giống npm run demo:hsk12
+#     giac-ngu, mon-an, con-vat — kênh chủ đề (Giấc ngủ, Món ăn, Con vật), giống npm run demo:<kênh>
 #   Giao diện của kênh: đổi trên màn điều khiển (ô "Giao diện kênh", lưu riêng cho server này), hoặc đặt trước lệnh: SKIN=bien ./go_live.sh studio
 #     (troi = Bầu trời, bien = Đại dương, không đặt = giao diện thường). Live nhiều kênh thì đừng ghi SKIN vào .env: data/live2.sh cũng đọc .env.
 #   ./go_live.sh          → phát thẳng bằng OBS (cần .env có TIKTOK_USER, TIKTOK_RTMP_URL, TIKTOK_STREAM_KEY)
@@ -29,7 +30,8 @@ GAME_PROFILE="$PWD/data/chrome-game"
 kenh_args() {
   case "$1" in
     hsk12) echo "--program-order word,zhpinyin,zhnghe,zhnghia,zhhanzi --level mid --word-file data/zh/word-hsk1.json,data/zh/word-hsk2.json" ;;
-    *) echo "Kênh không hợp lệ: '$1' (chọn hsk12)" >&2; exit 1 ;;
+    giac-ngu|mon-an|con-vat) echo "--program-order word,zhpinyin,zhnghe,zhnghia,zhhanzi --topic $1" ;; # kênh chủ đề: data/zh/topic/kenh.json
+    *) echo "Kênh không hợp lệ: '$1' (chọn hsk12, giac-ngu, mon-an, con-vat)" >&2; exit 1 ;;
   esac
 }
 # Đọc tham số sau lệnh chính: --sim và tên kênh, theo thứ tự nào cũng được

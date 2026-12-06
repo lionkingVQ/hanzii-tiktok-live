@@ -903,7 +903,7 @@
 <div id="stage">
   <div class="site">
     <img class="ic" src="img/appicon.png" alt="">
-    <div class="nm"><b>Hanzii</b><span>Từ điển & học tiếng Trung</span></div>
+    <div class="nm"><b>Hanzii</b><span id="brandSub">Từ điển & học tiếng Trung</span></div>
     <div class="dl">Tải app <img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div>
   </div>
   <div id="ets">TOEIC® là thương hiệu đã đăng ký của ETS; sản phẩm này không được ETS xác nhận hay phê duyệt.</div>
@@ -1304,8 +1304,8 @@ function ruleRow(x) {
 function renderBreak(s) {
   const cls = isClass(s), nx = s.next || s.seg;
   const prog = !!s.program;
-  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? 'Lớp học <span>HSK</span>' : 'Đố từ vựng <span>HSK</span>';
-  $('bTag').textContent = cls ? `Buổi học ${s.nextGame}` : `Lượt ${s.nextGame}`;
+  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? `Lớp học <span>${esc(s.topic || 'HSK')}</span>` : `Đố từ vựng <span>${esc(s.topic || 'HSK')}</span>`;
+  $('bTag').textContent = (cls ? `Buổi học ${s.nextGame}` : `Lượt ${s.nextGame}`) + (s.topic ? ` · Chủ đề ${s.topic}` : '');
   $('bKind').textContent = prog && nx ? (nx.kind === 'học' ? '📚 Giờ học' : '🎉 Giờ giải trí') : '';
   $('bLineup').innerHTML = prog ? s.program.map((x) => `<span class="${x.id === nx.id ? 'now' : ''}">${x.icon} ${esc(x.name)}</span>`).join('') : '';
   if (prog && SEG_RULES[nx.id]) {
@@ -3317,6 +3317,7 @@ function connect() {
       if (m.cfg?.mute && !muted) { muted = true; try { actx?.suspend(); speechSynthesis.cancel(); document.querySelectorAll('audio').forEach((a) => a.pause()); } catch {} }
       if (m.ui) { if (!uiVer) uiVer = m.ui; else if (m.ui !== uiVer) pendingReload = true; }
       if (SKIN_FIXED == null && typeof m.skin === 'string') applySkin(m.skin); // bộ giao diện của kênh (đổi trên màn điều khiển)
+      if ('topic' in m) $('brandSub').textContent = m.topic ? `Chủ đề: ${m.topic}` : 'Từ điển & học tiếng Trung'; // kênh chủ đề
       state = m; clockSkew = m.now - Date.now(); render(); applyMusic(); fx.onState(m);
       if (m.program) document.title = `${kenhTen(m.program)}Đố từ vựng tiếng Trung · Hanzii`;
     } else if (m.type === 'feed' && state) {

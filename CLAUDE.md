@@ -15,6 +15,10 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Kho: sổ tay Google Sheets "Từ vựng HSK n" của Hanzii, chép về `data/zh/sheet/hsk<n>.json` → `npm run build:zh` (`build_zh.js` + `sheet_zh.js`) →
   `data/zh/bank.json` + `data/zh/word-hsk<n>.json`. Không sửa tay file sinh ra. **Sổ Google Sheets của người dùng chỉ được đọc, không bao giờ sửa.**
   `data/zh/mau-hsk.tsv` là kho mẫu cũ (AI soạn), chỉ dùng với `--in`.
+- Kênh chủ đề (Giấc ngủ, Món ăn, Con vật): `data/zh/topic/kenh.json` (mã → tên, sổ, link), nguồn `data/zh/topic/src/<mã>.json`,
+  `node build_zh.js --topic <mã>` → `data/zh/topic/<mã>/`. Server `--topic <mã>`: kho, file Word, `--level all`, tag điểm theo mã; `publicState.topic` = tên chủ đề
+  (đầu màn "Chủ đề: …", màn chờ). Dòng sai trong sổ: `data/zh/topic/bo-qua.tsv` (không sửa sổ gốc).
+- Live trên Windows: `live.ps1` (PowerShell 5.1: tên biến không phân biệt hoa thường, vòng lặp server truyền bằng `-EncodedCommand`, log ghi qua `cmd` để giữ UTF-8).
   Trường kho: `w` chữ Hán, `r` pinyin (âm tiết cách nhau dấu cách), `m` nghĩa chính, `vi` mọi nghĩa chấm đúng, `cid` cấp HSK.
 - Khung mới trong `server.js` (`ZH_SEGS`): `zhpinyin`, `zhhanzi`, `zhnghia` (mode `zhtype`, `startZhQuestion`, gợi ý `zhSlots`) và `zhnghe`
   (mode `mcq`, `wq.t = 'zhnghe'`). Khung `word` dùng chung, thêm loại câu `py` (chữ Hán → chọn pinyin; nhiễu = đổi thanh).

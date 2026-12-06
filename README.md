@@ -32,10 +32,26 @@ Mở `http://localhost:8788/` (màn live) và `http://localhost:8788/control` (m
 Điểm: đúng nhanh nhất +10, hạng 2 +5, hạng 3 +3, người đúng sau +1. Câu cuối mỗi lượt là **về đích**, điểm ×2. Khung gõ được gõ lại khi sai.
 Tặng quà: +điểm (tối đa 50) và ×2 cho 3 câu tiếp. Giữa các khung có màn vinh danh top 3.
 
+## Kênh chủ đề
+
+Cùng 5 khung chơi như kênh HSK, kho từ lấy từ một sổ tay chủ đề của Hanzii. Màn live hiện "Chủ đề: …" ở đầu màn.
+
+| Kênh (mã) | Sổ tay | Số từ | Chạy thử |
+|---|---|---|---|
+| Giấc ngủ (`giac-ngu`) | Từ vựng chủ đề giấc ngủ | 163 | `npm run demo:giac-ngu` |
+| Món ăn (`mon-an`) | tu_vung_ve_mon_an | 429 | `npm run demo:mon-an` |
+| Con vật (`con-vat`) | tu_vung_chu_de_con_vat_dong_vat | 427 | `npm run demo:con-vat` |
+
+Server: `--topic <mã>` tự dùng `data/zh/topic/<mã>/bank.json` + `word.json`, `--level all`, file điểm riêng từng kênh.
+Thêm kênh: thêm dòng vào `data/zh/topic/kenh.json`, chép sổ (chỉ đọc) về `data/zh/topic/src/<mã>.json`, chạy `node build_zh.js --topic <mã>`,
+rồi thêm kênh vào `live.ps1`, `go_live.sh` và `package.json`. Dòng sai nghĩa / pinyin trong sổ ghi vào `data/zh/topic/bo-qua.tsv` để bỏ khi dựng kho.
+
 ## Kho từ
 
 ```bash
-npm run build:zh                          # data/zh/sheet/hsk<n>.json → data/zh/bank.json + word-hsk<n>.json
+npm run build:zh                          # dựng lại kho HSK và 3 kho chủ đề
+node build_zh.js                          # chỉ kho HSK: data/zh/sheet/hsk<n>.json → data/zh/bank.json + word-hsk<n>.json
+node build_zh.js --topic mon-an           # một kho chủ đề → data/zh/topic/mon-an/
 node build_zh.js --in data/zh/mau-hsk.tsv  # kho mẫu cũ (AI soạn, 256 từ)
 ```
 
@@ -48,8 +64,11 @@ Hiện có 1252 từ (HSK 1: 504, HSK 2: 748).
 
 Giống bản Migii (script viết cho **macOS** và TikTok LIVE Studio): điền `.env` theo `.env.example`, chạy `./go_live.sh studio`,
 trong LIVE Studio chọn nguồn chụp cửa sổ "Đố từ vựng tiếng Trung · Hanzii" (hoặc OBS Virtual Camera), bấm Go LIVE rồi bấm **▶ Bắt đầu**.
-Trên Windows chưa có script: tự chạy `node server.js --user <tiktok_id> <tham số kênh hsk12 trong package.json>`, mở `http://localhost:8788/`
-trong cửa sổ Chrome dọc và cho LIVE Studio chụp cửa sổ đó.
+**Trên Windows:** `.live.ps1 <kênh>` (kênh: `hsk12`, `giac-ngu`, `mon-an`, `con-vat`). Script chạy server đọc bình luận của tài khoản TikTok
+(`TIKTOK_USER` hoặc `TIKTOK_USER_MON_AN`… trong `.env`, chỉ cần tên @, không cần mật khẩu), mở cửa sổ game dọc và màn điều khiển.
+Trong LIVE Studio chụp cửa sổ "Đố từ vựng tiếng Trung · Hanzii", bấm Go LIVE rồi bấm **▶ Bắt đầu**. Thử khung trước: `.live.ps1 mon-an -Sim`.
+Tắt: `.live.ps1 mon-an -Stop` (hiện màn cảm ơn ~20 giây rồi tắt). Mỗi kênh một cổng (8788, 8801–8803) nên chạy được nhiều kênh cùng lúc,
+nhưng mỗi kênh cần một tài khoản TikTok riêng.
 
 ## Các file chính
 
@@ -63,4 +82,6 @@ trong cửa sổ Chrome dọc và cho LIVE Studio chụp cửa sổ đó.
 | `public/control.html` | màn điều khiển |
 | `bots.js`, `sim.js` | người chơi ảo (live thật) và khán giả ảo (`--sim`) |
 | `stats.js` | thống kê tương tác, trang `/stats` |
+| `live.ps1` | bật/tắt live trên Windows (LIVE Studio) |
 | `go_live.sh`, `obs/setup_obs.js` | bật/tắt live trên macOS, cấu hình OBS |
+| `sheet_zh.js`, `data/zh/topic/` | đọc sổ tay Google Sheets (HSK, chủ đề), kênh chủ đề |

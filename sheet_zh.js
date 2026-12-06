@@ -94,33 +94,41 @@ function meanings(text) {
   return { m: lines.length ? cap(lines[0].replace(/\s+/g, ' ')) : '', vi: [...new Set(vi)] };
 }
 
-function fromSheetDir(dir) {
-  const files = fs.readdirSync(dir).filter((f) => /^hsk\d+\.json$/i.test(f)).sort((a, b) => parseInt(a.slice(3)) - parseInt(b.slice(3)));
-  if (!files.length) throw new Error(`Không có hsk<n>.json trong ${dir}`);
+// Gom các dòng [chữ Hán, pinyin, nghĩa] của nhiều sổ; skip: tập chữ Hán bỏ qua (dòng sai trong sổ, ghi ở data/zh/topic/bo-qua.tsv)
+function collect(sources, skip = new Map()) {
   const byW = new Map(), notes = [];
-  for (const f of files) {
-    const hsk = parseInt(f.slice(3));
-    const rows = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).slice(1);
+  for (const { rows, hsk } of sources) {
     for (const [w0, py0, vi0] of rows) {
       const w = String(w0 || '').trim();
       if (!w || !py0 || !vi0) continue;
+      if (skip.has(w)) { notes.push(`bỏ (danh sách bỏ qua): ${w} — ${skip.get(w)}`); continue; }
       if (zh.hanOnly(w) !== w) { notes.push(`bỏ (không phải chữ Hán): ${w}`); continue; }
       const syl = splitPinyin(w, py0);
       if (!syl) { notes.push(`bỏ (không tách được pinyin): ${w} [${py0}]`); continue; }
-      const py = syl.join(' '), { m, vi } = meanings(vi0);
+      const py = syl.join(' ').toLowerCase(), { m, vi } = meanings(vi0);
       if (!vi.length) { notes.push(`bỏ (thiếu nghĩa): ${w}`); continue; }
       const old = byW.get(w);
       if (!old) { byW.set(w, { w, py, m, vi, pos: posOf(vi0), hsk }); continue; }
-      if (old.py.replace(/\s/g, '').toLowerCase() === py.replace(/\s/g, '').toLowerCase()) {
+      if (old.py.replace(/\s/g, '') === py.replace(/\s/g, '')) {
         old.vi = [...new Set([...old.vi, ...vi])]; // nghĩa ghi ở cấp khác vẫn được chấm đúng
         if (old.hsk === hsk && !old.m.toLowerCase().includes(m.toLowerCase())) old.m += '; ' + m.charAt(0).toLowerCase() + m.slice(1);
       } else if (old.hsk === hsk && !zh.toneOfAny(old.py) && zh.toneOfAny(py)) {
         notes.push(`đổi sang cách đọc có thanh: ${w} [${py}] (bỏ [${old.py}])`);
         byW.set(w, { w, py, m, vi, pos: posOf(vi0), hsk });
-      } else notes.push(`giữ cách đọc đầu: ${w} [${old.py}] (bỏ [${py}], HSK ${hsk})`);
+      } else notes.push(`giữ cách đọc đầu: ${w} [${old.py}] (bỏ [${py}])`);
     }
   }
   return { raw: [...byW.values()], notes };
 }
+const readRows = (f) => JSON.parse(fs.readFileSync(f, 'utf8')).slice(1); // dòng đầu là tiêu đề
 
-module.exports = { fromSheetDir, splitPinyin, meanings };
+// Kênh HSK: data/zh/sheet/hsk<n>.json
+function fromSheetDir(dir) {
+  const files = fs.readdirSync(dir).filter((f) => /^hsk\d+\.json$/i.test(f)).sort((a, b) => parseInt(a.slice(3)) - parseInt(b.slice(3)));
+  if (!files.length) throw new Error(`Không có hsk<n>.json trong ${dir}`);
+  return collect(files.map((f) => ({ rows: readRows(path.join(dir, f)), hsk: parseInt(f.slice(3)) })));
+}
+// Kênh chủ đề: một sổ, mọi từ chung một mức (hsk = 1)
+const fromSheetFile = (file, skip) => collect([{ rows: readRows(file), hsk: 1 }], skip);
+
+module.exports = { fromSheetDir, fromSheetFile, splitPinyin, meanings };

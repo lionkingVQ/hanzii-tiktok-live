@@ -1,0 +1,6 @@
+bỏ (danh sách bỏ qua): 炒蔬菜 — nghĩa là rau xào, sổ ghi "Cơm xào rau cải"
+bỏ (danh sách bỏ qua): 豆腐干 — nghĩa là đậu phụ khô, sổ ghi "Đậu phụ hấp"
+bỏ (danh sách bỏ qua): 辣椒盐烤鱿鱼 — 鱿鱼 là mực, sổ ghi "Bạch tuộc"
+bỏ (danh sách bỏ qua): 特别咖喱鸡 — nghĩa là gà cà ri đặc biệt, sổ ghi "Phở đặc biệt"
+bỏ (danh sách bỏ qua): 香炸虾 — pinyin thiếu: sổ ghi "xiāng zhá xi"
+bỏ (danh sách bỏ qua): 蒸鳞脚虾 — sổ ghi "Cá vảy chân hấp" nhưng 虾 là tôm

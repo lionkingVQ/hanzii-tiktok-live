@@ -31,7 +31,8 @@ const PORT = Number(arg('port', process.env.PORT || 8788)); // 8788: không đ�
 const TIKTOK_USER = arg('user', null);
 const SIM = !!arg('sim', false);
 const AUTOSTART = !!arg('autostart', false); // tự bắt đầu lượt đầu sau giờ nghỉ (bản thử nhiều game, không có người bấm); mặc định đứng chờ người dẫn bấm Bắt đầu
-const TAG = String(arg('tag', '')).replace(/[^a-z0-9_-]/gi, ''); // chạy nhiều tiến trình thử cùng lúc (gateway.js): mỗi tiến trình ghi file điểm / từ đã hỏi riêng
+const TAG = String(arg('tag', typeof arg('topic') === 'string' ? arg('topic') : '')) // kênh chủ đề: mặc định tag = mã chủ đề (điểm riêng từng kênh)
+  .replace(/[^a-z0-9_-]/gi, ''); // chạy nhiều tiến trình thử cùng lúc (gateway.js): mỗi tiến trình ghi file điểm / từ đã hỏi riêng
 // Bộ giao diện của kênh (skin.js): troi = Bầu trời, bien = Đại dương; bỏ trống = giao diện thường. Người dùng chốt 04/12/2026 mỗi bản một kênh,
 // live nhiều kênh cùng lúc mỗi kênh một giao diện. Bật bằng --skin (hoặc SKIN); đổi được lúc đang chạy trên màn điều khiển (setSkin, có hiệu lực ngay).
 // Lựa chọn trên màn điều khiển lưu ở data/giao-dien-<cổng>[-<tag>].json, mỗi server một file: server tự bật lại giữa buổi live vẫn giữ giao diện đó.
@@ -76,7 +77,16 @@ try {
   EXCLUDE = new Set(require('./data/exclude.json').map((x) => x.w));
 } catch {}
 // Bản Hanzii: kho tiếng Trung dựng bằng build_zh.js (--bank-file để đổi)
-const BANK_FILE = path.resolve(__dirname, String(arg('bank-file', 'data/zh/bank.json')));
+// --topic <mã>: kênh theo chủ đề (mã trong data/zh/topic/kenh.json, kho dựng bằng node build_zh.js --topic <mã>).
+// Tự dùng data/zh/topic/<mã>/bank.json + word.json và --level all; màn live hiện tên chủ đề thay cho "HSK".
+const TOPIC_ID = typeof arg('topic') === 'string' ? arg('topic') : '';
+let TOPIC = '';
+if (TOPIC_ID) {
+  const k = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/zh/topic/kenh.json'), 'utf8'))[TOPIC_ID];
+  if (!k) { console.error(`Không có kênh chủ đề "${TOPIC_ID}" trong data/zh/topic/kenh.json`); process.exit(1); }
+  TOPIC = k.ten;
+}
+const BANK_FILE = path.resolve(__dirname, String(arg('bank-file', TOPIC_ID ? `data/zh/topic/${TOPIC_ID}/bank.json` : 'data/zh/bank.json')));
 const BANK_ALL = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8')).filter((x) => !EXCLUDE.has(x.w));
 const bankFor = (level) => (level === 'all' ? BANK_ALL : BANK_ALL.filter((x) => LEVELS[level]?.includes(x.cid)));
 
@@ -90,7 +100,7 @@ const CFG = {
   breakSec: clamp(arg('break', 20), 5, 180, 20), // giây nghỉ trước lượt mới
   // Giây NGẦM nhận thêm bình luận sau khi đồng hồ trên màn về 0 (xem setPhase). 20/11/2026: người dùng đo màn live TikTok trễ ~4 giây so với server.
   lateSec: clamp(arg('late', 4), 0, 8, 4),
-  level: ['easy', 'mid', 'hard', 'top', 'all'].includes(arg('level')) ? arg('level') : 'easy',
+  level: ['easy', 'mid', 'hard', 'top', 'all'].includes(arg('level')) ? arg('level') : TOPIC_ID ? 'all' : 'easy',
   autoNext: true, // tắt = hết vinh danh thì chờ người dẫn bấm "Bắt đầu lượt"
   music: 0.25, // âm lượng nhạc nền 0..1 (0 = tắt)
   voice: true, // giọng đọc câu hỏi / cảm ơn / lời dẫn
@@ -220,7 +230,7 @@ if (!BANK.length) throw new Error(`Kho rỗng với --level ${CFG.level}`);
 // Word: câu hỏi làm sẵn trong data/word-300.json (build_word_300.js): w2m cho từ chọn nghĩa · m2w cho nghĩa chọn từ · syn đồng nghĩa · ant trái nghĩa.
 // Mỗi loại một túi xáo trộn, rút hết túi mới xáo lại; loại câu luân phiên ngẫu nhiên, không lặp loại vừa ra.
 // --word-file nhận nhiều file cách nhau dấu phẩy (kênh dưới 450 = word-300 + word-400, kênh 800+ = word-800 + word-900): gộp câu hỏi và danh sách từ
-const WORD_FILES = String(arg('word-file', 'data/zh/word-hsk1.json,data/zh/word-hsk2.json')).split(',').map((f) => path.resolve(__dirname, f.trim())).filter(Boolean);
+const WORD_FILES = String(arg('word-file', TOPIC_ID ? `data/zh/topic/${TOPIC_ID}/word.json` : 'data/zh/word-hsk1.json,data/zh/word-hsk2.json')).split(',').map((f) => path.resolve(__dirname, f.trim())).filter(Boolean);
 let WORDQ = null;
 function loadWordQ() {
   if (WORDQ) return WORDQ;
@@ -1139,9 +1149,10 @@ function outroState() {
 // Trạng thái gửi màn livestream — KHÔNG bao giờ chứa đáp án khi đang hỏi.
 function publicState() {
   if (outro) return { ...outroState(), skin: SKIN };
-  if (!phase) return { type: 'state', phase: 'idle', skin: SKIN };
+  if (!phase) return { type: 'state', phase: 'idle', skin: SKIN, topic: TOPIC };
   const s = {
     type: 'state',
+    topic: TOPIC, // tên chủ đề của kênh chủ đề ('' = kênh HSK)
     skin: SKIN, // bộ giao diện đang chọn (màn live tự thay khi giá trị này đổi)
     ui: uiVer(),
     phase,
