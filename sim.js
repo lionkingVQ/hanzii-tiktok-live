@@ -1,11 +1,14 @@
 // Khán giả ảo để chạy thử game khi chưa lên live thật (node server.js --sim).
+// Tên giống nick TikTok thật (người dùng 07/12/2026: đa dạng, kiểu "Công tử…", "Tiếng Trung siêu dễ"); giọng đọc đọc được
+// (spokenName bỏ emoji, chữ Hán, dãy số dài) nên tên chủ yếu là chữ Việt.
 const NAMES = [
-  'Thu Trang', 'minh.tuan99', 'Hà Linh 🌸', 'Ngọc Ánh', 'duyhoang.dev', 'Bảo Ngân', 'Kim Chi', 'phuongthao_',
-  'Lan Anh', 'Quang Huy', 'Mai Phương', 'tranvy.2k3', 'Hoàng Nam', 'Yến Nhi', 'Đức Anh', 'Thảo My',
-  'toeic.750', 'Tuấn Kiệt', 'Hồng Nhung', 'Gia Bảo', 'Thanh Tâm', 'Khánh Linh', 'trung.ielts', 'Như Quỳnh',
+  'Công tử Bạc Liêu', 'Tiếng Trung siêu dễ', 'Gấu trúc béo 🐼', 'Tiểu thư họ Lê', 'Học HSK mỗi ngày', 'Thu Trang', 'Mèo mập ú',
+  'Đại ca xóm trọ', 'Hạ Vy 2k4', 'Trà sữa full topping', 'Tiểu Long Nữ', 'Nhím xù 🦔', 'Anh Ba Sài Gòn', 'Bé Na',
+  'Cô giáo Hoa', 'Lão Tôn Ngộ Không', 'Mây lang thang', 'Hoàng Yến', 'Chị Mười bán bánh mì', 'Minh Khang', 'Cún con 2k5',
+  'Mỹ Linh ❤️', 'Đi Trung Quốc du học', 'Tiểu Muội', 'Quang Huy', 'Nam Tiểu Tử', 'Sói già cô đơn', 'Bánh bao nhân thịt',
 ];
 const CHATTER = ['hay quá', 'khó vậy', 'câu này dễ mà', 'ai biết không', '???', 'từ này học rồi mà quên', 'hihi', '😂😂', 'cho gợi ý đi',
-  'mình đang ôn TOEIC 650', 'part 5 khó quá ad ơi', 'app tên gì vậy?'];
+  'mình đang ôn HSK 3', 'chữ này khó viết ghê', 'app tên gì vậy?', 'ad đọc lại được không', 'nghe giọng hay quá', 'mai thi HSK rồi 😭'];
 // [tên, số xu, độ hay gặp]. Số xu lấy gần đúng theo bảng quà TikTok, chỉ để thử hiệu ứng.
 // Chỉ giả lập 2 quà phổ biến nhất. Quà thật khác (tên lửa…) vẫn được cảm ơn theo mức xu ở trang game.
 const GIFTS = [['Hoa hồng', 1, 70], ['Tim', 5, 30]];

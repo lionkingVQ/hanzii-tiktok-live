@@ -133,7 +133,7 @@ const SEGMENTS = {
   //   650–800: word (700), speedread, dictate · 800+: word (800+900), speedread (bài 800)
   // Các khung mới (word trở xuống) tính điểm riêng: nhanh nhất +10, hạng 2 +5, hạng 3 +3, người đúng sau đó +1.
   // Người chơi thử 11/11 đề nghị bỏ khung nghe, Săn từ, Giải ô chữ, Săn lỗi, Giờ học; người dùng chưa muốn bỏ nên vẫn giữ trong kênh.
-  word: { icon: '🔤', name: 'Đố nhanh', kind: 'học', rule: 'Đua máy bay: gõ A, B, C hoặc D, trả lời đúng thì máy bay tăng tốc, nhanh nhất +10 km/h; câu cuối về đích', reveal: 10 },
+  word: { icon: '🔤', name: 'Đố Nhanh', kind: 'học', rule: 'Đua máy bay: gõ A, B, C hoặc D, trả lời đúng thì máy bay tăng tốc, nhanh nhất +10 km/h; câu cuối về đích', reveal: 10 },
   // sec/total/reveal: khung này có nhịp riêng (45 giây mỗi câu, 3 câu mỗi lượt, công bố 8 giây để đọc ví dụ).
   // 20/11/2026: 5 → 3 câu (người dùng duyệt): số liệu 16–20/11 tương tác thấp thứ hai (0,91 bình luận / người / phút, Word 2,61).
   startend: { icon: '🎯', name: 'Start or End', kind: 'giải trí', rule: 'Gõ 5 từ tiếng Anh bắt đầu hoặc kết thúc bằng chữ cho trước', sec: 45, total: 3, reveal: 8 },

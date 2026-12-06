@@ -6,8 +6,8 @@
 // Số bot mỗi câu do server.js tính (botCtx): càng nhiều người thật bình luận thì càng ít bot.
 // Khung "ai đúng trước thì ăn" (ô chữ, Thế chữ): khi có người thật thì bot trả lời muộn và ít hơn để nhường.
 const NAMES = [
-  'Minh Anh', 'Thu Trang', 'Hoàng Long', 'Ngọc Hân', 'Bảo Ngọc', 'Tuấn Kiệt', 'Linh Chi', 'Quang Huy',
-  'Phương Thảo', 'Khánh Vy', 'Đức Anh', 'Mai Phương', 'Hải Yến', 'Thanh Tùng', 'Gia Bảo', 'Ngân Hà',
+  'Bảo Ngọc', 'Công tử họ Trần', 'Học tiếng Trung cùng Mai', 'Tiểu Bảo', 'Linh Chi', 'Gà con lon ton', 'Phương Thảo', 'Hải Yến',
+  'Thanh Tùng', 'Mập Mạp Vui Vẻ', 'Ngân Hà', 'Sinh viên năm nhất', 'Đức Anh', 'Kẹo bông gòn', 'Gia Bảo', 'Bé Bơ',
 ];
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const rand = (a, b) => a + Math.random() * (b - a);
