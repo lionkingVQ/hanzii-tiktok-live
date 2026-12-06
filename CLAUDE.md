@@ -18,6 +18,9 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Kênh chủ đề (Giấc ngủ, Món ăn, Con vật): `data/zh/topic/kenh.json` (mã → tên, sổ, link), nguồn `data/zh/topic/src/<mã>.json`,
   `node build_zh.js --topic <mã>` → `data/zh/topic/<mã>/`. Server `--topic <mã>`: kho, file Word, `--level all`, tag điểm theo mã; `publicState.topic` = tên chủ đề
   (đầu màn "Chủ đề: …", màn chờ). Dòng sai trong sổ: `data/zh/topic/bo-qua.tsv` (không sửa sổ gốc).
+  Làm dễ kênh: `<mã>-chon.txt` (danh sách từ lên live), `them-nghia.tsv` (nghĩa thêm / hiển thị / pinyin sửa); dựng kho sinh `<mã>/danh-sach.md` để duyệt.
+  Làm từng chủ đề một, chủ đề trước được người dùng duyệt mới sang chủ đề sau (Con vật xong trước, rồi Giấc ngủ, Món ăn).
+  `word.json` đổi thứ tự đáp án mỗi lần dựng: chỉ commit file của kênh vừa sửa.
 - Live trên Windows: `live.ps1` (PowerShell 5.1: tên biến không phân biệt hoa thường, vòng lặp server truyền bằng `-EncodedCommand`, log ghi qua `cmd` để giữ UTF-8).
   Trường kho: `w` chữ Hán, `r` pinyin (âm tiết cách nhau dấu cách), `m` nghĩa chính, `vi` mọi nghĩa chấm đúng, `cid` cấp HSK.
 - Khung mới trong `server.js` (`ZH_SEGS`): `zhpinyin`, `zhhanzi`, `zhnghia` (mode `zhtype`, `startZhQuestion`, gợi ý `zhSlots`) và `zhnghe`

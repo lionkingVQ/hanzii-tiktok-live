@@ -43,11 +43,17 @@ Cùng 5 khung chơi như kênh HSK, kho từ lấy từ một sổ tay chủ đ�
 |---|---|---|---|
 | Giấc ngủ (`giac-ngu`) | Từ vựng chủ đề giấc ngủ | 163 | `npm run demo:giac-ngu` |
 | Món ăn (`mon-an`) | tu_vung_ve_mon_an | 429 | `npm run demo:mon-an` |
-| Con vật (`con-vat`) | tu_vung_chu_de_con_vat_dong_vat | 427 | `npm run demo:con-vat` |
+| Con vật (`con-vat`) | tu_vung_chu_de_con_vat_dong_vat | 137 (đã chọn lọc) | `npm run demo:con-vat` |
 
 Server: `--topic <mã>` tự dùng `data/zh/topic/<mã>/bank.json` + `word.json`, `--level all`, file điểm riêng từng kênh.
 Thêm kênh: thêm dòng vào `data/zh/topic/kenh.json`, chép sổ (chỉ đọc) về `data/zh/topic/src/<mã>.json`, chạy `node build_zh.js --topic <mã>`,
 rồi thêm kênh vào `live.ps1`, `go_live.sh` và `package.json`. Dòng sai nghĩa / pinyin trong sổ ghi vào `data/zh/topic/bo-qua.tsv` để bỏ khi dựng kho.
+
+Làm dễ một kênh (người dùng chốt 06/12/2026: làm từng chủ đề, xong mới sang chủ đề sau; Con vật làm trước):
+- `data/zh/topic/<mã>-chon.txt`: chỉ đưa lên live các từ trong danh sách (từ quen, người xem gọi được tên ngay). Dòng `# …` là tên nhóm.
+- `data/zh/topic/them-nghia.tsv`: kênh, chữ Hán, nghĩa thêm (cách nhau |), nghĩa hiện trên màn, pinyin sửa. Thêm cách gọi người xem hay gõ (heo, sói, mực…).
+- Nghĩa "Con rùa" hiện thành "Rùa"; chấm đúng cả khi thêm hay bớt "con" / "chim" / "cái" ở đầu. Ô gợi ý khung Đoán nghĩa chỉ theo phần trước dấu phẩy / ngoặc.
+- Dựng kho sinh `data/zh/topic/<mã>/danh-sach.md` (bảng theo nhóm) để đội Hanzii duyệt.
 
 ## Kho từ
 

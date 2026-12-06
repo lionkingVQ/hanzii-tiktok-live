@@ -22,6 +22,6 @@ Bản này chạy được ở chế độ thử (`npm run demo`). Để lên li
 | 9 | Duyệt luật MC AI (`ai.js`) và token gateway AI | AI tự tắt |
 | 10 | Danh sách từ / cụm cấm tiếng Trung để che trong ô Câu trả lời (`dict.js` mới có tiếng Anh, tiếng Việt) | Bình luận tục bằng chữ Hán hiện nguyên lên màn |
 | 11 | Quyết định về bot không gắn nhãn (bản Migii bật mặc định 6 bot) | Giữ như Migii; tắt bằng `--bots 0` |
-| 12a | **Soát kho 3 kênh chủ đề**: một số dòng nghĩa / pinyin sai đã bỏ (`data/zh/topic/bo-qua.tsv`), phần còn lại chưa ai soát. Kênh Con vật có nhiều tên loài hiếm (mèo, sư tử theo vùng) khó cho người xem | Đội Hanzii | sổ gốc + `bo-qua.tsv` |
+| 12a | **Soát kho 3 kênh chủ đề**: một số dòng nghĩa / pinyin sai đã bỏ (`data/zh/topic/bo-qua.tsv`), phần còn lại chưa ai soát. Kênh Con vật đã lọc còn 137 từ quen (`con-vat-chon.txt`), chờ duyệt danh sách `data/zh/topic/con-vat/danh-sach.md`. Giấc ngủ, Món ăn chưa lọc (làm sau khi Con vật được duyệt) | Đội Hanzii | `danh-sach.md`, `con-vat-chon.txt`, `them-nghia.tsv` |
 | 12 | Kênh HSK 3–4, 5–6 (cần kho từ các cấp đó) và các khung tiếng Trung khác (ghép câu, đoán bộ thủ, thành ngữ…) | Chỉ có kênh HSK 1–2 |
 | 13 | Khoá Euler Stream (ký request đọc chat TikTok) | Gói miễn phí bị giới hạn số lần nối/giờ |

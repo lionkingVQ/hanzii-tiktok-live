@@ -2089,7 +2089,8 @@ function zhSlots(rev) {
   const open = (words, k) => words.map((w) => [...w].map((ch, i) => (rev ? { ch, kind: 'full' } : i < k ? { ch, kind: 'cho' } : { ch: '', kind: 'empty' })));
   if (Z.kind === 'pinyin') return rev ? open(zh.syllables(x.r), 9) : open(zh.syllables(x.r).map(zh.toneless), lv >= 2 ? 2 : lv);
   if (Z.kind === 'hanzi') return [[...x.w].map((ch, i) => (rev || (lv >= 2 && i === 0 && x.w.length > 1) ? { ch, kind: rev ? 'full' : 'cho' } : { ch: '', kind: 'empty' }))];
-  const words = x.m.split(/\s+/);
+  // ô gợi ý theo nghĩa chính: "Lợn, heo" → "Lợn", "Chuột túi (kangaroo)" → "Chuột túi"
+  const words = (x.m.split(/[,;(]/)[0].trim() || x.m).split(/\s+/);
   return rev ? open(words, 99) : open(words, lv >= 2 ? 2 : lv);
 }
 

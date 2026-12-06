@@ -50,6 +50,27 @@ if (TOPIC) {
     }
   } catch {}
   raw = sheetNotes(require('./sheet_zh').fromSheetFile(IN, skip));
+  const lines = (f) => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')); } catch { return null; } };
+  // danh sách từ được chọn lên live: data/zh/topic/<mã>-chon.txt (không có file thì dùng cả sổ)
+  const chon = lines(`data/zh/topic/${TOPIC}-chon.txt`);
+  if (chon) {
+    const have = new Map(raw.map((x) => [x.w, x]));
+    const miss = chon.filter((w) => !have.has(w));
+    if (miss.length) console.log(`⚠ ${miss.length} từ trong ${TOPIC}-chon.txt không có trong sổ (hoặc đã bị bỏ): ${miss.join(' ')}`);
+    raw = [...new Set(chon)].filter((w) => have.has(w)).map((w) => have.get(w));
+    console.log(`Chọn ${raw.length} từ theo data/zh/topic/${TOPIC}-chon.txt`);
+  }
+  // hiển thị gọn: "Con rùa" → "Rùa" (vẫn chấm đúng cả hai cách)
+  for (const x of raw) if (/^con \S/i.test(x.m || '')) x.m = x.m.charAt(4).toUpperCase() + x.m.slice(5);
+  // nghĩa thêm / nghĩa hiển thị / pinyin sửa: data/zh/topic/them-nghia.tsv (kênh, chữ Hán, nghĩa thêm cách nhau |, nghĩa hiển thị, pinyin)
+  for (const l of lines('data/zh/topic/them-nghia.tsv') || []) {
+    const [k, w, them = '', hien, py] = l.split('\t').map((s) => (s || '').trim());
+    const x = k === TOPIC && raw.find((y) => y.w === w);
+    if (!x) continue;
+    x.vi = [...new Set([...x.vi, ...them.split('|').map((s) => s.trim()).filter(Boolean)])];
+    if (hien) x.m = hien;
+    if (py) x.py = py;
+  }
 } else if (fs.statSync(IN).isDirectory()) raw = sheetNotes(require('./sheet_zh').fromSheetDir(IN));
 else raw = IN.endsWith('.json') ? fromJson(JSON.parse(fs.readFileSync(IN, 'utf8'))) : fromTsv(fs.readFileSync(IN, 'utf8'));
 for (const x of raw) x.m = x.m || x.vi[0]; // nghĩa hiển thị
@@ -126,4 +147,29 @@ for (const lv of [...new Set(raw.map((x) => x.hsk))].sort()) {
     questions: qs,
   }, null, 1));
   console.log(`${rel(file)}: ${words.length} từ, ${qs.length} câu (${Object.entries(by).map(([t, n]) => `${t} ${n}`).join(' · ')})`);
+}
+
+// Kênh chủ đề: danh sách để người duyệt đọc, chia nhóm theo dòng "# …" trong <mã>-chon.txt → data/zh/topic/<mã>/danh-sach.md
+if (TOPIC) {
+  const by = new Map(bank.map((x) => [x.w, x]));
+  let src;
+  try { src = fs.readFileSync(path.join(__dirname, `data/zh/topic/${TOPIC}-chon.txt`), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter(Boolean); } catch { src = bank.map((x) => x.w); }
+  const out = [`# ${KENH ? KENH.ten : TOPIC}: ${bank.length} từ lên live`, '',
+    `Sinh tự động bởi \`node build_zh.js --topic ${TOPIC}\`, không sửa tay. Thêm / bớt từ: \`data/zh/topic/${TOPIC}-chon.txt\`;`,
+    'sửa nghĩa / pinyin: `data/zh/topic/them-nghia.tsv`. Cột "Chấm đúng": các nghĩa được tính đúng, có dấu hay không dấu, thêm hay bớt "con" / "chim" ở đầu đều được.'];
+  const head = () => out.push('| # | Chữ Hán | Pinyin | Nghĩa trên màn | Chấm đúng |', '|---|---|---|---|---|');
+  let n = 0, open = false;
+  for (const l of src) {
+    if (l.startsWith('#')) {
+      const t = l.replace(/^#\s*/, '');
+      if (!/^(kênh|tiêu chí|mỗi dòng)/i.test(t)) { out.push('', `## ${t}`, ''); head(); open = true; }
+      continue;
+    }
+    const x = by.get(l);
+    if (!x) continue;
+    if (!open) { out.push(''); head(); open = true; }
+    out.push(`| ${++n} | ${x.w} | ${x.r} | ${x.m} | ${x.vi.join(' · ')} |`);
+  }
+  fs.writeFileSync(path.join(OUT, 'danh-sach.md'), out.join('\n') + '\n');
+  console.log(`${rel(path.join(OUT, 'danh-sach.md'))}: danh sách để duyệt`);
 }

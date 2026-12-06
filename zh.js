@@ -81,7 +81,12 @@ function check(kind, msg, x) {
     if (isHan(t)) return null;
     const n = viNorm(t), f = viFlat(t);
     if (!n) return null;
-    for (const m of x.vi || [x.m]) if (viNorm(m) === n || viFlat(m) === f) return 'ok';
+    // "con rùa" = "rùa", "chim sẻ" = "sẻ": bỏ chữ loại từ đầu ở cả bình luận lẫn đáp án
+    const bare = (s) => s.replace(/^(con|chim|cai|cái) /, '');
+    for (const m of x.vi || [x.m]) {
+      if (viNorm(m) === n || viFlat(m) === f) return 'ok';
+      if (bare(viNorm(m)) === bare(n) || bare(viFlat(m)) === bare(f)) return 'ok';
+    }
     return null; // nghĩa có nhiều cách nói: sai thì coi như tán gẫu, không hiện ✗ kẻo bắt lỗi oan
   }
   return null;
