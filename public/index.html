@@ -2873,7 +2873,8 @@ function playNext(g) {
     // Phát âm tiếng Anh lỗi (mất mạng, dịch vụ đọc lỗi) → đọc bằng giọng tiếng Anh của trình duyệt
     const en = (() => { try { return new URL(seg.audio, location.href).searchParams.get('w'); } catch { return null; } })();
     const fail = () => {
-      if (done || !en) return next();
+      if (done) return next();
+      if (!en) return seg.text != null ? viaBrowser() : next(); // file lời dẫn lỗi → đọc câu đó bằng giọng trình duyệt
       clearTimeout(watchdog);
       try {
         const u = vUtt = new SpeechSynthesisUtterance(en);

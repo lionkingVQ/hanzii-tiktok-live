@@ -1,7 +1,7 @@
 // Giọng đọc tiếng Việt VieNeu-TTS "Ngọc Linh" (giống video-live / video TikTok). Chạy local trên CPU, giữ 1 tiến trình
 // Python suốt phiên (nạp model ~7s), mỗi câu ~0,5s. File wav cache theo md5 ở data/tts-cache/.
 // Tắt: VIENEU=0 · đổi giọng: VIENEU_VOICE="Ngọc Linh" · đổi Python: VIENEU_PY=/đường/dẫn/python
-// Không có VieNeu → /api/tts trả 503, trang game tự đọc bằng giọng của trình duyệt.
+// Không có VieNeu → giọng nữ HoaiMy của edge-tts (edge_tts.js, cần mạng); không có cả hai → /api/tts trả 503, trang game tự đọc bằng giọng của trình duyệt.
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -29,7 +29,10 @@ for line in sys.stdin:
     sys.stdout.flush()
 `;
 
-const enabled = process.env.VIENEU !== '0' && !!PY && fs.existsSync(PY);
+const vieneu = process.env.VIENEU !== '0' && !!PY && fs.existsSync(PY);
+const edge = require('./edge_tts');
+const enabled = vieneu || edge.available();
+const VOICE_PUB = vieneu ? VOICE : edge.LANG.vi.voice; // màn live gắn tên giọng vào địa chỉ file tiếng
 let proc = null;
 let ready = null;
 let nextLine = null;
@@ -95,6 +98,7 @@ function synth(text, voice = VOICE) {
 async function handle(req, res, url) {
   const text = url.searchParams.get('text');
   if (!enabled || !text) return res.writeHead(503).end();
+  if (!vieneu) return edge.send(res, clean(text), 'vi');
   try {
     const file = await synth(text);
     // Content-Length để trình duyệt biết độ dài file (thiếu thì duration = Infinity → hàng đợi giọng chạy sai)
@@ -120,9 +124,10 @@ function prune(days = 3) {
 }
 
 function init() {
-  if (enabled) prune();
-  if (enabled) start();
+  if (vieneu) prune();
+  if (vieneu) start();
+  else if (enabled) console.log(`🗣️  Giọng đọc edge-tts: ${edge.LANG.vi.voice} (${edge.LANG.vi.rate}), chữ Hán ${edge.LANG.zh.voice} (${edge.LANG.zh.rate})`);
   else console.log('ℹ️  Không có VieNeu-TTS → dùng giọng đọc của trình duyệt');
 }
 
-module.exports = { enabled, VOICE, init, handle, synth };
+module.exports = { enabled, VOICE: VOICE_PUB, init, handle, synth, clean };

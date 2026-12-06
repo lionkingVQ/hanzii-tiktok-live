@@ -55,6 +55,11 @@ Làm dễ một kênh (người dùng chốt 06/12/2026: làm từng chủ đề
 - Nghĩa "Con rùa" hiện thành "Rùa"; chấm đúng cả khi thêm hay bớt "con" / "chim" / "cái" ở đầu. Ô gợi ý khung Đoán nghĩa chỉ theo phần trước dấu phẩy / ngoặc.
 - Dựng kho sinh `data/zh/topic/<mã>/danh-sach.md` (bảng theo nhóm) để đội Hanzii duyệt.
 
+## Bản demo gửi người xem
+
+Trang tĩnh phát lại một phiên chơi với khán giả ảo, không cần server, giọng nữ tạo sẵn (edge-tts). Cách dựng ở đầu `make_demo.js`;
+kết quả ở `demo/out/` (ngoài git), đăng lên link claude.ai. Đổi kho từ / giao diện thì ghi và dựng lại.
+
 ## Kho từ
 
 ```bash

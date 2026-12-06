@@ -1,4 +1,5 @@
-// KỊCH BẢN LỜI DẪN của Panda trên live Migii TOEIC (giọng đọc; không hiện chữ lên màn).
+// KỊCH BẢN LỜI DẪN của Panda trên live Hanzii (giọng đọc; không hiện chữ lên màn). Gốc từ bản Migii TOEIC: lời của các khung
+// tiếng Anh (Bricky, Săn từ…) vẫn giữ nhưng không dùng ở kênh Hanzii; lời dùng chung (quảng cáo, hỏi câu Word) đã đổi sang tiếng Trung.
 //
 // Mỗi mục là một danh sách câu. Game đọc hết danh sách theo thứ tự xáo ngẫu nhiên rồi mới quay lại câu cũ,
 // nên mục nào nghe lặp thì thêm câu vào mục đó. Sửa lời ngay trong file này, không cần đụng index.html.
@@ -181,7 +182,7 @@ window.KB = {
   nhac_startend: ['Gõ cả năm từ trong một bình luận nhé!', 'Năm từ, cách nhau bằng dấu cách nha!'],
   // Lời vào câu hỏi theo từng kiểu câu.
   hoi_w2m: ['Câu tiếp theo nè!', 'Từ này nghĩa là gì?', 'Nghe nè!', 'Ai biết nghĩa từ này?', 'Từ này quen không cả nhà?', 'Từ tiếp theo đây!'],
-  hoi_m2w: ['Tiếng Anh là từ nào?', 'Từ nào mang nghĩa này?', 'Ai chọn được từ đúng nào?', 'Nghĩa này là từ nào nhỉ?', 'Chọn từ tiếng Anh đúng nha!'],
+  hoi_m2w: ['Chữ Hán nào mang nghĩa này?', 'Từ nào mang nghĩa này?', 'Ai chọn được từ đúng nào?', 'Nghĩa này là chữ nào nhỉ?', 'Chọn chữ Hán đúng nha!'],
   hoi_fill: ['Điền từ còn thiếu nào!', 'Từ nào điền vào chỗ trống đây?', 'Chỗ trống này cần từ gì?', 'Chọn từ hợp nhất với câu nha!', 'Câu này thiếu từ nào nhỉ?'],
   hoi_read: ['Đọc nhanh nào! Tìm chi tiết trong bài nhé!', 'Đọc lướt, tìm đúng chỗ rồi chọn nha!', 'Ai tìm ra trước nào?', 'Đáp án nằm trong bài đó, tìm nhé!', 'Bài mới đây, đọc nhanh nào!'],
   hoi_errhunt: ['Tìm từ sai trong câu nhé!', 'Câu này sai ở đâu nhỉ?', 'Từ nào viết sai đây?', 'Soi kỹ từng từ nào!', 'Lỗi nằm ở đâu ta?'],
@@ -279,10 +280,10 @@ window.KB = {
   ],
   // Lời mời tải app: mỗi lần vinh danh đọc một câu.
   quang_cao: [
-    'Muốn ôn lại các từ vừa chơi? Tải app {app}, luyện thi {toeic} trên điện thoại, có trên App Store và Google Play nhé!',
+    'Muốn ôn lại các từ vừa chơi? Tải app {app}, từ điển và học tiếng Trung trên điện thoại, có trên App Store và Google Play nhé!',
     'Các từ vừa rồi đều có trong app {app}. Tải về để ôn mỗi ngày nha!',
-    'Thích học kiểu này thì tải app {app} nhé, luyện {toeic} ngay trên điện thoại!',
-    'Trong app {app}, Part một, Part hai và Part năm được luyện miễn phí đó. Tải về thử nha!',
+    'Thích học kiểu này thì tải app {app} nhé, học tiếng Trung ngay trên điện thoại!',
+    'Chữ Hán nào chưa biết, tra ngay trong app {app}, có cả cách viết và phát âm. Tải về thử nha!',
     'Mỗi ngày vài phút ôn từ với app {app} nhé. Có trên App Store và Google Play!',
     'Chơi xong nhớ tải app {app} để ôn lại từ vựng nha cả nhà!',
   ],
