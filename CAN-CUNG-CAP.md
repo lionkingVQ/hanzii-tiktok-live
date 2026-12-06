@@ -12,7 +12,7 @@ Bản này chạy được ở chế độ thử (`npm run demo`). Để lên li
 | 4 | **Tài khoản TikTok** có quyền LIVE Studio: chỉ cần tên @ (không gửi mật khẩu). Người phụ trách tự đăng nhập LIVE Studio trên máy live. Chạy 3 kênh chủ đề cùng lúc thì cần 3 tài khoản | Marketing | `TIKTOK_USER` / `TIKTOK_USER_GIAC_NGU`, `_MON_AN`, `_CON_VAT` trong `.env` |
 | 5 | **Link tải app Hanzii cho mã QR** (link thông minh có tham số chiến dịch) | Marketing / growth | `APP_LINK`, rồi `npm run build:qr` |
 | 6 | **Duyệt thương hiệu**: logo, gấu trúc (lấy từ tài liệu giới thiệu sản phẩm), câu "Từ điển & học tiếng Trung", tên linh vật đọc là "Panda", bảng màu. Hiện vẫn dùng màu teal của Migii | Design / marketing | `public/index.html`, `public/theme-light.css` |
-| 7 | **Ảnh động gấu trúc** cho màn chuyển cảnh (đang là Ninja Migii lướt qua: `public/img/ninja-dash.gif`, `ninja-dash-red.png`, `ninja-luot.webp`) | Design | `public/img/` |
+| 7 | ~~Ảnh động gấu trúc~~ Chuyển cảnh đã đổi sang gấu Hanzii nhảy / lộn (CSS từ `panda-chao.png`). Muốn mượt hơn: designer vẽ 8–12 khung gấu chạy / lăn để thay | Design (tuỳ chọn) | `public/img/`, `#dash` trong `theme-light.css` |
 | 8 | ~~Máy chạy live~~ Đã có `live.ps1` cho Windows (đã thử chạy / tắt với khán giả ảo, chưa thử với LIVE Studio thật) | IT / kỹ thuật | `.live.ps1 <kênh>` |
 
 ## B. Nên có

@@ -31,6 +31,9 @@ Mở `http://localhost:8788/` (màn live) và `http://localhost:8788/control` (m
 
 Điểm: đúng nhanh nhất +10, hạng 2 +5, hạng 3 +3, người đúng sau +1. Câu cuối mỗi lượt là **về đích**, điểm ×2. Khung gõ được gõ lại khi sai.
 Tặng quà: +điểm (tối đa 50) và ×2 cho 3 câu tiếp. Giữa các khung có màn vinh danh top 3.
+**Điểm tương tác** (live thật đọc từ TikTok): thả tim 15 cái = +1 (tối đa 5 điểm mỗi lượt), chia sẻ +3 (tối đa 2 lần mỗi lượt),
+theo dõi kênh +5 (1 lần mỗi phiên). Hiện trong ô Câu trả lời bằng ❤️ / 🔗 / ⭐; tim chỉ hiện lần đầu mỗi lượt để không lấn câu trả lời.
+Chuyển cảnh giữa các màn: gấu Hanzii nhảy, lộn một vòng qua màn, lá tre rơi theo (CSS, không cần ảnh động).
 
 ## Kênh chủ đề
 

@@ -27,8 +27,10 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Phát âm chữ Hán: `zh_audio.js` (`/api/say?w=<chữ Hán>`). Chưa có `ZH_TALK_ID` thì trả 503 và màn live đọc bằng giọng zh-CN của trình duyệt
   (Chrome thật có giọng Google; trình duyệt nhúng có thể không có giọng nào).
 - Thương hiệu: logo và gấu trúc lấy từ tài liệu "Hanzii — Giới thiệu sản phẩm" (`public/img/hanzii-logo.png`, `panda-*.png`, `appicon.png`).
-  Lời đọc gọi linh vật là "Panda". Bảng màu vẫn là màu Migii (teal), chưa đổi sang màu Hanzii (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`).
-  Ảnh Ninja lướt qua ở màn chuyển (`ninja-dash*.png/gif`, `ninja-luot.webp`) vẫn là của Migii: cần ảnh động gấu trúc thay thế.
+  Lời đọc gọi linh vật là "Panda". Chuyển cảnh đổi màn (`dashFx` + `#dash` trong `theme-light.css`): gấu `panda-chao.png` nhảy / lộn bằng CSS, lá tre rơi. Bảng màu vẫn là màu Migii (teal), chưa đổi sang màu Hanzii (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`).
+  `ninja-dash-red.png` (Thế chữ, không thuộc kênh nào) và `ninja-*.png` còn lại vẫn là của Migii.
+- Điểm tương tác (`onEngage` trong `server.js`, người dùng chốt 06/12/2026): LIKE / SHARE / FOLLOW của TikTok cộng điểm có trần (`ENGAGE`),
+  vào cả điểm ngày và điểm lượt, hiện trong ô Câu trả lời (`f.engage`). Khán giả ảo (`sim.js`) cũng thả tim / chia sẻ / theo dõi.
 - Các khung tiếng Anh của Migii (Bricky, Săn từ, Thế chữ, Đoán quốc kỳ…) và file dữ liệu của chúng vẫn nằm trong repo nhưng không thuộc kênh nào;
   chạy chúng với kho tiếng Trung sẽ sai. `gateway.js` (chạy thử mọi game) chưa sửa cho bản này.
 

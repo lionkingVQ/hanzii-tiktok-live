@@ -20,7 +20,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 const zhDecoy = (r, y) => (r.zh?.kind === 'pinyin' ? require('./zh').toneless(y.r) : r.zh?.kind === 'nghia' ? y.m : y.w); // bản Hanzii
-exports.start = ({ onChat, onGift, onJoin, bank }) => {
+exports.start = ({ onChat, onGift, onJoin, onEngage, bank }) => {
   const crowd = NAMES.map((name, i) => ({ uid: `sim:${i}`, name, avatar: '', skill: rand(0.15, 0.7) }));
   const timers = [];
   // finG = số giây đồng hồ đứng của câu về đích dùng chung (round.finGrace, server.js markFinish): mọi lịch gõ của câu đó dời theo
@@ -28,6 +28,11 @@ let finG = 0;
 const later = (sec, fn) => timers.push(setTimeout(fn, (sec + finG) * 1000));
 
   setInterval(() => Math.random() < 0.3 && onJoin({ name: pick(NAMES) }), 4000);
+  // bản Hanzii: khán giả ảo thả tim / chia sẻ / theo dõi để thấy điểm tương tác khi chạy thử
+  if (onEngage) setInterval(() => {
+    const u = pick(crowd), r = Math.random();
+    onEngage(u, r < 0.8 ? 'like' : r < 0.93 ? 'share' : 'follow', r < 0.8 ? Math.ceil(rand(3, 20)) : 1);
+  }, 4000);
 
   return {
     cancel() {

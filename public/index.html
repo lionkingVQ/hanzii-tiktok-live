@@ -923,7 +923,7 @@
   <div id="segchip"></div>
   <div id="hits"></div>
   <div id="hurry"></div>
-  <div id="dash"><img alt=""></div>
+  <div id="dash"><div class="lv"><i style="--x:120px;--y:1000px;--d:0.39s;--r:-90deg"></i><i style="--x:200px;--y:990px;--d:0.50s;--r:-23deg"></i><i style="--x:290px;--y:1160px;--d:0.62s;--r:44deg"></i><i style="--x:370px;--y:950px;--d:0.72s;--r:-69deg"></i><i style="--x:450px;--y:1120px;--d:0.83s;--r:-2deg"></i><i style="--x:540px;--y:910px;--d:0.95s;--r:65deg"></i><i style="--x:620px;--y:1080px;--d:1.06s;--r:-48deg"></i><i style="--x:700px;--y:1070px;--d:1.16s;--r:19deg"></i><i style="--x:790px;--y:1040px;--d:1.28s;--r:86deg"></i><i style="--x:870px;--y:1030px;--d:1.39s;--r:-27deg"></i><i style="--x:950px;--y:1000px;--d:1.50s;--r:40deg"></i><i style="--x:1030px;--y:990px;--d:1.61s;--r:-73deg"></i></div><div class="pd"><i class="sh"></i><div class="hop"><img src="img/panda-chao.png" alt=""></div></div></div>
   <div id="embers"></div>
   <div id="boost"><div class="bn"></div><div class="bt">TĂNG TỐC</div><div class="bs">Ván cuối · từ <b>5 chữ</b> · đổi <b>1 hoặc 2 chữ</b></div></div>
   <div id="moment"></div>
@@ -1313,6 +1313,7 @@ function renderBreak(s) {
     const don = nx.id === 'hunt' ? 'lượt' : 'câu';
     $('bRules').innerHTML = [nx.id === 'chain' ? `🔗 <b>${nx.total} ván</b> · mỗi lượt <b>${nx.sec} giây</b>` : nx.id === 'crossword' ? `🔠 <b>1 ô chữ</b> · mỗi hàng <b>${nx.sec} giây</b>` : nx.id === 'speedread' ? `📰 <b>${nx.total}</b> bài - ${nx.sec}s/bài` : `⏱ <b>${nx.total || s.cfg.questions}</b> ${don} - ${nx.sec || s.cfg.roundSec}s/${don}`, ...SEG_RULES[nx.id],
       ...(nx.fin ? [`🔥 <b>Về đích</b>: ${nx.id === 'crossword' ? 'hàng cuối / vòng từ khoá' : `${nx.fin.unit.toLowerCase()} cuối`}, điểm <b>×${nx.fin.mult}</b>`] : []),
+      `❤️ Thả tim · chia sẻ · theo dõi cũng được <b>cộng điểm</b>`, // bản Hanzii: điểm tương tác (server.js onEngage)
       ...(nx.id === 'team' ? [] : [`🏆 <b>Top 3</b> người điểm cao nhất sẽ được vinh danh`])]
       .map(ruleRow).join('');
   } else if (cls) {
@@ -1416,8 +1417,8 @@ function renderPodium(s, entering) {
   }
 }
 
-// Đổi màn (chờ ↔ chơi ↔ vinh danh ↔ màn cuối): Panda lướt qua giữa màn (img/ninja-dash.gif, 12 khung, 1,92 giây).
-// Không chạy giữa các câu trong cùng một game (sẽ che câu hỏi). Đổi src kèm số đếm để GIF chạy lại từ khung đầu.
+// Đổi màn (chờ ↔ chơi ↔ vinh danh ↔ màn cuối): gấu Hanzii nhảy, lộn một vòng qua màn, lá tre rơi theo (theme-light.css #dash, 1,9 giây).
+// Không chạy giữa các câu trong cùng một game (sẽ che câu hỏi). Gỡ rồi gắn lại .on để animation chạy lại từ đầu.
 function dashFx(screen) {
   const prev = dashFx.screen;
   dashFx.screen = screen;
@@ -1426,7 +1427,6 @@ function dashFx(screen) {
     const el = $('dash');
     clearTimeout(dashFx.t);
     el.classList.remove('on');
-    el.querySelector('img').src = `img/ninja-dash.gif?n=${(dashFx.n = (dashFx.n || 0) + 1)}`;
     void el.offsetWidth;
     el.classList.add('on');
     dashFx.t = setTimeout(() => el.classList.remove('on'), 1900);
@@ -2619,9 +2619,9 @@ function renderSide(s) {
 function renderFeed(feed) {
   const fresh = feed.length - seenFeed;
   $('feed').innerHTML = feed.slice(-9).reverse().map((f, i) =>
-    `<div class="it ${f.ok ? 'ok' : f.choice ? 'bad' : ''} ${i < fresh ? 'new' : ''}">` +
+    `<div class="it ${f.ok ? 'ok' : f.choice ? 'bad' : ''} ${f.engage ? 'eg' : ''} ${i < fresh ? 'new' : ''}">` +
     `<span class="nm">${esc(f.name)}</span><span class="tx ${f.ok ? 'ko' : ''}">${f.ok ? (f.words ? esc(f.words) : '✓') : f.choice ? '✗' : esc(f.text)}</span>` +
-    (f.ok && f.pts ? `<span class="pt">+${f.pts}</span>` : '') + '</div>').join(''); // Thế chữ: thế được từ chưa có điểm (chỉ người thắng ván +10)
+    ((f.ok || f.engage) && f.pts ? `<span class="pt">+${f.pts}</span>` : '') + '</div>').join(''); // Thế chữ: thế được từ chưa có điểm (chỉ người thắng ván +10)
   if (fresh > 0 && feed.slice(-fresh).some((f) => f.choice && !f.ok) && Date.now() - lastBuzz > 700) { lastBuzz = Date.now(); beep(196, .14, .06, 'sawtooth'); }
   seenFeed = feed.length;
 }

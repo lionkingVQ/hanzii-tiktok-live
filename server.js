@@ -2526,6 +2526,43 @@ function onGift(user, giftName, diamonds, count) {
   push();
 }
 
+// Điểm tương tác (bản Hanzii, người dùng chốt 06/12/2026): thả tim / chia sẻ / theo dõi trên live cũng được cộng điểm.
+// Có trần để không át người trả lời đúng: tim 15 cái = +1, tối đa 5 điểm mỗi lượt; chia sẻ +3, tối đa 2 lần mỗi lượt; theo dõi +5, 1 lần mỗi phiên.
+const ENGAGE = { likesPerPt: 15, likeMax: 5, sharePts: 3, shareMax: 2, followPts: 5 };
+const followed = new Set();
+let idleEngage = new Map(); // tương tác ngoài lượt chơi (màn chờ, vinh danh)
+function onEngage(user, kind, n = 1) {
+  stats.user(kind, user, kind === 'like' ? { n } : undefined);
+  const inGame = game && (phase === 'question' || phase === 'reveal');
+  const box = game ? (game.engage ||= new Map()) : idleEngage;
+  const e = box.get(user.uid) || { likes: 0, likePts: 0, shares: 0 };
+  box.set(user.uid, e);
+  let pts = 0, text = '', show = true;
+  if (kind === 'like') {
+    e.likes += n;
+    pts = Math.min(ENGAGE.likeMax - e.likePts, Math.floor(e.likes / ENGAGE.likesPerPt) - e.likePts);
+    show = e.likePts === 0; // ô Câu trả lời hẹp: mỗi người chỉ hiện dòng tim lần đầu mỗi lượt, lần sau vẫn cộng điểm
+    if (pts > 0) { e.likePts += pts; text = '❤️'; }
+  } else if (kind === 'share' && e.shares < ENGAGE.shareMax) {
+    e.shares++; pts = ENGAGE.sharePts; text = '🔗';
+  } else if (kind === 'follow' && !followed.has(user.uid)) {
+    followed.add(user.uid); pts = ENGAGE.followPts; text = '⭐';
+  }
+  if (pts <= 0) return;
+  dayPlayer(user).score += pts;
+  if (inGame) gamePlayer(user).score += pts;
+  if (!show) return push();
+  const item = { name: user.name, text, pts, engage: kind };
+  logFeed(item); // màn điều khiển
+  if (round && (phase === 'question' || phase === 'reveal')) { // ô Câu trả lời trên màn live
+    round.feed.push(item);
+    if (round.feed.length > 40) round.feed.splice(0, round.feed.length - 40);
+    broadcast({ type: 'feed', feed: round.feed.slice(-12) });
+  }
+  broadcast({ type: 'engage', name: user.name, kind, pts });
+  push();
+}
+
 function onJoin(user) {
   stats.user('join', user);
   if (seat(user)) push();
@@ -2772,10 +2809,10 @@ async function connectTikTok(uniqueId) {
   });
   conn.on(WebcastEvent.MEMBER, (d) => (alive(), onJoin(fromTikTok(d.user))));
   conn.on(WebcastEvent.ROOM_USER, (d) => (alive(), (viewers = Number(d.total ?? d.viewerCount) || viewers)));
-  // like / follow / share: game không dùng, chỉ ghi thống kê (phòng đông TikTok có thể không gửi đủ like)
-  conn.on(WebcastEvent.LIKE, (d) => (alive(), stats.user('like', fromTikTok(d.user), { n: Number(d.likeCount) || 1 })));
-  conn.on(WebcastEvent.FOLLOW, (d) => (alive(), stats.user('follow', fromTikTok(d.user))));
-  conn.on(WebcastEvent.SHARE, (d) => (alive(), stats.user('share', fromTikTok(d.user))));
+  // like / follow / share: cộng điểm tương tác (onEngage) + thống kê. Phòng đông TikTok có thể không gửi đủ like.
+  conn.on(WebcastEvent.LIKE, (d) => (alive(), onEngage(fromTikTok(d.user), 'like', Number(d.likeCount) || 1)));
+  conn.on(WebcastEvent.FOLLOW, (d) => (alive(), onEngage(fromTikTok(d.user), 'follow')));
+  conn.on(WebcastEvent.SHARE, (d) => (alive(), onEngage(fromTikTok(d.user), 'share')));
   conn.on(ControlEvent.DISCONNECTED, () => {
     if (conn !== liveConn) return; // kết nối cũ đã bị thay
     console.warn('Mất kết nối TikTok, đang nối lại…');
@@ -2903,7 +2940,7 @@ function botsChain(r) { if (!SIM) bots.onChain(r, chainHelpers(), botCtx()); }
 
 let sim = null;
 if (SIM) {
-  sim = require('./sim').start({ onChat, onGift, onJoin, bank: () => BANK });
+  sim = require('./sim').start({ onChat, onGift, onJoin, onEngage, bank: () => BANK });
   // số người xem giả (lên xuống trong khoảng 30–150) để màn điều khiển và trang thống kê có số mà xem
   viewers = 60;
   setInterval(() => (viewers = Math.max(30, Math.min(150, viewers + Math.round((Math.random() - 0.45) * 12)))), 5000).unref();
