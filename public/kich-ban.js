@@ -28,8 +28,8 @@ window.KB = {
   // ten: tên khung khi đọc · gon: luật gọn · chao: câu chỉ cách chơi cho người mới vào · moi: câu mời khi lâu không ai trả lời
   khung: {
     word: {
-      ten: 'Word',
-      gon: ['Gõ A, B, C hoặc D, ai nhanh nhất thì phi cơ tăng tốc nhiều nhất!', 'Chọn nghĩa, chọn từ, đồng nghĩa, trái nghĩa. Gõ chữ cái đáp án nha!', 'Thấy đáp án là gõ A, B, C hay D liền nhé!', 'Trả lời đúng để phi cơ của bạn tăng tốc nha!', 'Sai là hỏng động cơ đó, cẩn thận nhé! Câu cuối là chặng về đích!'],
+      ten: 'đố nhanh',
+      gon: ['Gõ A, B, C hoặc D, ai đúng nhanh nhất thì máy bay bay xa nhất!', 'Có câu chọn nghĩa, có câu chọn chữ Hán, có câu chọn pinyin. Gõ chữ cái của đáp án nha!', 'Thấy đáp án là gõ A, B, C hay D liền nhé!', 'Trả lời đúng để máy bay của bạn bay nhanh hơn nha!', 'Câu cuối là chặng về đích, cố lên nhé!'],
       chao: ['Gõ A, B, C hoặc D vào bình luận để chơi cùng nha!', 'Vào chơi luôn nè, gõ chữ cái đáp án nhé!'],
       moi: ['Mọi người đang xem ơi, gõ A, B, C hoặc D vào bình luận để chơi cùng nha!', 'Ai đang xem thì thử một câu đi nào, chỉ cần gõ một chữ cái thôi!'],
     },

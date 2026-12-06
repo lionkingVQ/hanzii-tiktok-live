@@ -961,7 +961,7 @@
     </div>
     <div class="soon" id="pSoon"></div>
   </div>
-  <!-- Word = đua phi cơ: bầu trời làm nền cả màn, mỗi người một phi cơ (raceUpdate) -->
+  <!-- Word = đua máy bay: bầu trời làm nền cả màn, mỗi người một máy bay (raceUpdate) -->
   <div id="sky"><div class="skc c1"></div><div class="skc c2"></div><div class="skl"></div><div class="skfin"><span>🏁 ĐÍCH</span></div><div class="sktitle" id="skTitle"></div><div id="planes"></div><div class="skmore" id="skMore"></div><div class="skwin" id="skWin"></div></div>
   <!-- Săn từ: nền trời pastel + mây trôi (lấy từ bản video TikTok gia-su/thu-chua-bai, người dùng yêu cầu 26/11/2026; thêm 2 đám giữa màn cho thấy mây sau bảng chữ). Thẻ ngoài trôi ngang, ảnh trong nhấp nhô. -->
   <div id="hsky">
@@ -1274,7 +1274,7 @@ const SEG_RULES = {
   team: [`🥊 Gõ <b>tên đội</b> vào bình luận để vào đội`, `💬 Trả lời đúng (số <b>1–4</b>) = <b>kéo điểm cho đội</b>`, `🎁 Tặng quà: đội được <b>+10 đến +100</b> điểm`, `🏆 Đội thắng: <b>cả đội +10</b> bảng vàng`],
   type: [`🎧 Nghe Panda đọc + nhìn <b>nghĩa tiếng Việt</b>`, `✍️ Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔤 Gợi ý mở dần <b>c _ _ _ _ _ t</b> · phải đúng chính tả`],
   // chữ theo Figma node 46:12 (12/11/2026)
-  word: [`🛩️ Mỗi người một <b>phi cơ</b> · gõ <b>A, B, C</b> hoặc <b>D</b>, đúng thì <b>tăng tốc</b>`, `⚡ Đúng nhanh nhất <b>+10 km/h</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`, `💥 Sai hoặc bỏ câu: <b>hỏng động cơ</b> · câu cuối <b>về đích</b>`],
+  word: [`🛩️ Mỗi người một <b>máy bay</b> · gõ <b>A, B, C</b> hoặc <b>D</b>, đúng thì <b>tăng tốc</b>`, `⚡ Đúng nhanh nhất <b>+10 km/h</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`, `💥 Sai hoặc bỏ câu: <b>hỏng động cơ</b> · câu cuối <b>về đích</b>`],
   hunt: [`🔎 Bảng chữ <b>16×16</b>: tìm từ theo hàng <b>ngang →</b> hoặc cột <b>dọc ↓</b>`, `💬 Gõ từ vào bình luận · ai gõ <b>trước</b> được <b>+2</b> mỗi từ`, `💥 Hết <b>30 giây</b> từ đã tìm <b>nổ</b>, chữ rơi xuống cho lượt mới`, `✨ Mỗi từ <b>+1 mana</b> · đủ <b>10 / 20 / 30</b>: tên lửa, bom, nổ bàn cờ`],
   speedread: [`📰 Hiện <b>một văn bản ngắn</b> (email, thông báo, quảng cáo…) kèm <b>1 câu hỏi</b>`, `🔎 Tìm chi tiết trong bài rồi gõ <b>A, B, C</b> hoặc <b>D</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
   dictate: [`🎧 Nghe <b>một câu tiếng Anh</b>, phát lặp lại, cách nhau 5 giây`, `💬 Gõ lại <b>cả câu</b> vào bình luận, cứ <b>2 giây</b> hiện thêm 1 chữ cái`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
@@ -2473,11 +2473,11 @@ function renderStartEnd(s) {
   $('howto').innerHTML = rev ? `${s.winners} người trả lời đúng` : `Gõ <b>${q.n} từ</b> cách nhau bằng <b>dấu cách</b> hoặc <b>dấu phẩy</b>`;
 }
 
-// ---- Word = đua phi cơ (người dùng chốt 20/11/2026) ----
+// ---- Word = đua máy bay (người dùng chốt 20/11/2026) ----
 // Server gửi s.race = { no, total, final, more, planes: [{ name, avatar, score, x2?, bot?, ok?, fast? }] } (đã xếp theo điểm, tối đa 20 chiếc).
-// Điểm giữ nguyên cách tính, màn chỉ ghi kèm "km/h". Vị trí phi cơ = điểm so với chiếc dẫn đầu × tiến độ lượt, nên chiếc dẫn đầu chạm vạch
-// đích đúng ở câu cuối. Lúc đang hỏi: phi cơ vẫn bay ở đúng vị trí, nằm sau thẻ câu hỏi (người dùng 20/11: không thu gọn đội hình). Lúc công bố: sau ~2 giây thẻ câu hỏi lùi đi, bầu trời chiếm
-// cả màn, các phi cơ đổi chỗ theo điểm mới (sai / bỏ câu = bốc khói, tụt nhẹ tượng trưng), rồi thẻ câu hỏi quay lại. Câu cuối: về đích + về đích.
+// Điểm giữ nguyên cách tính, màn chỉ ghi kèm "km/h". Vị trí máy bay = điểm so với chiếc dẫn đầu × tiến độ lượt, nên chiếc dẫn đầu chạm vạch
+// đích đúng ở câu cuối. Lúc đang hỏi: máy bay vẫn bay ở đúng vị trí, nằm sau thẻ câu hỏi (người dùng 20/11: không thu gọn đội hình). Lúc công bố: sau ~2 giây thẻ câu hỏi lùi đi, bầu trời chiếm
+// cả màn, các máy bay đổi chỗ theo điểm mới (sai / bỏ câu = bốc khói, tụt nhẹ tượng trưng), rồi thẻ câu hỏi quay lại. Câu cuối: về đích + về đích.
 const RACE = { game: 0, key: '', timers: [], lanes: new Map(), els: new Map(), boost: '', raf: 0 };
 const RACE_LANES = [10, 4, 15, 7, 12, 1, 18, 9, 5, 14, 2, 17, 11, 6, 13, 0, 19, 8, 3, 16]; // người vào trước được làn xa nhau
 const RACE_COLORS = ['#1c7a6c', '#f08c2e', '#3b82c4', '#d9487a', '#7a5ad0', '#2fa36b', '#d9a400', '#c2562a', '#0e9aa7', '#8a6d3b'];
@@ -2491,7 +2491,7 @@ const PLANE_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="var(
   '<path d="M6 72 60 40 114 72 112 76 60 48 8 76Z" fill="#fff" opacity=".38"/><path d="M52 74 6 84 5 80 52 70ZM68 74 114 84 115 80 68 70Z" opacity=".16"/>' +
   '<path d="M60 97 60 114" stroke="var(--pls, #10201e)" stroke-width="5" stroke-linecap="round"/></svg>';
 const kmh = (t, on) => (on ? t.replace(/(\d+) điểm/g, '$1 cây số giờ') : t); // lời Panda ở Word: "42 điểm" → "42 cây số giờ"
-// Đặt đích bay cho từng chiếc theo el.dataset.pos; phi cơ luôn ở đúng vị trí trên đường bay, kể cả lúc đang hỏi (nằm sau thẻ câu hỏi).
+// Đặt đích bay cho từng chiếc theo el.dataset.pos; máy bay luôn ở đúng vị trí trên đường bay, kể cả lúc đang hỏi (nằm sau thẻ câu hỏi).
 // Chuyển động do raceTick() vẽ từng khung hình, không dùng transition của CSS.
 function raceLayout() {
   const [y0, y1] = RACE_Y, now = performance.now();
@@ -2551,7 +2551,7 @@ function raceDraw(R, prog, fx) {
       el.style.setProperty('--c', RACE_COLORS[h % RACE_COLORS.length]);
       el.dataset.lane = RACE.lanes.get(p.name);
       el._bd = el.querySelector('.pbd'); el._sh = el.querySelector('.psh');
-      const x0 = 78 + el.dataset.lane * 48.6, y0 = RACE_Y[0] + 300; // phi cơ mới: từ dưới mép màn bay lên
+      const x0 = 78 + el.dataset.lane * 48.6, y0 = RACE_Y[0] + 300; // máy bay mới: từ dưới mép màn bay lên
       el._p = { bx: x0, by: y0, fx: x0, fy: y0, tx: x0, ty: y0, t0: now, dur: 1, amp: 0, dir: 0, vx: 0, spin: 0, broke: 0,
         A: 9 + (h % 12), w1: 0.7 + (h % 7) / 10, w2: 0.37 + (h % 5) / 12, ph: (h % 628) / 100 }; // nhịp lượn riêng của từng chiếc
       box.appendChild(el); RACE.els.set(p.name, el);
@@ -2570,8 +2570,8 @@ function raceDraw(R, prog, fx) {
   });
   for (const [name, el] of RACE.els) if (!seen.has(name)) { el.remove(); RACE.els.delete(name); RACE.lanes.delete(name); }
   RACE.els = new Map(R.planes.map((p) => [p.name, RACE.els.get(p.name)])); // giữ thứ tự theo hạng (raceLayout dựa vào đó để bỏ tên bị đè)
-  $('skMore').textContent = R.more > 0 ? `+${R.more} phi cơ phía sau` : '';
-  $('skTitle').textContent = `🛩️ Đua phi cơ · sau câu ${Math.round(prog * R.total)}/${R.total}`;
+  $('skMore').textContent = R.more > 0 ? `+${R.more} máy bay phía sau` : '';
+  $('skTitle').textContent = `🛩️ Đua máy bay · sau câu ${Math.round(prog * R.total)}/${R.total}`;
   raceLayout();
   if (fx && R.planes.some((p) => p.ok === false)) beep(150, .25, .05, 'sawtooth');
 }
@@ -2580,7 +2580,7 @@ function raceFinish(R) {
   const top = R?.planes.find((p) => !p.bot), el = top && RACE.els.get(top.name), w = $('skWin');
   if (el) { el.classList.add('fin'); el._p.spin = performance.now() + 700; raceLayout(); }
   $('skTitle').textContent = '';
-  w.innerHTML = top ? `🏁 <b>${esc(top.name)}</b> về đích đầu tiên<small>${top.score} km/h</small>` : '🏁 Chưa có phi cơ nào về đích';
+  w.innerHTML = top ? `🏁 <b>${esc(top.name)}</b> về đích đầu tiên<small>${top.score} km/h</small>` : '🏁 Chưa có máy bay nào về đích';
   w.classList.add('on');
   beep(523, .18, .14); setTimeout(() => beep(659, .18, .14), 160); setTimeout(() => beep(784, .5, .16), 320);
 }
@@ -2590,14 +2590,14 @@ function raceUpdate(s) {
   if (!on) { if (RACE.key) { RACE.key = ''; RACE.timers.splice(0).forEach(clearTimeout); st.classList.remove('racefull'); $('skWin').classList.remove('on'); } return; }
   if (RACE.game !== s.game.no) { RACE.game = s.game.no; RACE.lanes.clear(); RACE.els.clear(); $('planes').innerHTML = ''; $('skWin').classList.remove('on'); }
   const key = `${s.game.no}.${R.no}.${s.phase}`;
-  if (key === RACE.key) return; // trong một pha phi cơ giữ nguyên thứ hạng: điểm mới chỉ được vẽ ở cảnh đổi chỗ lúc công bố
+  if (key === RACE.key) return; // trong một pha máy bay giữ nguyên thứ hạng: điểm mới chỉ được vẽ ở cảnh đổi chỗ lúc công bố
   RACE.key = key;
   RACE.timers.splice(0).forEach(clearTimeout);
   const t = Date.now() + clockSkew;
   if (s.phase === 'question') {
-    st.classList.remove('racefull'); // thẻ câu hỏi hiện lại, phi cơ vẫn bay ở chỗ cũ phía sau
+    st.classList.remove('racefull'); // thẻ câu hỏi hiện lại, máy bay vẫn bay ở chỗ cũ phía sau
     raceDraw(R, (R.no - 1) / R.total, false);
-    if (R.final && t < s.startedAt && RACE.boost !== key) { RACE.boost = key; boostFx(null, { title: 'VỀ ĐÍCH', sub: 'Câu cuối · phi cơ dẫn đầu sẽ <em class="two">về đích</em>' }); }
+    if (R.final && t < s.startedAt && RACE.boost !== key) { RACE.boost = key; boostFx(null, { title: 'VỀ ĐÍCH', sub: 'Câu cuối · máy bay dẫn đầu sẽ <em class="two">về đích</em>' }); }
   } else {
     const gone = Math.max(0, t - s.startedAt), at = (ms, f) => RACE.timers.push(setTimeout(f, Math.max(0, ms - gone))); // tải lại trang giữa lúc công bố vẫn đúng nhịp
     at(1900, () => st.classList.add('racefull')); // thẻ câu hỏi lùi đi, lộ cả đường bay
@@ -2965,6 +2965,14 @@ function segIntro(id) {
   if (!g?.gon?.length || n % 5 === 1) return SEG_INTRO[id];
   return [kb('sang_khung', { khung: g.ten }), 300, kb('khung:' + id, {}, g.gon)];
 }
+// Câu chào đầu phiên (06/12/2026): chỉ một lần, trước lời giới thiệu khung đầu tiên
+let chaoDaNoi = false;
+function chaoPhien(s) {
+  if (chaoDaNoi) return [];
+  chaoDaNoi = true;
+  // ngắn: cùng lời giới thiệu khung đầu phải đọc xong trong giờ nghỉ (25 giây), dư thì câu hỏi đầu tiên bỏ phần còn lại
+  return ['Xin chào cả nhà!', 300, `Chào mừng đến với ${SAY_APP}, đố từ vựng tiếng Trung${s.topic ? ' chủ đề ' + s.topic : ''}!`, 400];
+}
 const SEG_INTRO = {
   // ---- Bản Hanzii ----
   zhpinyin: ['Đến giờ gõ pinyin!', 300, 'Màn hình hiện chữ Hán kèm nghĩa. Gõ pinyin của từ đó vào bình luận, không cần dấu thanh nhé.', 250, 'Ai đúng nhanh nhất được mười điểm, chữ cái gợi ý sẽ mở dần!'],
@@ -2978,7 +2986,7 @@ const SEG_INTRO = {
   listen: ['Giờ luyện tai nè!', 300, 'Panda chỉ đọc, không hiện chữ. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
   team: ['So găng hai đội bắt đầu!', 300, 'Gõ tên đội vào bình luận để chọn phe. Trả lời đúng và tặng quà để kéo điểm cho đội mình!'],
   type: ['Thử thách nghe và gõ chính tả!', 300, 'Nghe Panda đọc, nhìn nghĩa rồi gõ từ tiếng Anh vào bình luận, có gợi ý chữ cái mở dần nhé!'],
-  word: ['Đến giờ chơi Word, đua phi cơ nào!', 300, 'Mỗi bạn một phi cơ. Gõ A, B, C hoặc D, trả lời đúng thì phi cơ tăng tốc, ai nhanh nhất tăng nhiều nhất.', 250, 'Trả lời sai là hỏng động cơ đó nha. Câu cuối là chặng về đích!'],
+  word: ['Bắt đầu phần đố nhanh!', 300, 'Mỗi câu có bốn đáp án, gõ A, B, C hoặc D vào bình luận nhé.', 250, 'Đúng càng nhanh, máy bay của bạn bay càng xa!'],
   hunt: ['Đến giờ săn từ!', 300, 'Màn hình có một bảng chữ cái lớn. Tìm từ tiếng Anh theo hàng ngang, đọc từ trái sang phải, hoặc theo cột dọc, đọc từ trên xuống, rồi gõ vào bình luận.', 250, 'Ai gõ trước thì được hai điểm cho từ đó.', 250, 'Hết ba mươi giây các từ đã tìm sẽ nổ, chữ rơi xuống thành bảng mới.', 250, 'Mỗi từ nạp một mana, đủ mười, hai mươi hoặc ba mươi mana là có tên lửa, bom, hoặc nổ nửa bảng. Lượt cuối là về đích, điểm nhân đôi!'],
   speedread: ['Đến giờ đọc nhanh!', 300, 'Mỗi bài có một văn bản ngắn và một câu hỏi. Tìm chi tiết trong bài rồi gõ A, B, C hoặc D. Ai đúng nhanh nhất được mười điểm!'],
   dictate: ['Đến giờ nghe chép!', 300, 'Nghe câu tiếng Anh rồi gõ lại cả câu vào bình luận. Cứ hai giây màn hình hiện thêm một chữ cái. Ai đúng nhanh nhất được nhiều điểm nhất!'],
@@ -2997,7 +3005,7 @@ const SEG_INTRO = {
   irrfind: ['Đến giờ tìm động từ bất quy tắc!', 300, 'Mỗi câu có bốn động từ, chỉ một từ là bất quy tắc, tức là quá khứ không thêm đuôi e đê. Gõ A, B, C hoặc D để chọn, ai nhanh nhất được nhiều điểm nhất!'],
 };
 const LINES = {
-  intro: (s) => s.program && s.next && SEG_INTRO[s.next.id] ? segIntro(s.next.id) : pickOne('intro', [
+  intro: (s) => s.program && s.next && SEG_INTRO[s.next.id] ? [...chaoPhien(s), ...segIntro(s.next.id)] : pickOne('intro', [
     ['Xin chào cả nhà!', 300, `Chào mừng mọi người đến với game đố từ vựng ${SAY_TOEIC} của ${SAY_APP}!`, 300, 'Gõ số đáp án vào bình luận để ghi điểm nha!'],
     ['Hello mọi người ơi!', 300, `Lượt ${s.nextGame} sắp bắt đầu rồi.`, 300, 'Ai trả lời đúng nhanh nhất được nhiều điểm nhất đó!'],
     ['Mọi người chuẩn bị nha!', 300, `Lượt này có ${s.cfg.questions} câu, mỗi câu ${s.cfg.roundSec} giây.`, 300, 'Hết lượt sẽ vinh danh ba bạn cao điểm nhất!'],
