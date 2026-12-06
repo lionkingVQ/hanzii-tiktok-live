@@ -38,6 +38,13 @@ if (cmd === 'rec') {
   const keep = []; let prev = null;
   const CUT = (+c || Infinity) * 1000; // giây: cắt bản ghi (vd hết một vòng chương trình)
   for (const [t, s] of rec) { if (t - rec[0][0] > CUT) break; const k = s.replace(/"now":\d+,?/, ''); if (k !== prev) keep.push([t - rec[0][0], s]); prev = k; }
+  // Lần nghỉ đầu bị bắt đầu sớm (bấm Bắt đầu tay lúc ghi) thì kéo cho đủ giờ đếm ngược: lời giới thiệu khung đầu đọc trọn
+  const st = keep.map(([t, s], i) => [i, t, s.startsWith('{"type":"state"') ? JSON.parse(s) : null]).filter((x) => x[2]);
+  const br = st.find((x) => x[2].phase === 'break' && x[2].endsAt), q1 = st.find((x) => x[2].phase === 'question');
+  if (br && q1) {
+    const pad = br[1] + (br[2].endsAt - br[2].now) - q1[1];
+    if (pad > 500) { for (let i = q1[0]; i < keep.length; i++) keep[i][0] += pad; console.log(`nghỉ đầu: thêm ${(pad / 1000).toFixed(1)} giây`); }
+  }
   // màn live đọc lời dẫn qua /api/tts (bản demo đổi sang file tạo sẵn) thay vì giọng trình duyệt
   const neu = (s) => s.replace(/"neu":false,"neuVoice":"[^"]*"/, '"neu":true,"neuVoice":"HoaiMy"');
   fs.writeFileSync(path.join(OUT, 'rec.json'), '[\n' + keep.map(([t, s]) => JSON.stringify([t, neu(s)])).join(',\n') + '\n]\n');

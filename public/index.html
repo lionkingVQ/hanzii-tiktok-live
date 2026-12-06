@@ -2916,17 +2916,10 @@ function say(parts, { interrupt = false, keep = false } = {}) {
   if (!voiceOn() && !parts.some((p) => p?.audio)) return;
   const items = prepare(voiceOn() ? parts : parts.filter((p) => p?.audio), keep);
   if (interrupt) {
+    // Sang câu mới (06/12/2026): bỏ các lời phụ còn đang chờ, nhưng câu ĐANG đọc thì đọc nốt rồi mới tới lời mới
+    // (cắt ngang giữa câu nghe như bị đè lên). Lời quan trọng (keep) đang chờ vẫn giữ, đọc sau lời mới.
     const kept = voiceQ.filter((x) => x?.keep);
-    // lời quan trọng bị cắt GIỮA CHỪNG → đọc lại sau (phần tử Audio mới; cái cũ bỏ hẳn).
-    // Chỉ đọc lại khi người xem mới nghe chưa tới nửa câu: nghe quá nửa rồi mà đọc lại từ đầu thì thành nói lặp.
-    const heard = !vCur ? 1 : vCur.el ? (vCur.el.ended ? 1 : vCur.el.duration > 0 ? vCur.el.currentTime / vCur.el.duration : 0)
-      : vCur.t0 ? (Date.now() - vCur.t0) / (400 + String(vCur.text || '').length * 75) : 0;
-    if (vCur?.keep && heard < 0.5) kept.unshift({ ...vCur, el: vCur.el ? mkAudio(vCur.el.src) : undefined });
-    vGen++; voiceQ.length = 0;
-    try { speechSynthesis.cancel(); } catch {}
-    if (vEl) { vEl.onended = vEl.onerror = vEl.onplaying = vEl.oncanplay = null; vEl.pause(); } // gỡ handler: không tự phát lại
-    vEl = null; vCur = null;
-    if (vSpeaking) { vSpeaking = false; duck(false); }
+    voiceQ.length = 0;
     voiceQ.push(...items, 250, ...kept.flatMap((x) => [x, 250]));
   } else {
     if (!keep && voiceQ.length > 10) return; // dồn nhiều quá thì bỏ lời phụ
