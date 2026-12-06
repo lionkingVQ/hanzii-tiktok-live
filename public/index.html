@@ -2766,14 +2766,21 @@ function spokenName(n) {
 }
 // Câu đọc: chỉ giữ chữ Latin/Việt, số, dấu câu thường (emoji, chữ Hàn, ký hiệu lạ bỏ hết)
 const cleanSay = (t) => String(t).replace(/[^\p{Script=Latin}\d\s.,!?…:;'"%\-–]/gu, ' ').replace(/\s+([,.!?])/g, '$1').replace(/\s+/g, ' ').trim();
+// Chọn giọng trình duyệt: đúng ngôn ngữ, ưu tiên giọng nữ (good), tránh giọng nam (bad); không có giọng đúng ngôn ngữ → null
+function pickVoice(lang, good, bad) {
+  const vs = speechSynthesis.getVoices().filter((x) => lang.test(x.lang || ''));
+  const ok = vs.filter((x) => !bad.test(x.name));
+  return ok.find((x) => good.test(x.name) && /natural|online|premium|enhanced/i.test(x.name)) || ok.find((x) => good.test(x.name)) || ok[0] || vs[0] || null;
+}
 function browserUtt(text) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'vi-VN';
   const t = text.trim();
-  u.rate = t.endsWith('!') ? 1.08 : 1.02; u.pitch = t.endsWith('?') ? 1.15 : t.endsWith('!') ? 1.1 : 1;
-  const vs = speechSynthesis.getVoices().filter((x) => x.lang?.startsWith('vi'));
-  const v = vs.find((x) => /premium|enhanced|nâng cao/i.test(x.name)) || vs[0];
-  if (v) u.voice = v;
+  // giọng nữ, đọc chậm vừa (người dùng chốt 06/12/2026); máy không có giọng tiếng Việt thì im, không đọc bằng giọng tiếng Anh
+  u.rate = t.endsWith('!') ? 0.95 : 0.9; u.pitch = t.endsWith('?') ? 1.1 : t.endsWith('!') ? 1.06 : 1;
+  const v = pickVoice(/^vi/i, /hoaimy|hoài my|linh|google|female|nữ/i, /\ban\b|namminh|nam minh|\bmale/i);
+  if (!v) return null;
+  u.voice = v;
   return u;
 }
 // iPad/iPhone: Safari đòi một cú chạm cho TỪNG phần tử <audio> mới, nên lời đọc (mỗi câu một phần tử) bị chặn dù nhạc nền vẫn kêu.
@@ -2855,6 +2862,7 @@ function playNext(g) {
     try {
       seg.t0 = Date.now();
       const u = vUtt = browserUtt(seg.text); // giữ tham chiếu: Chrome có thể dọn mất utterance → không báo onend
+      if (!u) return next();
       watchdog = setTimeout(next, 2500 + seg.text.length * 110);
       u.onend = u.onerror = next;
       speechSynthesis.speak(u);
@@ -2870,9 +2878,11 @@ function playNext(g) {
       try {
         const u = vUtt = new SpeechSynthesisUtterance(en);
         const isZh = /\p{Script=Han}/u.test(en); // bản Hanzii: chưa có dịch vụ đọc tiếng Trung thì đọc bằng giọng zh-CN của trình duyệt
-        u.lang = isZh ? 'zh-CN' : 'en-US'; u.rate = isZh ? 0.8 : 0.9;
-        const v = speechSynthesis.getVoices().filter((x) => (isZh ? /^zh[-_](CN|Hans)/i.test(x.lang || '') : x.lang?.startsWith('en')));
-        u.voice = isZh ? v.find((x) => /google|xiaoxiao|yunxi|huihui|tingting/i.test(x.name)) || v[0] || null : v.find((x) => /premium|enhanced|samantha|google us/i.test(x.name)) || v[0] || null;
+        u.lang = isZh ? 'zh-CN' : 'en-US'; u.rate = isZh ? 0.7 : 0.85;
+        // giọng nữ: Xiaoxiao / Huihui / Tingting / Google 普通话; không có giọng tiếng Trung thì bỏ qua (giọng khác đọc chữ Hán sẽ sai)
+        u.voice = isZh ? pickVoice(/^zh[-_](CN|Hans)/i, /xiaoxiao|xiaoyi|huihui|tingting|google|female/i, /yunxi|yunjian|yunyang|kangkang|\bmale/i)
+          : pickVoice(/^en/i, /aria|jenny|zira|samantha|google us|female/i, /david|guy|mark|\bmale/i);
+        if (!u.voice) return next();
         watchdog = setTimeout(next, seg.long ? 12000 : 4000);
         u.onend = u.onerror = next;
         speechSynthesis.speak(u);
