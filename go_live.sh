@@ -29,8 +29,8 @@ GAME_PROFILE="$PWD/data/chrome-game"
 # Game của từng kênh (giữ giống các lệnh demo:<kênh> trong package.json)
 kenh_args() {
   case "$1" in
-    hsk12) echo "--program-order word,zhpinyin,zhnghe,zhnghia,zhhanzi --level mid --word-file data/zh/word-hsk1.json,data/zh/word-hsk2.json" ;;
-    giac-ngu|mon-an|con-vat) echo "--program-order word,zhpinyin,zhnghe,zhnghia,zhhanzi --topic $1" ;; # kênh chủ đề: data/zh/topic/kenh.json
+    hsk12) echo "--program-order word,zhpinyin,zhnghe,zhnghia --level mid --word-file data/zh/word-hsk1.json,data/zh/word-hsk2.json" ;;
+    giac-ngu|mon-an|con-vat) echo "--program-order word,zhpinyin,zhnghe,zhnghia --topic $1" ;; # kênh chủ đề: data/zh/topic/kenh.json
     *) echo "Kênh không hợp lệ: '$1' (chọn hsk12, giac-ngu, mon-an, con-vat)" >&2; exit 1 ;;
   esac
 }

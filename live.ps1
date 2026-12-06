@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 New-Item -ItemType Directory -Force data | Out-Null
 
-$PROG = '--program-order', 'word,zhpinyin,zhnghe,zhnghia,zhhanzi'
+$PROG = '--program-order', 'word,zhpinyin,zhnghe,zhnghia'
 $CFG = @{
   'hsk12'    = @{ Port = 8788; Args = $PROG + '--level', 'mid', '--word-file', 'data/zh/word-hsk1.json,data/zh/word-hsk2.json' }
   'giac-ngu' = @{ Port = 8801; Args = $PROG + '--topic', 'giac-ngu' }

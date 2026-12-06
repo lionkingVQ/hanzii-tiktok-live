@@ -27,6 +27,8 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
   (mode `mcq`, `wq.t = 'zhnghe'`). Khung `word` dùng chung, thêm loại câu `py` (chữ Hán → chọn pinyin; nhiễu = đổi thanh).
   Màn live: `renderZh` và nhánh `py` / `zhnghe` trong `renderMcq` (`public/index.html`); luật màn chờ ở `SEG_RULES`, lời đọc đủ luật ở `SEG_INTRO`,
   lời đọc gọn ở `khung.<id>` trong `public/kich-ban.js`.
+  Chương trình các kênh: `word,zhpinyin,zhnghe,zhnghia`. **Không đưa `zhhanzi` (gõ chữ Hán) lên live** (người dùng chốt 06/12/2026):
+  nhiều người xem không có bàn phím tiếng Trung. Câu trả lời phải gõ được bằng A–D, pinyin không dấu hoặc tiếng Việt.
 - Phát âm chữ Hán: `zh_audio.js` (`/api/say?w=<chữ Hán>`). Chưa có `ZH_TALK_ID` thì trả 503 và màn live đọc bằng giọng zh-CN của trình duyệt
   (Chrome thật có giọng Google; trình duyệt nhúng có thể không có giọng nào).
 - Thương hiệu: logo và gấu trúc lấy từ tài liệu "Hanzii — Giới thiệu sản phẩm" (`public/img/hanzii-logo.png`, `panda-*.png`, `appicon.png`).
