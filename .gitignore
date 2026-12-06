@@ -1,0 +1,41 @@
+node_modules/
+.env
+data/scores-*.json
+data/server*.log
+data/chrome-game*/
+data/used-words*.json
+data/tts-cache/
+data/backup*/
+data/*.bak*
+.DS_Store
+data/tmp/
+data/server*.pid
+data/en-audio/
+
+# Bản HTML cho Figma có nhúng font SVN-Avo (giấy phép chưa xác nhận): không đưa lên git
+design/out/
+
+# Kỷ lục chuỗi Thế chữ (có tên người xem)
+data/the-chu-record.json
+
+# Thống kê live (stats.js): có mã người xem đã băm, muối băm riêng của máy
+data/stats/
+# Nhật ký bình luận game live (binh-luan.js): nội dung + TÊN người xem, repo public nên tuyệt đối không đưa lên
+data/binh-luan/
+data/hai-tu-goc/
+
+# Live thử gia sư tự động (gia-su/live.sh): vị trí bài đang phát, log, pid, profile Chrome cửa sổ phát
+data/gia-su-live.*
+data/chrome-gia-su/
+# Nhật ký live gia sư (gia-su/nhat-ky.js): nội dung bình luận người xem, mã người đã băm
+data/gia-su-stats/
+# Trang control gia sư (gia-su/control.js): log, pid
+data/gia-su-control.*
+# Video bài gia sư xuất ra (gia-su/xuat-video.js)
+data/video/
+# Đoạn thử giọng AI cho video chữa bài (sinh lại được)
+data/thu-giong/
+# Font SVN-Avo cho video gia sư: bản quyền chưa xác nhận, repo public nên không đưa lên (chép tay khi cần)
+public/fonts/SVN-Avo*.ttf
+# giao diện chọn trên màn điều khiển, mỗi server một file (server.js setSkin)
+data/giao-dien-*.json
