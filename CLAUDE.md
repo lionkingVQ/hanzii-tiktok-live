@@ -12,8 +12,9 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - `zh.js`: chuẩn hoá và chấm bình luận. Pinyin nhận có dấu, số thanh, không dấu, có/không dấu cách; ü gõ v / u: / u đều được.
   Chữ Hán: chỉ so các chữ Hán trong bình luận. Nghĩa tiếng Việt: so với mọi nghĩa trong `vi`, có dấu hay không dấu.
   Sai nghĩa **không** hiện ✗ (nghĩa có nhiều cách nói, tránh bắt lỗi oan).
-- Kho: `data/zh/mau-hsk.tsv` (kho MẪU HSK 1–2, AI soạn, chưa ai duyệt) → `npm run build:zh` (`build_zh.js`) →
-  `data/zh/bank.json` + `data/zh/word-hsk<n>.json`. Không sửa tay file sinh ra. Có kho Hanzii thì chỉ đổi `fromJson` trong `build_zh.js`.
+- Kho: sổ tay Google Sheets "Từ vựng HSK n" của Hanzii, chép về `data/zh/sheet/hsk<n>.json` → `npm run build:zh` (`build_zh.js` + `sheet_zh.js`) →
+  `data/zh/bank.json` + `data/zh/word-hsk<n>.json`. Không sửa tay file sinh ra. **Sổ Google Sheets của người dùng chỉ được đọc, không bao giờ sửa.**
+  `data/zh/mau-hsk.tsv` là kho mẫu cũ (AI soạn), chỉ dùng với `--in`.
   Trường kho: `w` chữ Hán, `r` pinyin (âm tiết cách nhau dấu cách), `m` nghĩa chính, `vi` mọi nghĩa chấm đúng, `cid` cấp HSK.
 - Khung mới trong `server.js` (`ZH_SEGS`): `zhpinyin`, `zhhanzi`, `zhnghia` (mode `zhtype`, `startZhQuestion`, gợi ý `zhSlots`) và `zhnghe`
   (mode `mcq`, `wq.t = 'zhnghe'`). Khung `word` dùng chung, thêm loại câu `py` (chữ Hán → chọn pinyin; nhiễu = đổi thanh).

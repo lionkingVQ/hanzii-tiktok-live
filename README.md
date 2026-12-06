@@ -35,12 +35,14 @@ Tặng quà: +điểm (tối đa 50) và ×2 cho 3 câu tiếp. Giữa các khun
 ## Kho từ
 
 ```bash
-npm run build:zh                         # kho mẫu data/zh/mau-hsk.tsv → data/zh/bank.json + word-hsk1/2.json
-node build_zh.js --in <kho-hanzii.json>  # kho của app Hanzii
+npm run build:zh                          # data/zh/sheet/hsk<n>.json → data/zh/bank.json + word-hsk<n>.json
+node build_zh.js --in data/zh/mau-hsk.tsv  # kho mẫu cũ (AI soạn, 256 từ)
 ```
 
-Kho mẫu có 256 từ HSK 1–2 do AI soạn, **chưa ai duyệt**: chỉ để chạy thử. Định dạng JSON của kho Hanzii ghi ở đầu `build_zh.js`.
-Script kiểm trùng từ, chữ không phải chữ Hán, số âm tiết pinyin khác số chữ.
+Nguồn: sổ tay Google Sheets "Từ vựng HSK 1", "Từ vựng HSK 2" của Hanzii (cột Từ vựng | Pinyin | Nghĩa; link trong sổ "Sổ tay"),
+chép **chỉ đọc** về `data/zh/sheet/hsk<n>.json` (mảng dòng, dòng đầu là tiêu đề). Không sửa sổ gốc: lỗi trong sổ thì báo đội Hanzii sửa rồi chép lại.
+`sheet_zh.js` tách pinyin liền thành âm tiết, bỏ nhãn từ loại trong nghĩa, gộp chữ trùng; chữ đa âm và từ bị bỏ ghi vào `data/zh/sheet-ghi-chu.txt`.
+Hiện có 1252 từ (HSK 1: 504, HSK 2: 748).
 
 ## Lên live
 

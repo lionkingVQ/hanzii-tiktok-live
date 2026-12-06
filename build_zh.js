@@ -2,8 +2,9 @@
 //   data/zh/bank.json         — kho chung cho các khung gõ (Gõ pinyin, Viết chữ Hán, Đoán nghĩa, Nghe chọn chữ)
 //   data/zh/word-hsk<n>.json  — câu hỏi làm sẵn cho khung Word (A–D), mỗi cấp HSK một file, cùng định dạng word-<mốc>.json của bản Migii
 //
-//   node build_zh.js                      # đọc kho mẫu data/zh/mau-hsk.tsv
-//   node build_zh.js --in <file.tsv|json> # đọc kho của app Hanzii
+//   node build_zh.js                      # đọc sổ tay "Từ vựng HSK n" của Hanzii đã chép về data/zh/sheet/ (xem sheet_zh.js)
+//   node build_zh.js --in data/zh/mau-hsk.tsv   # kho mẫu cũ do AI soạn
+//   node build_zh.js --in <file.json>     # kho JSON
 //
 // Nguồn JSON (khi có dữ liệu Hanzii): mảng [{ "w": "学习", "py": "xué xí", "vi": ["học", "học tập"], "pos": "v", "hsk": 1 }, …].
 // Chỉ cần đổi hàm `fromJson` bên dưới cho khớp tên trường của Hanzii; phần sinh câu hỏi giữ nguyên.
@@ -12,7 +13,7 @@ const path = require('path');
 const zh = require('./zh');
 
 const args = process.argv.slice(2);
-const IN = path.resolve(__dirname, args.includes('--in') ? args[args.indexOf('--in') + 1] : 'data/zh/mau-hsk.tsv');
+const IN = path.resolve(__dirname, args.includes('--in') ? args[args.indexOf('--in') + 1] : 'data/zh/sheet');
 const OUT = path.join(__dirname, 'data', 'zh');
 
 function fromTsv(text) {
@@ -24,7 +25,13 @@ function fromTsv(text) {
 }
 const fromJson = (arr) => arr.map((x) => ({ w: x.w, py: x.py, vi: [].concat(x.vi), pos: x.pos || '', hsk: Number(x.hsk) || 1 }));
 
-const raw = IN.endsWith('.json') ? fromJson(JSON.parse(fs.readFileSync(IN, 'utf8'))) : fromTsv(fs.readFileSync(IN, 'utf8'));
+let raw;
+if (fs.statSync(IN).isDirectory()) {
+  const r = require('./sheet_zh').fromSheetDir(IN);
+  raw = r.raw;
+  if (r.notes.length) { fs.writeFileSync(path.join(OUT, 'sheet-ghi-chu.txt'), r.notes.join('\n') + '\n'); console.log(`${r.notes.length} ghi chú (từ bỏ / gộp) → data/zh/sheet-ghi-chu.txt`); }
+} else raw = IN.endsWith('.json') ? fromJson(JSON.parse(fs.readFileSync(IN, 'utf8'))) : fromTsv(fs.readFileSync(IN, 'utf8'));
+for (const x of raw) x.m = x.m || x.vi[0]; // nghĩa hiển thị
 
 // Kiểm kho: chữ Hán thật, pinyin có số âm tiết = số chữ, không trùng
 const seen = new Set(), errs = [];
@@ -32,7 +39,8 @@ for (const x of raw) {
   if (seen.has(x.w)) errs.push(`trùng: ${x.w}`);
   seen.add(x.w);
   if (zh.hanOnly(x.w) !== x.w) errs.push(`không phải chữ Hán: ${x.w}`);
-  if (zh.syllables(x.py).length !== [...x.w].length) errs.push(`số âm tiết pinyin ≠ số chữ: ${x.w} [${x.py}]`);
+  const er = [...x.w].filter((c, i) => c === '儿' && i > 0).length; // 儿 cuộn lưỡi gộp vào âm trước
+  if (![[...x.w].length, [...x.w].length - er].includes(zh.syllables(x.py).length)) errs.push(`số âm tiết pinyin ≠ số chữ: ${x.w} [${x.py}]`);
 }
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 
@@ -62,10 +70,10 @@ function questionsFor(level, all) {
     const samePos = (y) => y.pos === x.pos;
     // w2m: chữ Hán → nghĩa
     const dm = distractors(x, pool, (y) => zh.viNorm(y.vi[0]), samePos);
-    if (dm.length === 3) qs.push({ t: 'w2m', q: x.w, a: cap(x.vi[0]), d: dm.map((y) => cap(y.vi[0])) });
+    if (dm.length === 3) qs.push({ t: 'w2m', q: x.w, a: cap(x.m), d: dm.map((y) => cap(y.m)) });
     // m2w: nghĩa → chữ Hán (ưu tiên cùng số chữ để không đoán bằng độ dài)
     const dw = distractors(x, pool, (y) => y.w, (y) => samePos(y) && [...y.w].length === [...x.w].length);
-    if (dw.length === 3) qs.push({ t: 'm2w', q: cap(x.vi[0]), a: x.w, d: dw.map((y) => y.w) });
+    if (dw.length === 3) qs.push({ t: 'm2w', q: cap(x.m), a: x.w, d: dw.map((y) => y.w) });
     // py: chữ Hán → pinyin đúng (nhiễu = đổi thanh, rồi pinyin của từ khác cùng số âm tiết)
     const a = zh.pyShow(x.py), d = new Set(shuffle(zh.toneVariants(x.py)).slice(0, 2));
     for (const y of shuffle(pool)) {
@@ -82,7 +90,7 @@ function questionsFor(level, all) {
 
 fs.mkdirSync(OUT, { recursive: true });
 // Kho chung: r = pinyin (trường phiên âm của bản gốc), m = nghĩa chính, vi = mọi nghĩa được chấm đúng, cid = cấp HSK (lọc bằng --level)
-const bank = raw.map((x) => ({ w: x.w, r: zh.pyShow(x.py), m: x.vi[0], vi: x.vi, pos: x.pos, cid: String(x.hsk), course: `HSK ${x.hsk}`, lesson: '' }));
+const bank = raw.map((x) => ({ w: x.w, r: zh.pyShow(x.py), m: x.m, vi: x.vi, pos: x.pos, cid: String(x.hsk), course: `HSK ${x.hsk}`, lesson: '' }));
 fs.writeFileSync(path.join(OUT, 'bank.json'), '[\n' + bank.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n');
 console.log(`data/zh/bank.json: ${bank.length} từ (nguồn ${path.relative(__dirname, IN)})`);
 
