@@ -2810,7 +2810,7 @@ class BufAudio {
 }
 const mkAudio = (src) => { if (bufMode && actx) return new BufAudio(src); const el = new Audio(src); el.preload = 'auto'; return setSink(el); };
 const elBlocked = (e, el) => e?.name === 'NotAllowedError' && actx?.state === 'running' && !(el instanceof BufAudio);
-function prepare(parts, keep) {
+function prepare(parts, keep, still) {
   // gộp các câu liền nhau thành 1 lần gọi VieNeu (đọc liền mạch); bắt đầu sinh/tải ngay.
   // {audio: url} = phát file (phát âm từ tiếng Anh, /api/say) — đi chung hàng đợi nên không bao giờ đè giọng dẫn.
   const out = [];
@@ -2837,16 +2837,17 @@ function prepare(parts, keep) {
       it.el = mkAudio('api/tts?v=' + encodeURIComponent(state.cfg.neuVoice || '') + '&text=' + encodeURIComponent(it.text));
     }
   }
-  for (const it of out) if (typeof it === 'object') { it.t = Date.now(); if (keep) it.keep = true; }
+  for (const it of out) if (typeof it === 'object') { it.t = Date.now(); if (keep) it.keep = true; if (still) it.still = still; }
   return out;
 }
 function playNext(g) {
   if (g !== vGen) return;
   const seg = voiceQ.shift();
   vCur = null;
-  if (seg === undefined) { vSpeaking = false; vEl = null; duck(false); return; }
+  if (seg === undefined) { vSpeaking = false; vEl = null; duck(false); voiceBusy(false); return; }
   if (typeof seg === 'number') return setTimeout(() => playNext(g), seg);
   if (typeof seg === 'object' && seg.text != null && !seg.keep && Date.now() - seg.t > 20000) return playNext(g); // lời phụ quá cũ
+  if (typeof seg === 'object' && seg.still && !seg.still()) return playNext(g); // lời không còn đúng với màn (vd người dẫn đầu đã đổi)
   vCur = seg;
   let done = false, watchdog;
   const next = () => { if (done) return; done = true; clearTimeout(watchdog); setTimeout(() => playNext(g), 120); };
@@ -2910,11 +2911,21 @@ function playNext(g) {
   }
   viaBrowser();
 }
+// Báo server giọng dẫn đang đọc / đã đọc xong (06/12/2026): server chờ đọc xong mới chuyển cảnh (tối đa VOICE_HOLD giây, xem tick() trong server.js).
+let wsLive = null, voiceSent = null;
+function voiceBusy(b) {
+  if (b === voiceSent) return;
+  voiceSent = b;
+  try { if (wsLive?.readyState === 1) wsLive.send(JSON.stringify({ type: 'voice', busy: b })); } catch {}
+}
 // keep: lời không được bỏ khi bị cắt (AI trả lời, cảm ơn quà) — chỉ lùi ra sau lời mới.
-function say(parts, { interrupt = false, keep = false } = {}) {
+// still: hàm kiểm lúc tới lượt đọc, trả false thì bỏ câu (lời đã cũ so với màn).
+function say(parts, { interrupt = false, keep = false, still = null } = {}) {
   if (muted) return; // ?mute=1 (xem trước trong màn điều khiển): tuyệt đối không phát gì, kể cả âm đáp án
   if (!voiceOn() && !parts.some((p) => p?.audio)) return;
-  const items = prepare(voiceOn() ? parts : parts.filter((p) => p?.audio), keep);
+  // 4 giây cuối màn câu hỏi: không bắt đầu lời phụ (chào, nhắc chơi…) — đọc dở sẽ tràn sang màn đáp án
+  if (!interrupt && !keep && state?.phase === 'question' && state.endsAt && state.endsAt - (Date.now() + clockSkew) < 4000) return;
+  const items = prepare(voiceOn() ? parts : parts.filter((p) => p?.audio), keep, still);
   if (interrupt) {
     // Sang câu mới (06/12/2026): bỏ các lời phụ còn đang chờ, nhưng câu ĐANG đọc thì đọc nốt rồi mới tới lời mới
     // (cắt ngang giữa câu nghe như bị đè lên). Lời quan trọng (keep) đang chờ vẫn giữ, đọc sau lời mới.
@@ -2925,7 +2936,7 @@ function say(parts, { interrupt = false, keep = false } = {}) {
     if (!keep && voiceQ.length > 10) return; // dồn nhiều quá thì bỏ lời phụ
     voiceQ.push(...items, 250);
   }
-  if (!vSpeaking) { vSpeaking = true; duck(true); const g = vGen; setTimeout(() => playNext(g), 80); }
+  if (!vSpeaking) { vSpeaking = true; duck(true); voiceBusy(true); const g = vGen; setTimeout(() => playNext(g), 80); }
 }
 const speak = (text, opt) => say([text], opt);
 
@@ -3311,7 +3322,8 @@ const fx = (() => {
         if (prevLeader && !top.bot && s.game.qNo - lastLeadQ >= 2) {
           lastLeadQ = s.game.qNo;
           moment(`👑 ${top.name} vươn lên dẫn đầu!`, 'lead');
-          say([kmh(kb('dan_dau', { ten: spokenName(top.name), d: top.score }), !!state?.race)], { keep: true });
+          const who = top.name;
+          say([kb('dan_dau', { ten: spokenName(who) })], { keep: true, still: () => state?.board?.[0]?.name === who });
         }
       }
     },
@@ -3320,8 +3332,8 @@ const fx = (() => {
 
 // ---- WebSocket ----
 function connect() {
-  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${location.pathname.replace(/[^/]*$/, '')}`); // đường dẫn: chạy được cả sau cổng chung /tên-game/
-  ws.onopen = () => ($('conn').textContent = '');
+  const ws = wsLive = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${location.pathname.replace(/[^/]*$/, '')}`); // đường dẫn: chạy được cả sau cổng chung /tên-game/
+  ws.onopen = () => { $('conn').textContent = ''; voiceSent = null; voiceBusy(vSpeaking); };
   ws.onclose = () => { $('conn').textContent = 'mất kết nối…'; setTimeout(connect, 1500); };
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);

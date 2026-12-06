@@ -32,6 +32,9 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Giọng nữ, đọc chậm (người dùng chốt 06/12/2026). Giọng trình duyệt: `pickVoice` trong `public/index.html` (ưu tiên giọng nữ; không có giọng đúng ngôn ngữ thì im, không đọc bằng giọng tiếng Anh).
   `edge_tts.js`: giọng nữ Microsoft (HoaiMy tiếng Việt, Xiaoxiao tiếng Trung) qua `python -m pip install edge-tts`; server live chỉ dùng khi `EDGE_TTS=1`
   (từ máy này mỗi câu mất 3–14 giây, hay bị ngắt). Bản demo tĩnh (`make_demo.js`, link claude.ai) tạo sẵn file tiếng bằng edge-tts.
+- Không để lời đọc đè sang cảnh sau (người dùng chốt 06/12/2026): màn live báo `{type:'voice', busy}` qua WebSocket, `tick()` trong `server.js`
+  chờ giọng đọc xong mới rời màn đáp án / vinh danh / nghỉ (tối đa `--voice-hold` giây, mặc định 15; màn câu hỏi chỉ chờ tối đa 5 giây và 4 giây cuối không bắt đầu lời phụ). Bản demo phát lại cũng chờ y vậy.
+  Lời có số điểm phải khớp màn: câu báo dẫn đầu (`dan_dau`) không đọc số, đến lượt đọc mà người đó mất ngôi đầu thì bỏ (`say(..., { still })`).
 - Phát âm chữ Hán: `zh_audio.js` (`/api/say?w=<chữ Hán>`). Chưa có `ZH_TALK_ID` thì trả 503 và màn live đọc bằng giọng zh-CN của trình duyệt
   (Chrome thật có giọng Google; trình duyệt nhúng có thể không có giọng nào).
 - Thương hiệu: logo và gấu trúc lấy từ tài liệu "Hanzii — Giới thiệu sản phẩm" (`public/img/hanzii-logo.png`, `panda-*.png`, `appicon.png`).

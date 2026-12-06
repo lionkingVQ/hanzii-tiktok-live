@@ -260,7 +260,8 @@ window.KB = {
   chuoi: ['Quá đỉnh! {ten} đã đúng {n} câu liên tiếp!', '{ten} đúng liền {n} câu, ghê thật!', '{n} câu liên tiếp rồi {ten} ơi!', 'Chuỗi {n} câu đúng của {ten}, ai cản được đây?'],
   // Nhiều người cùng đạt chuỗi trong một câu: đọc một câu chung ({k} = số người)
   chuoi_nhieu: ['{ds} cùng đúng {n} câu liên tiếp!', 'Tới {k} bạn đúng liền {n} câu, có {ds}!', '{ds} đều đang có chuỗi {n} câu đúng!'],
-  dan_dau: ['{ten} đã vươn lên dẫn đầu với {d} điểm!', '{ten} vượt lên dẫn đầu, {d} điểm!', 'Ngôi đầu đổi chủ! {ten} đang có {d} điểm!', 'Dẫn đầu bây giờ là {ten} với {d} điểm!'],
+  // Không đọc số điểm (06/12/2026): câu này phải chờ lượt đọc, đến lúc đọc thì điểm trên màn thường đã tăng → nghe lệch số
+  dan_dau: ['{ten} đã vươn lên dẫn đầu!', '{ten} vượt lên dẫn đầu rồi!', 'Ngôi đầu đổi chủ! {ten} đang dẫn đầu!', 'Dẫn đầu bây giờ là {ten}!'],
 
   // ---------- 4. Vinh danh cuối lượt ----------
   vo_dich: [

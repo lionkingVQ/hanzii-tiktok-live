@@ -1,6 +1,7 @@
 // Dựng bản demo tĩnh để gửi người khác xem (không cần server): phát lại một phiên đã ghi.
 //
-//   1. Ghi phiên: chạy server --sim (vd kênh con-vat, mỗi khung 4 câu, --autostart), rồi
+//   1. Ghi phiên: xoá điểm cũ của tag ghi (rm data/scores-sim-<tag>-*.json, không thì màn chờ đầu hiện "Bảng vàng"
+//      của các lần ghi trước khi chưa ai chơi), chạy server --sim --tag <tag> (vd kênh con-vat, mỗi khung 4 câu, --autostart), rồi
 //      node make_demo.js rec <cổng> <số giây> demo/rec.json   → ghi mọi tin WebSocket màn live nhận được
 //   2. Dựng:   node make_demo.js build demo/rec.json demo/out [giây cắt]  → index.html + theme-light.css + kich-ban.js + ảnh + rec.json
 //   3. Giọng nữ tạo sẵn (người dùng chốt 06/12/2026; cần python -m pip install edge-tts):
@@ -46,7 +47,8 @@ if (cmd === 'rec') {
     if (pad > 500) { for (let i = q1[0]; i < keep.length; i++) keep[i][0] += pad; console.log(`nghỉ đầu: thêm ${(pad / 1000).toFixed(1)} giây`); }
   }
   // màn live đọc lời dẫn qua /api/tts (bản demo đổi sang file tạo sẵn) thay vì giọng trình duyệt
-  const neu = (s) => s.replace(/"neu":false,"neuVoice":"[^"]*"/, '"neu":true,"neuVoice":"HoaiMy"');
+  // bỏ "ui" (phiên bản trang): sửa public/ trong lúc ghi thì server báo đổi phiên bản → trang demo tự tải lại giữa chừng
+  const neu = (s) => s.replace(/"neu":false,"neuVoice":"[^"]*"/, '"neu":true,"neuVoice":"HoaiMy"').replace(/"ui":"[^"]*",?/, '');
   fs.writeFileSync(path.join(OUT, 'rec.json'), '[\n' + keep.map(([t, s]) => JSON.stringify([t, neu(s)])).join(',\n') + '\n]\n');
 
   const replay = `<script>
@@ -78,16 +80,33 @@ if (cmd === 'rec') {
     play(rec) {
       seed = 1; window.__resetBags?.();
       this.readyState = 1; this.onopen && this.onopen();
-      const t0 = performance.now(); let i = 0;
+      // Giống server live (tick trong server.js): rời màn đáp án / vinh danh / nghỉ khi giọng dẫn còn đọc thì dừng bản ghi chờ đọc xong (tối đa 15 giây)
+      const t0 = performance.now(); let i = 0, shift = 0, hold = null, scene = null, ph = null;
       const step = () => {
-        const now = performance.now() - t0;
-        while (i < rec.length && rec[i][0] <= now) { const d = rec[i++][1]; try { this.onmessage && this.onmessage({ data: d }); } catch (e) { console.error(e); } }
+        const now = performance.now() - t0 - shift;
+        while (i < rec.length && rec[i][0] <= now) {
+          const d = rec[i][1];
+          let k = null, p = null;
+          if (d.startsWith('{"type":"state"')) { const s = JSON.parse(d); p = s.phase; k = [s.phase, s.game?.no, s.game?.qNo].join('|'); }
+          let held = false;
+          if (k && scene && k !== scene && /^(question|reveal|podium|break)$/.test(ph)) {
+            if (hold == null && this.busy) hold = performance.now();
+            if (hold != null) {
+              if (this.busy && performance.now() - hold < (ph === 'question' ? 5000 : 15000)) return setTimeout(step, 100);
+              shift += performance.now() - hold; hold = null; held = true;
+            }
+          }
+          if (k) { scene = k; ph = p; }
+          i++;
+          try { this.onmessage && this.onmessage({ data: d }); } catch (e) { console.error(e); }
+          if (held) return setTimeout(step, 0); // tính lại mốc thời gian sau khi đã dừng chờ
+        }
         if (i >= rec.length) { window.__capDone = true; return setTimeout(() => this.play(rec), 2000); } // hết bản ghi: chạy lại từ đầu
         setTimeout(step, Math.min(200, rec[i][0] - now));
       };
       step();
     }
-    send() {} close() {}
+    send(d) { try { const m = JSON.parse(d); if (m.type === 'voice') this.busy = m.busy; } catch {} } close() {}
   }
   window.WebSocket = Replay;
   // Không có server: bỏ qua /api/tts (giọng dẫn đọc bằng trình duyệt)

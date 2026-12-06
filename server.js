@@ -2228,10 +2228,21 @@ function advance() {
   if (phase === 'podium') return startBreak();
 }
 
+const VOICE_HOLD = clamp(arg('voice-hold', 15), 0, 60, 15);
+function voiceBusy() {
+  try { return [...wss.clients].some((c) => c.readyState === 1 && c.role !== 'control' && c.voiceBusy && Date.now() - c.voiceAt < 60000); } catch { return false; }
+}
 function tick() {
   if (outro || pausedAt) return;
   if (!phase) return startBreak(!AUTOSTART);
-  if (timer.endsAt != null && Date.now() >= timer.endsAt) return advance();
+  if (timer.endsAt != null && Date.now() >= timer.endsAt) {
+    // Hết giờ màn đáp án / vinh danh / nghỉ mà giọng dẫn trên màn live còn đang đọc → chờ đọc xong rồi mới chuyển cảnh
+    // (người dùng chốt 06/12/2026: không để lời đọc đè sang cảnh sau). Tối đa VOICE_HOLD giây, phòng màn live treo.
+    // Màn câu hỏi chỉ chờ tối đa 5 giây (đang đọc dở một câu; lâu hơn là cho thêm giờ trả lời).
+    const hold = phase === 'question' ? Math.min(5, VOICE_HOLD) : phase === 'reveal' || phase === 'podium' || phase === 'break' ? VOICE_HOLD : 0;
+    if (hold && voiceBusy() && Date.now() - timer.endsAt < hold * 1000) return;
+    return advance();
+  }
   if (phase === 'question' && round.dict) {
     const lv = dictLevel();
     if (lv !== round.lastHint) {
@@ -2751,6 +2762,7 @@ wss.on('connection', (ws, req) => {
     } catch {
       return;
     }
+    if (m.type === 'voice') { ws.voiceBusy = !!m.busy; ws.voiceAt = Date.now(); return; } // màn live: giọng dẫn đang đọc (xem tick)
     if (m.type === 'hello' && m.role === 'control') {
       if (!allowed(req, m.key)) return ws.send(JSON.stringify({ type: 'denied' }));
       ws.role = 'control';
