@@ -46,9 +46,11 @@ if (cmd === 'rec') {
 // ---- Bản demo: phát lại phiên đã ghi thay cho WebSocket tới server ----
 (() => {
   const REC = fetch('rec.json').then((r) => r.json());
-  // Giọng đọc tạo sẵn (edge-tts, giọng nữ): tts/manifest.json = { "vi|câu": "file.mp3", "zh|chữ Hán": "file.mp3" }
+  // Giọng đọc tạo sẵn (edge-tts, giọng nữ), gộp một file: tts.json = { "vi|câu": [vị trí, độ dài], "zh|chữ Hán": … } trong tts.mp3 (các file mp3 nối liền, vẫn là một file mp3 hợp lệ)
   let aud = {};
-  const AUD = fetch('tts/manifest.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((m) => (aud = m));
+  let bin = null; const blobs = {};
+  const AUD = Promise.all([fetch('tts.json').then((r) => (r.ok ? r.json() : {})), fetch('tts.mp3').then((r) => (r.ok ? r.arrayBuffer() : null))])
+    .then(([m, b]) => { aud = m; bin = b; }).catch(() => {});
   const CAP = /[?&]capture/.test(location.search); // ?capture: ghi lại mọi câu cần đọc (window.__cap) để tạo file tiếng
   window.__cap = [];
   window.__demoSrc = (src) => {
@@ -56,7 +58,8 @@ if (cmd === 'rec') {
     const k = /api\\/tts$/.test(u.pathname) ? 'vi|' + u.searchParams.get('text') : /api\\/say$/.test(u.pathname) ? 'zh|' + u.searchParams.get('w') : null;
     if (!k) return src;
     if (CAP) window.__cap.push(k);
-    return aud[k] ? 'tts/' + aud[k] : src; // không có file → lỗi → màn live tự đọc câu đó bằng giọng trình duyệt
+    if (!aud[k] || !bin) return src;
+    return (blobs[k] ||= URL.createObjectURL(new Blob([bin.slice(aud[k][0], aud[k][0] + aud[k][1])], { type: 'audio/mpeg' }))); // không có file → lỗi → màn live tự đọc câu đó bằng giọng trình duyệt
   };
   // Lời dẫn chọn ngẫu nhiên theo hạt giống cố định, đặt lại mỗi vòng: vòng nào cũng nói đúng những câu đã tạo sẵn tiếng
   let seed = 1;
@@ -102,7 +105,18 @@ if (cmd === 'rec') {
   patch('const j = Math.floor(Math.random() * (i + 1)); [b.left[i], b.left[j]]', 'const j = Math.floor(__rnd() * (i + 1)); [b.left[i], b.left[j]]');
   // giọng tạo sẵn
   const tts = path.join(path.dirname(a), 'tts');
-  if (fs.existsSync(tts)) fs.cpSync(tts, path.join(OUT, 'tts'), { recursive: true });
+  fs.rmSync(path.join(OUT, 'tts'), { recursive: true, force: true });
+  if (fs.existsSync(path.join(tts, 'manifest.json'))) {
+    const man = JSON.parse(fs.readFileSync(path.join(tts, 'manifest.json'), 'utf8'));
+    const idx = {}, parts = [], at = {}; let off = 0;
+    for (const [k, f] of Object.entries(man)) {
+      if (!(f in at)) { const b = fs.readFileSync(path.join(tts, f)); at[f] = [off, b.length]; parts.push(b); off += b.length; }
+      idx[k] = at[f];
+    }
+    fs.writeFileSync(path.join(OUT, 'tts.mp3'), Buffer.concat(parts));
+    fs.writeFileSync(path.join(OUT, 'tts.json'), JSON.stringify(idx));
+    console.log(`giọng đọc: ${Object.keys(idx).length} câu, ${(off / 1048576).toFixed(1)} MB`);
+  }
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
   const kb = (fs.readdirSync(OUT, { recursive: true }).map((f) => path.join(OUT, f)).filter((f) => fs.statSync(f).isFile()).reduce((s, f) => s + fs.statSync(f).size, 0) / 1024) | 0;
   console.log(`${OUT}: ${keep.length}/${rec.length} tin, ${kb} KB`);
