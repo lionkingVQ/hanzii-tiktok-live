@@ -97,7 +97,7 @@ const CFG = {
   roundSec: clamp(arg('round', 10), 5, 60, 10), // giây mỗi câu (Word, Đố nhanh…). 11/11: người chơi thử thấy 15 giây dài, giảm còn 10
   revealSec: clamp(arg('reveal', 3), 2, 20, 3), // giây dừng giữa 2 câu: hiện đáp án + đọc, rồi chuyển câu
   podiumSec: clamp(arg('podium', 15), 5, 60, 15), // giây màn vinh danh
-  breakSec: clamp(arg('break', 20), 5, 180, 20), // giây nghỉ trước lượt mới
+  breakSec: clamp(arg('break', 25), 5, 180, 25), // giây nghỉ trước lượt mới (25: đủ đọc hết lời giới thiệu luật khung mới, giọng đọc chậm)
   // Giây NGẦM nhận thêm bình luận sau khi đồng hồ trên màn về 0 (xem setPhase). 20/11/2026: người dùng đo màn live TikTok trễ ~4 giây so với server.
   lateSec: clamp(arg('late', 4), 0, 8, 4),
   level: ['easy', 'mid', 'hard', 'top', 'all'].includes(arg('level')) ? arg('level') : TOPIC_ID ? 'all' : 'easy',
@@ -133,7 +133,7 @@ const SEGMENTS = {
   //   650–800: word (700), speedread, dictate · 800+: word (800+900), speedread (bài 800)
   // Các khung mới (word trở xuống) tính điểm riêng: nhanh nhất +10, hạng 2 +5, hạng 3 +3, người đúng sau đó +1.
   // Người chơi thử 11/11 đề nghị bỏ khung nghe, Săn từ, Giải ô chữ, Săn lỗi, Giờ học; người dùng chưa muốn bỏ nên vẫn giữ trong kênh.
-  word: { icon: '🔤', name: 'Word', kind: 'học', rule: 'Đua phi cơ: gõ A, B, C hoặc D, trả lời đúng thì phi cơ tăng tốc, nhanh nhất +10 km/h; câu cuối về đích', reveal: 7 },
+  word: { icon: '🔤', name: 'Word', kind: 'học', rule: 'Đua phi cơ: gõ A, B, C hoặc D, trả lời đúng thì phi cơ tăng tốc, nhanh nhất +10 km/h; câu cuối về đích', reveal: 10 },
   // sec/total/reveal: khung này có nhịp riêng (45 giây mỗi câu, 3 câu mỗi lượt, công bố 8 giây để đọc ví dụ).
   // 20/11/2026: 5 → 3 câu (người dùng duyệt): số liệu 16–20/11 tương tác thấp thứ hai (0,91 bình luận / người / phút, Word 2,61).
   startend: { icon: '🎯', name: 'Start or End', kind: 'giải trí', rule: 'Gõ 5 từ tiếng Anh bắt đầu hoặc kết thúc bằng chữ cho trước', sec: 45, total: 3, reveal: 8 },
@@ -176,11 +176,12 @@ const SEGMENTS = {
   flag: { icon: '🚩', name: 'Đoán quốc kỳ', kind: 'giải trí', rule: 'Nhìn quốc kỳ, gõ tên nước bằng tiếng Anh vào bình luận (gõ tiếng Việt không tính, sai được gõ lại); sau 10 giây chưa ai đúng thì hiện 4 đáp án gợi ý', sec: 20, total: 10, reveal: 6 },
   // ---- Bản Hanzii (tiếng Trung) ----
   // Word dùng chung khung 'word' (câu làm sẵn data/zh/word-hsk<n>.json): w2m chữ Hán → nghĩa · m2w nghĩa → chữ Hán · py chữ Hán → pinyin đúng.
+  // reveal 10 giây (06/12/2026): lời công bố (đáp án, phát âm, nghĩa, tên người đúng) dài 9–12 giây, ngắn hơn thì câu sau đè lên.
   // Ba khung gõ dùng mode 'zhtype' (chấm ở zh.js), khung nghe dùng 'mcq' với 4 chữ Hán. Điểm 10/5/3/1, câu cuối về đích ×2.
-  zhpinyin: { icon: '🔤', name: 'Gõ pinyin', kind: 'học', rule: 'Nhìn chữ Hán, gõ pinyin vào bình luận (không cần dấu thanh, sai được gõ lại); chữ cái gợi ý mở dần', sec: 15, total: 10, reveal: 5 },
-  zhhanzi: { icon: '✍️', name: 'Viết chữ Hán', kind: 'học', rule: 'Nhìn nghĩa và pinyin, gõ chữ Hán vào bình luận (sai được gõ lại)', sec: 20, total: 8, reveal: 5 },
-  zhnghia: { icon: '💬', name: 'Đoán nghĩa', kind: 'giải trí', rule: 'Nhìn chữ Hán, gõ nghĩa tiếng Việt vào bình luận (có dấu hay không dấu đều được)', sec: 15, total: 10, reveal: 5 },
-  zhnghe: { icon: '🎧', name: 'Nghe chọn chữ', kind: 'học', rule: 'Nghe đọc, chọn chữ Hán đúng: gõ A, B, C hoặc D', sec: 12, total: 8, reveal: 5 },
+  zhpinyin: { icon: '🔤', name: 'Gõ pinyin', kind: 'học', rule: 'Nhìn chữ Hán, gõ pinyin vào bình luận (không cần dấu thanh, sai được gõ lại); chữ cái gợi ý mở dần', sec: 15, total: 10, reveal: 10 },
+  zhhanzi: { icon: '✍️', name: 'Viết chữ Hán', kind: 'học', rule: 'Nhìn nghĩa và pinyin, gõ chữ Hán vào bình luận (sai được gõ lại)', sec: 20, total: 8, reveal: 10 },
+  zhnghia: { icon: '💬', name: 'Đoán nghĩa', kind: 'giải trí', rule: 'Nhìn chữ Hán, gõ nghĩa tiếng Việt vào bình luận (có dấu hay không dấu đều được)', sec: 15, total: 10, reveal: 10 },
+  zhnghe: { icon: '🎧', name: 'Nghe chọn chữ', kind: 'học', rule: 'Nghe đọc, chọn chữ Hán đúng: gõ A, B, C hoặc D', sec: 12, total: 8, reveal: 10 },
 };
 const ZH_SEGS = ['zhpinyin', 'zhhanzi', 'zhnghia', 'zhnghe'];
 // Mặc định = kênh dưới 450 (11/11/2026). Chương trình cũ của bản Jaemy: --program-order class,quiz,scramble,listen,reverse,type
