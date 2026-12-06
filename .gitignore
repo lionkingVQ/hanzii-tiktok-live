@@ -43,3 +43,6 @@ data/chrome-*/
 
 # bản demo tĩnh (make_demo.js)
 demo/
+
+# cache giọng đọc edge-tts
+data/edge-tts/
