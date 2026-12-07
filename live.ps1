@@ -15,7 +15,7 @@ param(
   [Parameter(Mandatory = $true, Position = 0)][ValidateSet('hsk12', 'giac-ngu', 'mon-an', 'con-vat')][string]$Kenh,
   [switch]$Sim,
   [switch]$Stop,
-  [switch]$NoWindow, # chỉ chạy server, không mở cửa sổ game (thử máy)
+  [switch]$NoWindow, # chỉ (bật lại) server, không mở / không đóng cửa sổ game
   [string]$User
 )
 $ErrorActionPreference = 'Stop'
@@ -41,7 +41,9 @@ function Stop-Kenh {
     & taskkill.exe /PID $id /T /F 2>&1 | Out-Null
     Remove-Item $PIDFILE -Force
   }
-  # cửa sổ game của kênh này (Chrome chạy với profile riêng data/chrome-<kênh>)
+  # cửa sổ game của kênh này (Chrome chạy với profile riêng data/chrome-<kênh>).
+  # -NoWindow: giữ cửa sổ game (chỉ bật lại server; LIVE Studio không mất nguồn chụp, trang tự nối lại)
+  if ($NoWindow) { return }
   Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like "*chrome-$Kenh*" } |
     ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } catch {} }
 }
@@ -61,6 +63,8 @@ if (Test-Path .env) {
     $envVars[$Matches[1]] = $Matches[2].Trim().Trim('"').Trim("'")
   }
 }
+# Biến trong .env (EDGE_TTS, EULER_API_KEY, ZH_TALK_ID…) truyền cho server qua biến môi trường của tiến trình
+foreach ($k in $envVars.Keys) { if ($envVars[$k]) { [Environment]::SetEnvironmentVariable($k, $envVars[$k], 'Process') } }
 $serverArgs = @('server.js', '--port', $PORT) + $CFG.Args
 if ($Sim) {
   $serverArgs += '--sim'
