@@ -29,7 +29,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
   lời đọc gọn ở `khung.<id>` trong `public/kich-ban.js`.
   Chương trình các kênh: `word,zhpinyin,zhnghe,zhnghia`. **Không đưa `zhhanzi` (gõ chữ Hán) lên live** (người dùng chốt 06/12/2026):
   nhiều người xem không có bàn phím tiếng Trung. Câu trả lời phải gõ được bằng A–D, pinyin không dấu hoặc tiếng Việt.
-- Giọng nữ, đọc chậm (người dùng chốt 06/12/2026). Giọng trình duyệt: `pickVoice` trong `public/index.html` (ưu tiên giọng nữ; không có giọng đúng ngôn ngữ thì im, không đọc bằng giọng tiếng Anh).
+- Giọng nữ (người dùng chốt 06/12/2026); tốc độ lời dẫn tăng lên bình thường 07/12/2026 (edge-tts +0%, chữ Hán -15%; trình duyệt 1.0). Giọng trình duyệt: `pickVoice` trong `public/index.html` (ưu tiên giọng nữ; không có giọng đúng ngôn ngữ thì im, không đọc bằng giọng tiếng Anh).
   `edge_tts.js`: giọng nữ Microsoft (HoaiMy tiếng Việt, Xiaoxiao tiếng Trung) qua `python -m pip install edge-tts`; server live chỉ dùng khi `EDGE_TTS=1`
   (từ máy này mỗi câu mất 3–14 giây, hay bị ngắt). Bản demo tĩnh (`make_demo.js`, link claude.ai) tạo sẵn file tiếng bằng edge-tts.
 - Không để lời đọc đè sang cảnh sau (người dùng chốt 06/12/2026): màn live báo `{type:'voice', busy}` qua WebSocket, `tick()` trong `server.js`

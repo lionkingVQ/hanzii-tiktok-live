@@ -4,8 +4,8 @@
 //   EDGE_TTS=1              bật cho server live (mặc định tắt: từ máy này dịch vụ mất 3–14 giây mỗi câu, đọc trực tiếp sẽ trễ;
 //                           bản demo tĩnh luôn dùng, tạo sẵn file trước — xem make_demo.js)
 //   EDGE_PY=python          Python đã cài edge-tts
-//   EDGE_VOICE_VI / EDGE_RATE_VI   mặc định vi-VN-HoaiMyNeural / -10%
-//   EDGE_VOICE_ZH / EDGE_RATE_ZH   mặc định zh-CN-XiaoxiaoNeural / -25%
+//   EDGE_VOICE_VI / EDGE_RATE_VI   mặc định vi-VN-HoaiMyNeural / +0% (07/12/2026: -10% nghe chậm, tăng lên)
+//   EDGE_VOICE_ZH / EDGE_RATE_ZH   mặc định zh-CN-XiaoxiaoNeural / -15% (chậm hơn lời dẫn cho người học nghe rõ)
 // File mp3 cache theo md5 ở data/edge-tts/ (dùng lại giữa các phiên; bản demo tĩnh chép từ đây, xem make_demo.js).
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -15,8 +15,8 @@ const crypto = require('crypto');
 const PY = process.env.EDGE_PY || 'python';
 const CACHE = path.join(__dirname, 'data', 'edge-tts');
 const LANG = {
-  vi: { voice: process.env.EDGE_VOICE_VI || 'vi-VN-HoaiMyNeural', rate: process.env.EDGE_RATE_VI || '-10%' },
-  zh: { voice: process.env.EDGE_VOICE_ZH || 'zh-CN-XiaoxiaoNeural', rate: process.env.EDGE_RATE_ZH || '-25%' },
+  vi: { voice: process.env.EDGE_VOICE_VI || 'vi-VN-HoaiMyNeural', rate: process.env.EDGE_RATE_VI || '+0%' },
+  zh: { voice: process.env.EDGE_VOICE_ZH || 'zh-CN-XiaoxiaoNeural', rate: process.env.EDGE_RATE_ZH || '-15%' },
 };
 
 let ok = null; // có edge-tts không (kiểm một lần)

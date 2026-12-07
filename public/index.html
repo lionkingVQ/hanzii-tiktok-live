@@ -2777,7 +2777,7 @@ function browserUtt(text) {
   u.lang = 'vi-VN';
   const t = text.trim();
   // giọng nữ, đọc chậm vừa (người dùng chốt 06/12/2026); máy không có giọng tiếng Việt thì im, không đọc bằng giọng tiếng Anh
-  u.rate = t.endsWith('!') ? 0.95 : 0.9; u.pitch = t.endsWith('?') ? 1.1 : t.endsWith('!') ? 1.06 : 1;
+  u.rate = t.endsWith('!') ? 1.05 : 1; u.pitch = t.endsWith('?') ? 1.1 : t.endsWith('!') ? 1.06 : 1;
   const v = pickVoice(/^vi/i, /hoaimy|hoài my|linh|google|female|nữ/i, /\ban\b|namminh|nam minh|\bmale/i);
   if (!v) return null;
   u.voice = v;
@@ -2880,7 +2880,7 @@ function playNext(g) {
       try {
         const u = vUtt = new SpeechSynthesisUtterance(en);
         const isZh = /\p{Script=Han}/u.test(en); // bản Hanzii: chưa có dịch vụ đọc tiếng Trung thì đọc bằng giọng zh-CN của trình duyệt
-        u.lang = isZh ? 'zh-CN' : 'en-US'; u.rate = isZh ? 0.7 : 0.85;
+        u.lang = isZh ? 'zh-CN' : 'en-US'; u.rate = isZh ? 0.8 : 0.85;
         // giọng nữ: Xiaoxiao / Huihui / Tingting / Google 普通话; không có giọng tiếng Trung thì bỏ qua (giọng khác đọc chữ Hán sẽ sai)
         u.voice = isZh ? pickVoice(/^zh[-_](CN|Hans)/i, /xiaoxiao|xiaoyi|huihui|tingting|google|female/i, /yunxi|yunjian|yunyang|kangkang|\bmale/i)
           : pickVoice(/^en/i, /aria|jenny|zira|samantha|google us|female/i, /david|guy|mark|\bmale/i);
