@@ -925,7 +925,7 @@
   <div id="hurry"></div>
   <div id="dash"><div class="lv"><i style="--x:120px;--y:1000px;--d:0.39s;--r:-90deg"></i><i style="--x:200px;--y:990px;--d:0.50s;--r:-23deg"></i><i style="--x:290px;--y:1160px;--d:0.62s;--r:44deg"></i><i style="--x:370px;--y:950px;--d:0.72s;--r:-69deg"></i><i style="--x:450px;--y:1120px;--d:0.83s;--r:-2deg"></i><i style="--x:540px;--y:910px;--d:0.95s;--r:65deg"></i><i style="--x:620px;--y:1080px;--d:1.06s;--r:-48deg"></i><i style="--x:700px;--y:1070px;--d:1.16s;--r:19deg"></i><i style="--x:790px;--y:1040px;--d:1.28s;--r:86deg"></i><i style="--x:870px;--y:1030px;--d:1.39s;--r:-27deg"></i><i style="--x:950px;--y:1000px;--d:1.50s;--r:40deg"></i><i style="--x:1030px;--y:990px;--d:1.61s;--r:-73deg"></i></div><div class="pd"><i class="sh"></i><div class="hop"><img src="img/panda-chao.png" alt=""></div></div></div>
   <div id="embers"></div>
-  <div id="boost"><div class="bn"></div><div class="bt">TĂNG TỐC</div><div class="bs">Ván cuối · từ <b>5 chữ</b> · đổi <b>1 hoặc 2 chữ</b></div></div>
+  <div id="boost"><div class="bn"><div class="hop"><img src="img/panda-chao.png" alt=""></div></div><div class="bt">TĂNG TỐC</div><div class="bs">Ván cuối · từ <b>5 chữ</b> · đổi <b>1 hoặc 2 chữ</b></div></div>
   <div id="moment"></div>
   <div id="aibox"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="tx"><div class="q"></div><div class="a"></div></div></div>
   <div class="pausechip" id="pausechip">⏸ Tạm dừng một chút</div>
@@ -1051,7 +1051,7 @@ if (SKIN_FIXED != null) applySkin(SKIN_FIXED);
 // màn CŨ đứng nguyên tới lúc lớp phủ che kín (swap) rồi mới dựng màn mới, nên render() bị hoãn trong khoảng đó. state vẫn cập nhật,
 // hết hoãn thì dựng theo state mới nhất. Trả về true = render() dừng lại, chưa dựng.
 let skinTr = null, skinFin = null;
-// Màn chuyển sang VỀ ĐÍCH riêng của bộ giao diện (skins/*.js: lớp .skinfin, skinFin = { swap, total } ms), thay #boost (tia sáng xoay + Panda đỏ).
+// Màn chuyển sang VỀ ĐÍCH riêng của bộ giao diện (skins/*.js: lớp .skinfin, skinFin = { swap, total } ms), thay #boost (tia sáng xoay + gấu Hanzii).
 // Cùng cách với skinHold: màn chơi đang hiện đứng yên tới lúc lớp phủ che kín rồi mới dựng câu về đích; boostFx của từng game chỉ điền chữ.
 // Màn chơi có giao diện lửa "về đích" không (chỉ trong lúc hỏi và công bố):
 //   ván tăng tốc Thế chữ, bảng cuối Bricky, câu đỏ Thêm bớt 1 chữ; Word: câu cuối = chặng về đích; chặng về đích dùng chung (server.js markFinish).
@@ -2346,7 +2346,7 @@ function huntPowerFx(q) {
   R.t5 = setTimeout(() => huntFall(q.next, (i) => hit.has(i)), late + 480);
 }
 
-// Ván cuối Thế chữ "tăng tốc": lớp lửa phủ màn ~3,4 giây, Panda đỏ lướt qua (img/ninja-dash-red.png = 12 khung của ninja-dash.gif tô đỏ).
+// Ván cuối Thế chữ "tăng tốc": lớp lửa phủ màn ~3,4 giây, gấu Hanzii (img/panda-chao.png) nhảy qua màn.
 // Server cho đồng hồ đứng thêm (CHAIN_FINAL_GRACE) nên lớp này không ăn vào giờ chơi. Sau đó màn chơi mang lớp .fire (theme-light.css).
 // Bricky dùng lại cho bảng cuối: truyền o = { title, sub } để đổi chữ lớn và dòng phụ; Thế chữ gọi boostFx(q) như cũ.
 function boostFx(q, o) {
@@ -2850,7 +2850,10 @@ function playNext(g) {
   if (typeof seg === 'object' && seg.still && !seg.still()) return playNext(g); // lời không còn đúng với màn (vd người dẫn đầu đã đổi)
   vCur = seg;
   let done = false, watchdog;
-  const next = () => { if (done) return; done = true; clearTimeout(watchdog); setTimeout(() => playNext(g), 120); };
+  // Bỏ qua câu (hết giờ chờ, lỗi) thì dừng hẳn file tiếng của nó (07/12/2026): edge-tts chậm có lúc tải xong SAU khi đã sang câu khác,
+  // không dừng thì câu cũ phát chồng lên câu mới (vd lời chào đè lên lời công bố đáp án).
+  const stopEl = () => { const e = seg?.el; if (!e) return; e.onended = e.onerror = e.onplaying = e.oncanplay = null; try { e.pause(); } catch {} };
+  const next = () => { if (done) return; done = true; clearTimeout(watchdog); stopEl(); setTimeout(() => playNext(g), 120); };
   // phần tử <audio> bị Safari chặn → phát lại chính câu này qua AudioContext (xem BufAudio)
   const viaBuf = (el) => {
     if (done) return;

@@ -34,12 +34,13 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
   (từ máy này mỗi câu mất 3–14 giây, hay bị ngắt). Bản demo tĩnh (`make_demo.js`, link claude.ai) tạo sẵn file tiếng bằng edge-tts.
 - Không để lời đọc đè sang cảnh sau (người dùng chốt 06/12/2026): màn live báo `{type:'voice', busy}` qua WebSocket, `tick()` trong `server.js`
   chờ giọng đọc xong mới rời màn đáp án / vinh danh / nghỉ (tối đa `--voice-hold` giây, mặc định 15; màn câu hỏi chỉ chờ tối đa 5 giây và 4 giây cuối không bắt đầu lời phụ). Bản demo phát lại cũng chờ y vậy.
+  Câu bị bỏ (chờ file tiếng quá lâu, lỗi) thì `playNext` dừng hẳn file đó (`stopEl`), để file edge-tts về muộn không phát chồng lên câu sau (07/12/2026).
   Lời có số điểm phải khớp màn: câu báo dẫn đầu (`dan_dau`) không đọc số, đến lượt đọc mà người đó mất ngôi đầu thì bỏ (`say(..., { still })`).
 - Phát âm chữ Hán: `zh_audio.js` (`/api/say?w=<chữ Hán>`). Chưa có `ZH_TALK_ID` thì trả 503 và màn live đọc bằng giọng zh-CN của trình duyệt
   (Chrome thật có giọng Google; trình duyệt nhúng có thể không có giọng nào).
 - Thương hiệu: logo và gấu trúc lấy từ tài liệu "Hanzii — Giới thiệu sản phẩm" (`public/img/hanzii-logo.png`, `panda-*.png`, `appicon.png`).
-  Lời đọc gọi linh vật là "Panda". Chuyển cảnh đổi màn (`dashFx` + `#dash` trong `theme-light.css`): gấu `panda-chao.png` nhảy / lộn bằng CSS, lá tre rơi. Bảng màu vẫn là màu Migii (teal), chưa đổi sang màu Hanzii (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`).
-  `ninja-dash-red.png` (Thế chữ, không thuộc kênh nào) và `ninja-*.png` còn lại vẫn là của Migii.
+  Lời đọc gọi linh vật là "Panda". Chuyển cảnh đổi màn (`dashFx` + `#dash` trong `theme-light.css`): gấu `panda-chao.png` nhảy / lộn bằng CSS, lá tre rơi. Màn "VỀ ĐÍCH" / điểm ×2 (`boostFx`, `#boost`) cũng dùng gấu này thay Ninja đỏ. Bảng màu vẫn là màu Migii (teal), chưa đổi sang màu Hanzii (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`).
+  `ninja-*.png` / `ninja-luot.webp` còn lại vẫn là của Migii (chỉ còn trong bộ giao diện `skins/`, kênh Hanzii không bật).
 - Điểm tương tác (`onEngage` trong `server.js`, người dùng chốt 06/12/2026): LIKE / SHARE / FOLLOW của TikTok cộng điểm có trần (`ENGAGE`),
   vào cả điểm ngày và điểm lượt, hiện trong ô Câu trả lời (`f.engage`). Khán giả ảo (`sim.js`) cũng thả tim / chia sẻ / theo dõi.
 - Các khung tiếng Anh của Migii (Bricky, Săn từ, Thế chữ, Đoán quốc kỳ…) và file dữ liệu của chúng vẫn nằm trong repo nhưng không thuộc kênh nào;

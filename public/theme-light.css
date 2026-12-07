@@ -573,7 +573,7 @@ html #stage #podiumScr.scr.on > .teamwin { animation-delay: calc(var(--t0) + 190
 html #stage #podiumScr.scr.on > .appcard { animation-delay: calc(var(--t0) + 2200ms); }
 html #stage #podiumScr.scr.on > .soon { animation-delay: calc(var(--t0) + 2400ms); }
 
-/* ---------- Thế chữ, ván cuối "tăng tốc" (19/11): màn chuyển lửa có Ninja đỏ + giao diện lửa cho cả ván ----------
+/* ---------- Thế chữ, ván cuối "tăng tốc" (19/11): màn chuyển lửa có gấu Hanzii + giao diện lửa cho cả ván ----------
    index.html gắn #stage.fire khi s.q.final; boostFx() bật #boost ~3,4 giây lúc mở ván. */
 #boost { position: absolute; inset: 0; z-index: 9; display: none; pointer-events: none; overflow: hidden;
   background: radial-gradient(ellipse 78% 40% at 50% 40%, #fffbe6 0%, #ffe07a 26%, #ff9a1f 52%, #e2260c 78%, #5a0705 100%); }
@@ -581,10 +581,11 @@ html #stage #podiumScr.scr.on > .soon { animation-delay: calc(var(--t0) + 2400ms
 @keyframes boostVeil { 0% { opacity: 0; } 6%, 88% { opacity: 1; } 100% { opacity: 0; } }
 #boost::before { content: ''; position: absolute; inset: -10%; background: repeating-conic-gradient(from 0deg at 50% 44%, rgba(255, 255, 255, .22) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg); animation: boostSpin 6s linear infinite; }
 @keyframes boostSpin { to { transform: rotate(360deg); } }
-/* Ninja đỏ: dải 12 khung 358×357, nền trắng → multiply để tan vào nền lửa */
-#boost .bn { position: absolute; left: 50%; top: 600px; width: 358px; height: 357px; margin: -178px 0 0 -179px; transform: scale(2.5); mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
-  background: url(img/ninja-dash-red.png) 0 0 / 4296px 357px no-repeat; animation: boostRun 2.5s steps(12) .2s both; }
-@keyframes boostRun { from { background-position: 0 0; } to { background-position: -4296px 0; } }
+/* Gấu Hanzii nhảy qua màn lửa (thay Ninja đỏ của Migii, 07/12/2026): cùng nhịp nhảy / lộn với #dash, 2,5 giây */
+#boost .bn { position: absolute; left: 0; top: 420px; width: 420px; animation: bnX 2.5s linear .2s both; }
+#boost .bn .hop { transform-origin: 50% 70%; animation: pdHop 2.5s linear .2s both; }
+#boost .bn img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 0 rgba(122, 13, 5, .45)); }
+@keyframes bnX { from { transform: translateX(-440px); } to { transform: translateX(1100px); } }
 #boost .bt { position: absolute; left: 0; right: 0; top: 980px; text-align: center; font-size: 190px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: -2px; color: #fff;
   -webkit-text-stroke: 10px #7a0d05; paint-order: stroke fill; text-shadow: 0 12px 0 #7a0d05, 0 0 70px #ffe07a; animation: boostSlam .55s cubic-bezier(.2, 1.6, .4, 1) .9s both; }
 #boost .bs { position: absolute; left: 50%; top: 1210px; transform: translateX(-50%); white-space: nowrap; padding: 14px 40px; border-radius: 999px; background: #7a0d05; color: #ffe9c2; font-size: 44px; font-weight: 700;
