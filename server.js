@@ -576,7 +576,7 @@ function crossAfterReveal() {
   return endGame();
 }
 function crossScore(user, item, base, rank, big) {
-  const gp = gamePlayer(user), dp = user.bot ? { score: 0, correct: 0 } : dayPlayer(user);
+  const gp = gamePlayer(user), dp = dayPlayer(user);
   let pts = base * (round.mult || 1); // về đích (hàng cuối / vòng từ khoá cuối): ×2
   if (!big) {
     const b = boosts.get(user.uid) || 0;
@@ -862,7 +862,7 @@ function endChainMatch() {
   const x2 = !!(W && !W.bot && C.perks.get(W.uid)?.x2), pts = CHAIN_WIN * (x2 ? 2 : 1);
   if (W) {
     chainPlayer(W).wins++;
-    const gp = gamePlayer(W), dp = W.bot ? { score: 0, correct: 0 } : dayPlayer(W);
+    const gp = gamePlayer(W), dp = dayPlayer(W);
     gp.score += pts; gp.correct++;
     dp.score += pts; dp.correct++;
     if (!W.bot) correctTotal++;
@@ -1082,7 +1082,7 @@ function pickCalled() {
 function upsert(map, user, extra) {
   let p = map.get(user.uid);
   if (!p) {
-    p = { uid: user.uid, name: user.name, avatar: user.avatar, ...extra };
+    p = { uid: user.uid, name: user.name, avatar: user.avatar, ...extra, ...(user.bot && { bot: true }) }; // bot: màn điều khiển đánh 🤖
     map.set(user.uid, p);
   }
   p.name = user.name || p.name;
@@ -1672,7 +1672,7 @@ function onHuntChat(user, msg, item) {
   }
   const gp = gamePlayer(user);
   if (user.bot) gp.bot = true;
-  const dp = user.bot ? { score: 0, correct: 0 } : dayPlayer(user); // bot không vào bảng vàng ngày
+  const dp = dayPlayer(user);
   gp.score += pts;
   gp.correct += fresh.length;
   dp.score += pts;
@@ -1862,7 +1862,7 @@ function onHaiTuChat(user, msg, item) {
   const pts = HAITU_PTS * (F.x2.get(user.uid) ? 2 : 1) * (round.mult || 1); // bảng cuối = về đích: ×2
   const gp = gamePlayer(user);
   if (user.bot) gp.bot = true;
-  const dp = user.bot ? { score: 0, correct: 0 } : dayPlayer(user); // bot không vào bảng vàng ngày
+  const dp = dayPlayer(user);
   gp.score += pts;
   gp.correct++;
   dp.score += pts;
@@ -1955,7 +1955,7 @@ function onBrickyChat(user, msg, item) {
   }
   const gp = gamePlayer(user);
   if (user.bot) gp.bot = true;
-  const dp = user.bot ? { score: 0, correct: 0 } : dayPlayer(user); // bot không vào bảng vàng ngày
+  const dp = dayPlayer(user);
   let pts = fresh.length * round.mult, first = false; // bảng cuối: mỗi từ +2, thưởng điền đủ +20
   // điền đủ bảng: tính theo từ của chính người đó. Bot không bao giờ nhận thưởng (bots.js cũng không cho bot gõ đủ bảng).
   if (!round.winners.includes(user.uid) && B.board.every((x) => mine.has(x.w))) {
@@ -2172,11 +2172,11 @@ function endGame() {
   if (phase === 'teach') round = null;
   if (phase === 'question') prev = { w: round.word.w, m: round.word.m, n: round.winners.length };
   // Bot thắng thì vẫn lên bục (người dùng chốt 08/12/2026): người xem vừa thấy bot dẫn bảng điểm, bục bỏ qua thì trông như gian lận.
-  // Bot vẫn không vào bảng vàng ngày, không được "nhanh nhất" (first chỉ đếm người thật).
+  // Bot cũng vào bảng vàng ngày (08/12/2026), chỉ không được "nhanh nhất" (first chỉ đếm người thật).
   const list = ranked(game.players);
   const top = list.slice(0, 3).map(pub);
   const fastest = list.filter((p) => p.first).sort((a, b) => b.first - a.first)[0];
-  if (list[0]?.score > 0 && !list[0].bot) dayPlayer(list[0]).wins++;
+  if (list[0]?.score > 0) dayPlayer(list[0]).wins++;
   podium = {
     no: game.no,
     top,
@@ -2452,8 +2452,8 @@ function onChat(user, text) {
       if (round.mode === 'scramble') item.choice = round.word.w.toLowerCase();
       const gp = gamePlayer(user);
       if (user.bot) gp.bot = true;
-      // Bot 🤖 không vào bảng vàng ngày; người thật xếp hạng nhanh chỉ tính giữa người thật (bot không cướp điểm)
-      const dp = user.bot ? { score: 0, correct: 0 } : dayPlayer(user);
+      // Bot 🤖 vào bảng vàng ngày như người thật (08/12/2026); người thật xếp hạng nhanh chỉ tính giữa người thật (bot không cướp điểm)
+      const dp = dayPlayer(user);
       const rank = user.bot ? round.winners.length : round.realWinners++;
       // Đúng nhanh nhất +10, rồi 8, 6, 4… tối thiểu 3 (khung Word/Start or End: 10, 5, 3, rồi +1); gõ romaja được một nửa.
       let pts = ptsFor(game.seg, rank);
