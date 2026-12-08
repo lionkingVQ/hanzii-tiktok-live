@@ -1,17 +1,18 @@
 # Hình minh hoạ kênh Đời sống hằng ngày (08/12/2026). Cột: chữ Hán <TAB> hình.
 # Hình là emoji (font emoji của máy chạy game), hoặc tên file trong public/img/zh/doi-song/ (ảnh Canva AI, nền trắng),
 # hoặc "#chữ" = thẻ chữ (vd số 1000). Từ không có dòng nào thì không hiện hình (từ trừu tượng như 今天, 明天).
+# Gia đình: anh / chị / em / con vẽ cảnh có quan hệ, người được hỏi tô màu, người kia là bóng xám (emoji 👦👧 trùng nhau, dễ nhầm).
 # Hình chỉ hiện lúc công bố đáp án, và lúc hỏi ở khung Gõ pinyin (khung đó đã cho sẵn nghĩa) — hiện sớm sẽ lộ đáp án.
 爸爸	👨
 妈妈	👩
-哥哥	👦
-姐姐	👧
-弟弟	🧒
-妹妹	👧
+哥哥	gege.png
+姐姐	jiejie.png
+弟弟	didi.png
+妹妹	meimei.png
 爷爷	👴
 奶奶	👵
-儿子	👦
-女儿	👧
+儿子	erzi.png
+女儿	nver.png
 孩子	🧒
 朋友	🧑‍🤝‍🧑
 老师	🧑‍🏫
