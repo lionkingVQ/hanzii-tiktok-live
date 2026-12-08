@@ -14,7 +14,8 @@
   const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'TITLE']);
   function fix(root) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), hit = [];
-    for (let n = w.nextNode(); n; n = w.nextNode()) { ANY.lastIndex = 0; if (!SKIP.has(n.parentNode.nodeName) && ANY.test(n.nodeValue)) hit.push(n); }
+    // chỉ đụng vào nút chữ có emoji đổi được: bảng điều khiển giữ emoji lạ (EMOJI_KEEP), thay lại nút đó sẽ làm MutationObserver gọi fix mãi, treo trang
+    for (let n = w.nextNode(); n; n = w.nextNode()) { if (!SKIP.has(n.parentNode.nodeName) && (n.nodeValue.match(ANY) || []).some((e) => MAP[e] || MAP[e.replace(/\uFE0F/g, '')] || !window.EMOJI_KEEP)) hit.push(n); }
     for (const n of hit) {
       const f = document.createDocumentFragment(); let last = 0; const s = n.nodeValue; ANY.lastIndex = 0;
       for (let m; (m = ANY.exec(s));) {
