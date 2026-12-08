@@ -987,6 +987,7 @@
     <div id="hall" hidden></div>
     <div id="rank"><h3>🏆 Xếp hạng</h3><div id="rankL"></div></div>
     <div id="teamBox"><div class="tug" id="tug"></div><div class="tcols" id="tcols"></div></div>
+    <div id="strip"><div id="stripTrack"></div><i class="sfin"></i></div>
     <div class="panels">
       <div class="panel">
         <h3><i class="hic hic-cup"></i><span>Bảng điểm</span><small id="players"></small></h3>
@@ -2483,6 +2484,29 @@ const PLANE_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="var(
   '<path d="M60 32 60 100" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M52 14C54 9 66 9 68 14L69 26 51 26Z" fill="#8fd6ee" stroke="var(--pls, #1f1f1f)" stroke-width="2.5" stroke-linejoin="round"/>' +
   '<path d="M6 72 60 40 114 72 112 76 60 48 8 76Z" fill="#fff" opacity=".38"/><path d="M52 74 6 84 5 80 52 70ZM68 74 114 84 115 80 68 70Z" opacity=".16"/>' +
   '<path d="M60 97 60 114" stroke="var(--pls, #1f1f1f)" stroke-width="5" stroke-linecap="round"/></svg>';
+// Dải đua ngang (09/12/2026): lúc đang hỏi, đội hình dọc nằm sau thẻ câu hỏi và hai bảng nên bị che. Thay vào đó một dải mỏng giữa thẻ và hai bảng
+// cho 8 chiếc đầu chạy từ trái sang phải (3 làn so le cho khỏi đè nhau); đội hình dọc đầy đủ chỉ hiện ở cảnh công bố (#stage.racefull).
+const STRIP = { els: new Map() };
+function stripDraw(R, lead, scale) {
+  const box = $('stripTrack'), real = R.planes.filter((p) => !p.bot), top = R.planes.slice(0, 8), seen = new Set();
+  top.forEach((p, i) => {
+    seen.add(p.name);
+    let el = STRIP.els.get(p.name);
+    if (!el) {
+      el = document.createElement('div'); el.className = 'sp';
+      el.innerHTML = `<b></b><span class="sv">${PLANE_SVG}</span>`;
+      let h = 0; for (const ch of p.name) h = (h * 31 + ch.codePointAt(0)) >>> 0; // cùng màu với máy bay ở đội hình dọc
+      el.style.setProperty('--c', RACE_COLORS[h % RACE_COLORS.length]); el.style.setProperty('--x', 0);
+      box.appendChild(el); STRIP.els.set(p.name, el);
+    }
+    let pos = Math.min(1, p.score / lead) * scale;
+    if (p.bot && real.length) pos = Math.min(pos, scale - 0.05);
+    el.style.setProperty('--x', pos.toFixed(3)); el.style.setProperty('--lane', i % 3); el.style.zIndex = 20 - i;
+    el.classList.toggle('lead', !p.bot && p.name === real[0]?.name);
+    el.querySelector('b').textContent = i === 0 ? p.name : '';
+  });
+  for (const [name, el] of STRIP.els) if (!seen.has(name)) { el.remove(); STRIP.els.delete(name); }
+}
 const kmh = (t, on) => (on ? t.replace(/(\d+) điểm/g, '$1 cây số giờ') : t); // lời Panda ở Word: "42 điểm" → "42 cây số giờ"
 // Đặt đích bay cho từng chiếc theo el.dataset.pos; máy bay luôn ở đúng vị trí trên đường bay, kể cả lúc đang hỏi (nằm sau thẻ câu hỏi).
 // Chuyển động do raceTick() vẽ từng khung hình, không dùng transition của CSS.
@@ -2563,6 +2587,7 @@ function raceDraw(R, prog, fx) {
   });
   for (const [name, el] of RACE.els) if (!seen.has(name)) { el.remove(); RACE.els.delete(name); RACE.lanes.delete(name); }
   RACE.els = new Map(R.planes.map((p) => [p.name, RACE.els.get(p.name)])); // giữ thứ tự theo hạng (raceLayout dựa vào đó để bỏ tên bị đè)
+  stripDraw(R, lead, scale);
   $('skMore').textContent = R.more > 0 ? `+${R.more} máy bay phía sau` : '';
   $('skTitle').textContent = `🛩️ Đua máy bay · sau câu ${Math.round(prog * R.total)}/${R.total}`;
   raceLayout();
@@ -2581,7 +2606,7 @@ function raceUpdate(s) {
   const R = s.race, on = !!R && (s.phase === 'question' || s.phase === 'reveal'), st = $('stage');
   st.classList.toggle('race', on);
   if (!on) { if (RACE.key) { RACE.key = ''; RACE.timers.splice(0).forEach(clearTimeout); st.classList.remove('racefull'); $('skWin').classList.remove('on'); } return; }
-  if (RACE.game !== s.game.no) { RACE.game = s.game.no; RACE.lanes.clear(); RACE.els.clear(); $('planes').innerHTML = ''; $('skWin').classList.remove('on'); }
+  if (RACE.game !== s.game.no) { RACE.game = s.game.no; RACE.lanes.clear(); RACE.els.clear(); $('planes').innerHTML = ''; STRIP.els.clear(); $('stripTrack').innerHTML = ''; $('skWin').classList.remove('on'); }
   const key = `${s.game.no}.${R.no}.${s.phase}`;
   if (key === RACE.key) return; // trong một pha máy bay giữ nguyên thứ hạng: điểm mới chỉ được vẽ ở cảnh đổi chỗ lúc công bố
   RACE.key = key;
@@ -3237,7 +3262,8 @@ const fx = (() => {
     const c = document.createElement('div');
     c.className = 'hit ' + cls; c.textContent = text;
     const pn = document.querySelector('.panels'); // đặt ngay trên ô bảng điểm (vị trí ô đổi theo từng khung)
-    if (pn && pn.offsetParent) { $('hits').style.top = 'auto'; $('hits').style.bottom = (1920 - stagePos(pn).top + 6) + 'px'; } // thẻ mọc lên từ mép trên ô điểm
+    if (pn && pn.offsetParent && $('stage').classList.contains('race')) { $('hits').style.bottom = 'auto'; $('hits').style.top = (stagePos(pn).top + pn.offsetHeight + 10) + 'px'; } // đua máy bay: phía trên là dải đua nên thẻ nằm dưới hai ô
+    else if (pn && pn.offsetParent) { $('hits').style.top = 'auto'; $('hits').style.bottom = (1920 - stagePos(pn).top + 6) + 'px'; } // thẻ mọc lên từ mép trên ô điểm
     $('hits').prepend(c);
     while ($('hits').children.length > 2) $('hits').lastChild.remove();
     setTimeout(() => c.remove(), 2900);

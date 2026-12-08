@@ -914,3 +914,36 @@ html[data-theme="light"] #stage.race:not(.fire) #board .row .rk { width: 28px; h
 html[data-theme="light"] #stage.race:not(.fire) #feed .it:nth-child(n+6) { display: none; } /* 5 dòng vừa ô cao 262px */
 html[data-theme="light"] #stage.race:not(.fire) .feed .it { height: 34px; padding: 0 6px 0 8px; border-radius: 18px; font-size: 20px; }
 html[data-theme="light"] #stage.race:not(.fire) .feed .it .pt { font-size: 16px; line-height: 24px; padding: 0 8px; }
+
+
+/* ===== Dải đua ngang (09/12/2026) =====
+   Lúc đang hỏi: thẻ câu hỏi co về đúng cỡ nội dung, dải đua chiếm khoảng trống giữa thẻ và hai bảng, đội hình dọc (#planes) ẩn.
+   Cảnh công bố (#stage.racefull): thẻ + bảng + dải lùi đi, đội hình dọc hiện ra như cũ. */
+#strip { display: none; }
+html[data-theme="light"] #stage.race .wrap:not(.room) .bb { flex: 0 0 auto; }
+html[data-theme="light"] #stage.race #strip { display: block; position: relative; flex: 1 1 0; width: 100%; align-self: stretch; min-height: 0; margin-top: 16px; border-radius: 44px;
+  background: rgba(255, 255, 255, .82); box-shadow: 0 6px 24px rgba(44, 65, 109, .14); overflow: hidden; transition: transform .55s cubic-bezier(.3, 0, .2, 1), opacity .45s; }
+#stage.racefull #strip { transform: translateY(80px); opacity: 0; }
+/* vạch đích bên phải, vạch xuất phát bên trái */
+#strip .sfin { position: absolute; right: 26px; top: 14px; bottom: 14px; width: 24px; border-radius: 6px;
+  background: repeating-conic-gradient(#1f1f1f 0 25%, #fff 0 50%) 0 0 / 24px 24px; }
+#strip::before { content: ''; position: absolute; left: 26px; top: 14px; bottom: 14px; border-left: 4px dashed #e3ecf6; }
+#stripTrack { position: absolute; inset: 0; }
+#strip .sp { position: absolute; top: calc(8px + var(--lane, 0) * 46px); height: 42px; width: 42px; color: var(--c); will-change: left;
+  left: calc(34px + (100% - 150px) * var(--x, 0)); transition: left 1.1s cubic-bezier(.3, 0, .2, 1); }
+#strip .sp .sv { position: absolute; inset: 0; transform: rotate(90deg); }
+#strip .sp svg { width: 42px; height: 42px; display: block; }
+/* chỉ chiếc dẫn đầu có tên, nằm phía đuôi (bên trái); các chiếc khác đã có tên ở bảng điểm */
+#strip .sp b { position: absolute; right: 48px; top: 6px; max-width: 220px; padding: 0 12px; border-radius: 999px; background: #e3ecf6; color: #2c416d;
+  font-size: 22px; line-height: 30px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#strip .sp b:empty { display: none; }
+#strip .sp.lead b { background: #ba2127; color: #fff; }
+/* đội hình dọc chỉ hiện ở cảnh công bố */
+#planes { transition: opacity .45s; }
+#stage.race:not(.racefull) #planes { opacity: 0; }
+/* màn lửa (câu cuối): dải tối cho hợp nền lửa */
+html[data-theme="light"] #stage.race.fire #strip { background: rgba(38, 6, 4, .6); box-shadow: 0 0 0 3px rgba(255, 150, 40, .6); }
+html[data-theme="light"] #stage.race.fire #strip::before { border-left-color: rgba(255, 233, 194, .5); }
+html[data-theme="light"] #stage.race.fire #strip .sp b { background: rgba(255, 255, 255, .92); }
+/* chưa có máy bay nào (câu đầu tiên của ván): dải trống thì có dòng mời chơi */
+#stripTrack:empty::after { content: 'Trả lời đúng để máy bay cất cánh ✈️'; position: absolute; left: 60px; right: 90px; top: 50%; transform: translateY(-50%); text-align: center; font-size: 28px; font-weight: 600; color: #6e6e6e; }
