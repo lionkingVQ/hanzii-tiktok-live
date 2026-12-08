@@ -568,10 +568,11 @@ html #stage #podiumScr.scr.on > .soon { animation-delay: calc(var(--t0) + 2400ms
 /* ---------- Thế chữ, ván cuối "tăng tốc" (19/11): màn chuyển lửa có gấu Hanzii + giao diện lửa cho cả ván ----------
    index.html gắn #stage.fire khi s.q.final; boostFx() bật #boost ~3,4 giây lúc mở ván. */
 #boost { position: absolute; inset: 0; z-index: 9; display: none; pointer-events: none; overflow: hidden;
-  background: radial-gradient(ellipse 78% 40% at 50% 40%, #ffffff 0%, #cfe6f7 26%, #ba2127 52%, #ba2127 78%, #2c416d 100%); }
+  background: radial-gradient(120% 90% at 50% 40%, #ff8a6b 0%, #e5393f 48%, #a8202a 100%); } /* cùng bảng màu hero popup sale ở hanzii-web-client (.ck-win__hero) */
 #boost.on { display: block; animation: boostVeil 3.4s linear both; }
 @keyframes boostVeil { 0% { opacity: 0; } 6%, 88% { opacity: 1; } 100% { opacity: 0; } }
-#boost::before { content: ''; position: absolute; inset: -10%; background: repeating-conic-gradient(from 0deg at 50% 44%, rgba(255, 255, 255, .22) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg); animation: boostSpin 6s linear infinite; }
+#boost::before { content: ''; position: absolute; left: 50%; top: 44%; width: 2300px; height: 2300px; margin: -1150px 0 0 -1150px; background: repeating-conic-gradient(rgba(255, 255, 255, .18) 0deg 8deg, transparent 8deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 60%); mask: radial-gradient(circle, #000 0%, transparent 60%); animation: boostSpin 20s linear infinite; } /* tia mảnh, mờ dần ra ngoài, xoay chậm như popup sale */
 @keyframes boostSpin { to { transform: rotate(360deg); } }
 /* Gấu Hanzii nhảy qua màn lửa (thay Ninja đỏ của Migii, 07/12/2026): cùng nhịp nhảy / lộn với #dash, 2,5 giây */
 #boost .bn { position: absolute; left: 0; top: 420px; width: 420px; animation: bnX 2.5s linear .2s both; }
