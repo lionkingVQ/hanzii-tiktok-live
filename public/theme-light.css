@@ -1090,3 +1090,6 @@ html[data-theme="light"] #stage.race.fire #strip .sp.lead b { background: var(--
 /* màn VỀ ĐÍCH: dải máy bay không được trồi lên trên lớp phủ; chữ nhấn trong dòng phụ không thành ô vàng */
 html[data-theme="light"] #stage.race #strip { z-index: 1; isolation: isolate; }
 html[data-theme="light"] #boost .bs .two { background: none; color: #fff; padding: 0; margin: 0; font-size: 1em; border-radius: 0; box-shadow: none; text-shadow: none; animation: none; outline: 0; }
+
+/* logo Hanzii thật (đầu gấu trên cuốn sách, lấy từ hanzii-web-client) thay cho mặt gấu đơn */
+html[data-theme="light"] .site img.ic { border-radius: 0; width: 68px; height: 68px; object-fit: contain; }
