@@ -115,6 +115,13 @@ window.KB = {
     'Ai chưa lên bục thì lượt sau phục thù nhé!',
   ],
   // Lời mời tải app: mỗi lần vinh danh đọc một câu.
+  // mã giảm giá app HOCHANZII (08/12/2026), đọc lúc sang khung mới; chữ trên màn: #coupon trong index.html. Đọc "học {app}" (giọng Việt đọc HANZII không rõ)
+  ma_giam: [
+    'Tin vui cho cả nhà: nhập mã học {app}, viết liền không dấu, hai chữ i ở cuối, để được giảm giá năm mươi phần trăm app {app} nhé!',
+    'Nhắc lại mã giảm giá năm mươi phần trăm app {app}: học {app}, viết liền không dấu, đang hiện trên màn hình đó!',
+    'Muốn học tiếp sau live? Dùng mã học {app} trên màn hình để được giảm năm mươi phần trăm app {app} nha!',
+    'Mã học {app} trên màn hình giúp cả nhà giảm giá năm mươi phần trăm app {app}. Đừng bỏ lỡ nhé!',
+  ],
   quang_cao: [
     'Muốn ôn lại các từ vừa chơi? Tải app {app}, từ điển và học tiếng Trung trên điện thoại, có trên App Store và Google Play nhé!',
     'Các từ vừa rồi đều có trong app {app}. Tải về để ôn mỗi ngày nha!',

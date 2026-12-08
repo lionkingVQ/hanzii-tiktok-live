@@ -615,6 +615,7 @@
     <div class="nm"><b>Hanzii</b><span id="brandSub">Từ điển & học tiếng Trung</span></div>
     <div class="dl">Tải app <img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div>
   </div>
+  <div id="coupon"><i class="cp-ic"></i><div class="cp-tx"><span>Code giảm giá <b>50%</b> app Hanzii</span><em id="cpCode">HOCHANZII</em></div></div>
   <div id="toasts"></div>
   <div id="thanks"><div class="av"></div><div class="tx"><div class="t1"></div><div class="t2"></div></div><div class="ic"></div></div>
   <div id="outro">
@@ -1088,6 +1089,18 @@ function dashFx(screen) {
   st.classList.add('fly');
   dashFx.t2 = setTimeout(() => st.classList.remove('fly'), 3400);
 }
+
+// Mã giảm giá (#coupon, 08/12/2026): đặt ngay dưới khối thấp nhất đang hiện (hai bảng điểm, hoặc thẻ app ở màn nghỉ) để không đè lên gì.
+// Bảng điểm dài ngắn theo số người nên đo lại mỗi nửa giây. Không dùng :has() (OBS bản cũ chưa hiểu).
+function placeCoupon() {
+  const cp = $('coupon'), st = $('stage'), sr = st.getBoundingClientRect(), k = sr.width / 1080 || 1;
+  const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
+  const anchor = [document.querySelector('#breakScr.on .appcard'), document.querySelector('.wrap .panels')].find(vis);
+  const hide = !anchor || st.classList.contains('racefull') || st.classList.contains('endsky');
+  cp.style.display = hide ? 'none' : '';
+  if (!hide) cp.style.top = Math.round((anchor.getBoundingClientRect().bottom - sr.top) / k + 24) + 'px';
+}
+setInterval(placeCoupon, 500);
 
 function render() {
   const s = state;
@@ -1838,7 +1851,8 @@ const SEG_INTRO = {
   word: ['Bắt đầu phần đố nhanh!', 300, 'Mỗi câu có bốn đáp án, gõ A, B, C hoặc D vào bình luận nhé.', 250, 'Đúng càng nhanh, máy bay của bạn bay càng xa!'],
 };
 const LINES = {
-  intro: (s) => s.program && s.next && SEG_INTRO[s.next.id] ? [...chaoPhien(s), ...segIntro(s.next.id)] : pickOne('intro', [
+  // mã giảm giá (#coupon) đọc mỗi lần sang khung mới, sau lời giới thiệu khung (người dùng chốt 08/12/2026)
+  intro: (s) => s.program && s.next && SEG_INTRO[s.next.id] ? [...chaoPhien(s), ...segIntro(s.next.id), 500, kb('ma_giam')] : pickOne('intro', [
     ['Xin chào cả nhà!', 300, `Chào mừng mọi người đến với game đố từ vựng ${SAY_TOEIC} của ${SAY_APP}!`, 300, 'Gõ số đáp án vào bình luận để ghi điểm nha!'],
     ['Hello mọi người ơi!', 300, `Lượt ${s.nextGame} sắp bắt đầu rồi.`, 300, 'Ai trả lời đúng nhanh nhất được nhiều điểm nhất đó!'],
     ['Mọi người chuẩn bị nha!', 300, `Lượt này có ${s.cfg.questions} câu, mỗi câu ${s.cfg.roundSec} giây.`, 300, 'Hết lượt sẽ vinh danh ba bạn cao điểm nhất!'],
