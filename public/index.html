@@ -3394,7 +3394,27 @@ function connect() {
     }
   };
 }
-connect();
+// Trang /gallery: ?g=<khoá màn> dựng lại một ảnh chụp trạng thái đã ghi (gallery_rec.js), đứng yên, không nối WebSocket, không phát tiếng.
+const GALLERY = qs.get('g');
+async function galleryInit() {
+  muted = true;
+  const J = await (await fetch('gallery.json')).json();
+  const shot = J.shots.find((x) => x.key === GALLERY);
+  if (!shot) { document.body.innerHTML = '<p style="padding:40px;font:24px sans-serif">Không có màn ' + esc(GALLERY) + '</p>'; return; }
+  const m = shot.state; Date.now = () => m.now; clockSkew = 0; // đồng hồ đứng ở đúng lúc chụp
+  if ('topic' in m) $('brandSub').textContent = m.topic ? `Chủ đề: ${m.topic}` : 'Từ điển & học tiếng Trung';
+  state = m; render(); if (m.feed) renderFeed(m.feed);
+  $('conn').textContent = '';
+  if (qs.get('boost')) { // màn VỀ ĐÍCH: chạy lớp phủ rồi dừng ở giây 2,3 (đã trượt chữ, đã hiện dòng phụ)
+    boostFx(null, { title: 'VỀ ĐÍCH', sub: 'Câu cuối · máy bay dẫn đầu sẽ <em class="two">về đích</em>' }); clearTimeout(boostFx.t);
+    setTimeout(() => $('boost').getAnimations({ subtree: true }).forEach((a) => { try { a.currentTime = 2300; a.pause(); } catch {} }), 300);
+    return;
+  }
+  // hiệu ứng vào xong thì dừng ở khung cuối; hiệu ứng lặp thì dừng ở giữa chu kỳ
+  setTimeout(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { try { a.currentTime = 1200; } catch {} } a.pause(); }), 3200);
+  document.querySelectorAll('#podiumScr .a b').forEach((b) => { if (b.dataset.n) b.textContent = b.dataset.n; });
+}
+if (GALLERY) galleryInit(); else connect();
 
 
 </script>

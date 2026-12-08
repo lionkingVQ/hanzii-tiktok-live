@@ -2752,7 +2752,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(require('./sim').GIFTS.map(([name, diamonds]) => ({ name, diamonds }))));
   }
-  const file = url.pathname === '/' ? 'index.html' : ['/control', '/control.html'].includes(url.pathname) ? 'control.html' : url.pathname.slice(1);
+  const file = url.pathname === '/' ? 'index.html' : ['/control', '/control.html'].includes(url.pathname) ? 'control.html' : ['/gallery', '/gallery/'].includes(url.pathname) ? 'gallery.html' : url.pathname.slice(1);
   const PUB = path.join(__dirname, 'public');
   let full;
   try { full = path.join(PUB, path.normalize(decodeURIComponent(file))); } catch { return res.writeHead(400).end(); }

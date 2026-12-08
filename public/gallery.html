@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery các màn · Hanzii Live</title>
+<link rel="stylesheet" href="fonts/nunito.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f9; color: #2c416d; font-family: 'Nunito', sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #e3ecf6; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header span { color: #6b7694; font-size: 14px; }
+  .tabs { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button { font: 700 14px 'Nunito', sans-serif; border: 1px solid #c7d6ea; background: #fff; color: #2c416d; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .tabs button.on { background: #2c416d; color: #fff; border-color: #2c416d; }
+  main { padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, 290px); gap: 24px; justify-content: center; }
+  figure { margin: 0; }
+  .ph { width: 270px; height: 480px; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(44, 65, 109, .18); background: #fff; position: relative; }
+  .ph iframe { width: 540px; height: 960px; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+  .ph a { position: absolute; inset: 0; }
+  figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; }
+  figcaption small { display: block; color: #6b7694; font-weight: 400; }
+  .big { position: fixed; inset: 0; background: rgba(22, 35, 63, .88); z-index: 20; display: none; align-items: center; justify-content: center; }
+  .big.on { display: flex; }
+  .big iframe { width: 540px; height: 960px; border: 0; border-radius: 16px; background: #fff; transform-origin: center; }
+  .empty { padding: 60px; text-align: center; color: #6b7694; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gallery các màn</h1>
+  <span id="info"></span>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="grid"></main>
+<div class="big" id="big"><iframe id="bigf"></iframe></div>
+<script>
+// Ảnh chụp trạng thái ghi bằng gallery_rec.js (node gallery_rec.js khi server đang chạy --sim). Mỗi ô là index.html ở chế độ ?g=<khoá>.
+const EXTRA = [{ key: 'word|question|cuoi', label: 'Đố Nhanh · màn VỀ ĐÍCH', segId: 'word', extra: '&boost=1' }];
+let all = [], seg = 'all';
+const grid = document.getElementById('grid'), big = document.getElementById('big'), bigf = document.getElementById('bigf');
+function fit() { const s = Math.min(1, (innerHeight - 24) / 960, (innerWidth - 24) / 540); bigf.style.transform = `scale(${s})`; bigf.style.margin = `${(960 * s - 960) / 2}px ${(540 * s - 540) / 2}px`; }
+addEventListener('resize', fit);
+big.onclick = () => { big.classList.remove('on'); bigf.src = 'about:blank'; };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') big.onclick(); });
+function draw() {
+  grid.innerHTML = '';
+  const list = all.filter((x) => seg === 'all' || x.segId === seg);
+  if (!list.length) grid.innerHTML = '<div class="empty">Chưa có ảnh chụp. Chạy server với --sim rồi <code>node gallery_rec.js</code>.</div>';
+  for (const x of list) {
+    const url = `/?g=${encodeURIComponent(x.key)}${x.extra || ''}`;
+    const f = document.createElement('figure');
+    f.innerHTML = `<div class="ph"><iframe loading="lazy" src="${url}"></iframe><a href="${url}" title="Xem cỡ thật"></a></div><figcaption>${x.label}<small>${x.key}</small></figcaption>`;
+    f.querySelector('a').onclick = (e) => { e.preventDefault(); bigf.src = url; big.classList.add('on'); fit(); };
+    grid.appendChild(f);
+  }
+}
+fetch('gallery.json').then((r) => r.json()).then((J) => {
+  all = [...J.shots, ...EXTRA.filter((e) => J.shots.some((s) => s.key === e.key))].sort((a, b) => 0);
+  const segs = [...new Map(J.shots.map((s) => [s.segId, s.seg])).entries()];
+  document.getElementById('info').textContent = `${all.length} màn · ghi ngày ${J.made} · bấm vào ô để xem cỡ thật, Esc để đóng`;
+  const tabs = document.getElementById('tabs');
+  for (const [id, name] of [['all', 'Tất cả'], ...segs]) { const b = document.createElement('button'); b.textContent = name; b.className = id === 'all' ? 'on' : ''; b.onclick = () => { seg = id; [...tabs.children].forEach((c) => c.classList.toggle('on', c === b)); draw(); }; tabs.appendChild(b); }
+  draw();
+}).catch(() => { grid.innerHTML = '<div class="empty">Chưa có public/gallery.json. Chạy server với --sim rồi <code>node gallery_rec.js</code>.</div>'; });
+</script>
+</body>
+</html>

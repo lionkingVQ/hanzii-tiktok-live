@@ -1093,3 +1093,6 @@ html[data-theme="light"] #boost .bs .two { background: none; color: #fff; paddin
 
 /* logo Hanzii thật (đầu gấu trên cuốn sách, lấy từ hanzii-web-client) thay cho mặt gấu đơn */
 html[data-theme="light"] .site img.ic { border-radius: 0; width: 68px; height: 68px; object-fit: contain; }
+
+/* tên dài ở hạng 2 / 3 (hai dòng) không đè lên hàng điểm */
+html #stage #podiumScr .pstep.s2 .pbase .nm.long, html #stage #podiumScr .pstep.s3 .pbase .nm.long { font-size: 24px; line-height: 1.05; margin-top: 6px; margin-bottom: 4px; }
