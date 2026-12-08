@@ -19,7 +19,8 @@
     "live": "./go_live.sh studio",
     "control": "open http://localhost:8788/control",
     "build:qr": "node build_qr.js",
-    "binh-luan": "node binh-luan.js"
+    "binh-luan": "node binh-luan.js",
+    "check:tuc": "node check_zh_tuc.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
