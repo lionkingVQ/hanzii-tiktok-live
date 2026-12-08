@@ -2704,7 +2704,11 @@ function command(m) {
 // Chạy sau cổng chung (gateway.js): cổng chuyển tiếp qua loopback nên phải tin địa chỉ khách mà cổng báo lại (kèm mã bí mật chỉ cổng và các tiến trình con biết)
 const GW_TOKEN = process.env.GATEWAY_TOKEN || null;
 const clientAddr = (req) => (GW_TOKEN && req.headers['x-gw-token'] === GW_TOKEN ? String(req.headers['x-gw-client'] || '') : req.socket.remoteAddress);
-const isLocal = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(clientAddr(req));
+// Tunnel / reverse proxy chạy cùng máy (cloudflared, ngrok, nginx) làm mọi request đến từ 127.0.0.1: có header chuyển tiếp thì KHÔNG coi là máy local,
+// bắt buộc dùng CONTROL_KEY. Cổng chung (gateway.js) đã gửi x-gw-token nên không bị ảnh hưởng.
+const PROXY_HEADERS = ['x-forwarded-for', 'x-forwarded-host', 'x-real-ip', 'forwarded', 'cf-connecting-ip', 'cf-ray', 'x-forwarded-proto'];
+const viaProxy = (req) => !(GW_TOKEN && req.headers['x-gw-token'] === GW_TOKEN) && PROXY_HEADERS.some((h) => req.headers[h] != null);
+const isLocal = (req) => !viaProxy(req) && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(clientAddr(req));
 const allowed = (req, key) => isLocal(req) || (CONTROL_KEY && key === CONTROL_KEY);
 
 const server = http.createServer((req, res) => {
@@ -2712,9 +2716,11 @@ const server = http.createServer((req, res) => {
   // API cũ (go_live.sh, curl): /chat {name,text|gift,diamonds,count}, /outro?next=…, /resume
   if (req.method === 'POST' && ['/chat', '/outro', '/resume', '/cmd'].includes(url.pathname)) {
     if (!allowed(req, url.searchParams.get('key'))) return res.writeHead(403).end('forbidden');
-    let body = '';
-    req.on('data', (c) => (body += c));
+    let body = '', tooBig = false;
+    req.on('data', (c) => { if ((body += c).length > 64 * 1024) { tooBig = true; req.destroy(); } }); // lệnh điều khiển chỉ vài trăm byte
+    req.on('close', () => { if (tooBig && !res.writableEnded) res.writeHead(413).end('too large'); });
     req.on('end', () => {
+      if (tooBig) return;
       try {
         if (url.pathname === '/outro') command({ cmd: 'outro', next: url.searchParams.get('next') || undefined });
         else if (url.pathname === '/resume') command({ cmd: 'resumeLive' });
@@ -2723,7 +2729,10 @@ const server = http.createServer((req, res) => {
           const { name = 'Bạn', text, gift, diamonds = 1, count = 1 } = JSON.parse(body);
           command(gift ? { cmd: 'gift', name, gift, diamonds, count } : { cmd: 'chat', name, text });
         }
-      } catch {}
+      } catch (e) {
+        console.warn(`${url.pathname}: lệnh không hợp lệ (${e.message})`);
+        return res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('bad request');
+      }
       res.end('ok');
     });
     return;
@@ -2744,12 +2753,19 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify(require('./sim').GIFTS.map(([name, diamonds]) => ({ name, diamonds }))));
   }
   const file = url.pathname === '/' ? 'index.html' : ['/control', '/control.html'].includes(url.pathname) ? 'control.html' : url.pathname.slice(1);
-  const full = path.join(__dirname, 'public', path.normalize(file));
-  if (!full.startsWith(path.join(__dirname, 'public'))) return res.writeHead(403).end();
+  const PUB = path.join(__dirname, 'public');
+  let full;
+  try { full = path.join(PUB, path.normalize(decodeURIComponent(file))); } catch { return res.writeHead(400).end(); }
+  if (full !== PUB && !full.startsWith(PUB + path.sep)) return res.writeHead(403).end(); // có dấu / cuối: public-xyz không lọt
   fs.readFile(full, (err, data) => {
     if (err) return res.writeHead(404).end();
-    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' }[path.extname(full)];
-    res.writeHead(200, { 'Content-Type': `${type || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-store' });
+    const ext = path.extname(full).toLowerCase();
+    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+      '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+      '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' }[ext];
+    const isText = ['.html', '.js', '.css', '.json', '.svg'].includes(ext);
+    // chữ (html/js/css) luôn lấy mới để sửa là thấy ngay; ảnh, font, âm thanh cho trình duyệt giữ 1 giờ (màn live mở lại mỗi khi đổi cảnh)
+    res.writeHead(200, { 'Content-Type': type ? (isText ? `${type}; charset=utf-8` : type) : 'application/octet-stream', 'Cache-Control': isText ? 'no-store' : 'public, max-age=3600' });
     res.end(data);
   });
 });
