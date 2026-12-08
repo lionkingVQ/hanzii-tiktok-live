@@ -1073,3 +1073,5 @@ html[data-theme="light"] #stage.fire #feed .it.ok .pt { background: var(--hz-ok)
 html[data-theme="light"] #stage.fire #feed .it.bad { background: var(--hz-err-bg); }
 html[data-theme="light"] #stage.fire .panel h3 { justify-content: flex-start; text-align: left; }
 html[data-theme="light"] #stage.fire .panel h3 small { margin-left: auto; }
+html[data-theme="light"] #stage.race.fire #strip .sp b { background: #fff; color: var(--hz-navy-900); text-shadow: none; }
+html[data-theme="light"] #stage.race.fire #strip .sp.lead b { background: var(--hz-brand); color: #fff; }
