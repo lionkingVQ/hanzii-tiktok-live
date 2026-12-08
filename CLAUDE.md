@@ -50,7 +50,9 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 
 ## Giữ từ bản Migii
 
-- Bot (`bots.js`) mặc định 6, không gắn nhãn trên màn, không lên vinh danh / bảng vàng. Tắt: `--bots 0`. Thêm khung mới thì thêm cách chơi cho bot.
+- Bot (`bots.js`) mặc định 6, không gắn nhãn trên màn, không vào bảng vàng ngày. Tắt: `--bots 0`. Thêm khung mới thì thêm cách chơi cho bot.
+  Bản Hanzii (người dùng chốt 08/12/2026): bot thắng lượt thì **vẫn lên bục vinh danh** (`endGame`), vì bục bỏ qua bot đang dẫn bảng điểm làm người xem nghi ngờ;
+  bot trả lời chậm hơn bản Migii (trắc nghiệm từ ~55% thời gian câu, gõ đúng từ ~60%) để người thật kịp giành điểm.
 - Chữ bình luận hiện lên màn đi qua `dict.che` (che từ tục tiếng Anh / tiếng Việt). Chưa có danh sách từ tục tiếng Trung.
 - Thống kê `stats.js`, nhật ký bình luận `binh-luan.js` (ngoài git), giao diện kênh `skin.js` / `skins/` dùng như bản Migii.
 

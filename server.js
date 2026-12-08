@@ -2171,16 +2171,18 @@ function reveal() {
 function endGame() {
   if (phase === 'teach') round = null;
   if (phase === 'question') prev = { w: round.word.w, m: round.word.m, n: round.winners.length };
-  const list = ranked(game.players).filter((p) => !p.bot); // bot 🤖 không lên bục vinh danh
+  // Bot thắng thì vẫn lên bục (người dùng chốt 08/12/2026): người xem vừa thấy bot dẫn bảng điểm, bục bỏ qua thì trông như gian lận.
+  // Bot vẫn không vào bảng vàng ngày, không được "nhanh nhất" (first chỉ đếm người thật).
+  const list = ranked(game.players);
   const top = list.slice(0, 3).map(pub);
   const fastest = list.filter((p) => p.first).sort((a, b) => b.first - a.first)[0];
-  if (list[0]?.score > 0) dayPlayer(list[0]).wins++;
+  if (list[0]?.score > 0 && !list[0].bot) dayPlayer(list[0]).wins++;
   podium = {
     no: game.no,
     top,
     fastest: fastest ? { name: fastest.name, avatar: fastest.avatar, first: fastest.first } : null,
     gifters: [...game.gifters.values()].sort((a, b) => b.diamonds - a.diamonds).slice(0, 8),
-    // lượt đúng tính cả bot: người xem vừa thấy các lượt đúng đó trên màn, ghi 0 thì vô lý (bot vẫn không lên bục)
+    // lượt đúng tính cả bot: người xem vừa thấy các lượt đúng đó trên màn, ghi 0 thì vô lý
     stats: { questions: game.qNo, players: game.chain ? [...game.chain.players.values()].filter((m) => !m.bot).length : game.players.size, correct: [...game.players.values()].reduce((a, p) => a + (p.correct || 0), 0) },
     last: prev,
     seg: segPub(game.seg),

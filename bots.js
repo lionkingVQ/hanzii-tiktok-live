@@ -1,7 +1,7 @@
 // Người chơi ảo (bot) cho live thật: lấp chỗ trống lúc mới mở live, khi còn ít người xem, để khung nào cũng chạy được
 // (Thế chữ cần đủ 2 người mỗi đội mới bắt đầu; ô chữ cần có người giải hàng mới mở được từ khoá…).
 // Chơi như người thật: lúc đúng lúc sai, có độ trễ, đôi khi gõ sai rồi sửa. Tên không gắn nhãn trên màn live, NHƯNG
-// (server.js lo phần này): không lên bục vinh danh / bảng vàng, không được khen "nhanh nhất", không chiếm thứ hạng điểm
+// (server.js lo phần này): không vào bảng vàng ngày (thắng lượt thì VẪN lên bục vinh danh, 08/12/2026), không được khen "nhanh nhất", không chiếm thứ hạng điểm
 // của người thật, không làm MVP và không lập kỷ lục Thế chữ. Màn điều khiển đánh dấu 🤖 để người dẫn phân biệt.
 // Số bot mỗi câu do server.js tính (botCtx): càng nhiều người thật bình luận thì càng ít bot.
 // Khung "ai đúng trước thì ăn" (ô chữ, Thế chữ): khi có người thật thì bot trả lời muộn và ít hơn để nhường.
@@ -57,7 +57,8 @@ exports.create = ({ onChat, isLive = () => true }) => {
       if (Math.random() < 0.25) continue; // không phải bot nào cũng trả lời mọi câu
       const k = Math.random() < 0.6 ? r.answerIdx : pick([0, 1, 2, 3].filter((i) => i !== r.answerIdx));
       const label = letters ? (Math.random() < 0.7 ? 'ABCD' : 'abcd')[k] : String(k + 1);
-      at(r, u, Math.random() < 0.4 ? rand(0.3, 0.6) * sec : rand(0.35 * sec, sec - 1.5), label);
+      // 08/12/2026: chậm hơn để người thật kịp giành điểm nhanh (trước 40% bot trả lời ngay 30–60% thời gian câu)
+      at(r, u, Math.random() < 0.2 ? rand(0.45, 0.65) * sec : rand(0.55 * sec, Math.max(0.6 * sec, sec - 1.5)), label);
     }
   }
 
@@ -152,8 +153,8 @@ exports.create = ({ onChat, isLive = () => true }) => {
     for (const u of users) {
       if (Math.random() < 0.25) continue;
       if (Math.random() < 0.5) {
-        if (Math.random() < 0.2) at(r, u, g + rand(0.2, 0.45) * sec, miss());
-        at(r, u, g + rand(0.4 * sec, sec - 1.5), w);
+        if (Math.random() < 0.2) at(r, u, g + rand(0.3, 0.5) * sec, miss());
+        at(r, u, g + rand(0.6 * sec, Math.max(0.65 * sec, sec - 1.5)), w); // 08/12/2026: gõ đúng muộn hơn (trước từ 40% thời gian câu)
       } else at(r, u, g + rand(0.2 * sec, sec - 1.5), Math.random() < 0.6 ? zhDecoy(r, pick(bank())) : miss());
     }
   }
