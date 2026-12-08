@@ -282,7 +282,7 @@ html[data-theme="light"] .livedot { top: 163px; right: 80px; padding: 6px 12px; 
 html[data-theme="light"] .livedot.live { background: #cd3535; color: #fff; }
 
 /* khung game (trừ Giờ học): câu hỏi sát đầu khoảng trống, hai bảng sát đáy (kết thúc y 1516, trên vùng 1536) */
-html[data-theme="light"] .wrap:not(.room) { height: 1516px; padding-top: 236px; }
+html[data-theme="light"] .wrap:not(.room) { height: 1516px; padding-top: 264px; } /* 264: chừa ~38px giữa thanh Hanzii và thẻ câu hỏi (trước 236 làm hai khối dính nhau); đáp án bù lại ở .timer / .opts */
 html[data-theme="light"] .wrap:not(.room) .bb { flex: 1 0 auto; justify-content: flex-start; background: transparent; margin-top: 0; padding: 28px 40px; }
 /* 08/12/2026: câu hỏi và đáp án nằm sát đầu thẻ (không căn giữa): người xem bật bàn phím điện thoại để gõ thì nửa dưới màn bị che */
 html[data-theme="light"] .wrap:not(.room) .prev, html[data-theme="light"] .wrap:not(.room) .pill, html[data-theme="light"] .wrap:not(.room) .footer { display: none; }
@@ -291,12 +291,12 @@ html[data-theme="light"] .panels, html[data-theme="light"] #fillx { flex: none; 
 /* câu hỏi */
 html[data-theme="light"] .q { font-weight: 600; color: #1f1f1f; line-height: 1.08; }
 html[data-theme="light"] .sub { margin-top: 10px; font-size: 40px; font-weight: 500; color: #2c416d; }
-html[data-theme="light"] .timer { margin-top: 24px; }
+html[data-theme="light"] .timer { margin-top: 18px; }
 html[data-theme="light"] .bar { height: 18px; }
 html[data-theme="light"] .secs { font-size: 40px; font-weight: 500; color: #1f1f1f; }
 
 /* đáp án A–D: viên trắng, chữ cái trong ô tròn xám xanh */
-html[data-theme="light"] .opts { margin-top: 62px; gap: 16px; }
+html[data-theme="light"] .opts { margin-top: 44px; gap: 16px; }
 html[data-theme="light"] .opt { background: #fff; box-shadow: 2px 2px 10px rgba(82, 123, 190, .2); border-radius: 78px; min-height: 112px; padding: 12px 24px 12px 14px; gap: 16px; }
 html[data-theme="light"] .opt .n { width: 76px; height: 76px; border-radius: 38px; background: #e3ecf6; color: #595959; font-size: 32px; font-weight: 600; }
 html[data-theme="light"] .opt .t { font-size: 32px; line-height: 43.7px; font-weight: 500; color: #1f1f1f; }
@@ -878,3 +878,39 @@ html[data-theme="light"] #stage.fire .wrap.hunt .hchips { color: #ffe1c4; }
 html[data-theme="light"] #stage.fire .wrap.hunt .bb { background: transparent; box-shadow: none; animation: none; }
 html[data-theme="light"] #stage.fire .wrap.hunt .panel { padding: 0 30px 10px; }
 html[data-theme="light"] #stage.fire .wrap.hunt .panel h3 { margin: 0 -30px 4px; padding: 10px 30px 8px; }
+
+/* ===== Hai bảng "Bảng điểm" / "Câu trả lời" theo phong cách Hanzii (09/12/2026) =====
+   Thẻ trắng bo tròn, đầu bảng có số đếm dạng viên, hạng bằng huy hiệu tròn (1 đỏ thương hiệu · 2 navy · 3 xanh phụ),
+   hàng đúng nền emerald nhạt, hàng sai nền valencia nhạt, điểm là viên đặc. Chỉ áp ngoài màn lửa (#stage.fire có bộ màu tối riêng ở trên). */
+html[data-theme="light"] #stage:not(.fire) .panel { background: #fff; border-radius: 44px; padding: 24px 26px; box-shadow: 0 6px 24px rgba(44, 65, 109, .14); }
+html[data-theme="light"] #stage:not(.fire) .panel h3 { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; gap: 12px; }
+html[data-theme="light"] #stage:not(.fire) .panel h3 span { flex: 1; }
+html[data-theme="light"] #stage:not(.fire) .panel h3 small { padding: 3px 14px; border-radius: 999px; background: #e3ecf6; color: #2c416d; font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) #board .row { height: 52px; gap: 12px; padding: 0 12px 0 6px; border-radius: 26px; font-size: 28px; font-weight: 600; color: #1f1f1f; }
+html[data-theme="light"] #stage:not(.fire) #board .row .rk { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #f2f2f2; color: #595959; font-size: 22px; font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) #board .row .pt { color: #2c416d; font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(1) { background: #e3ecf6; color: #1f1f1f; font-size: 28px; font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(1) .rk { background: #ba2127; color: #fff; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(2) { color: #1f1f1f; font-size: 28px; font-weight: 700; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(2) .rk { background: #2c416d; color: #fff; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(3) { color: #1f1f1f; font-weight: 700; }
+html[data-theme="light"] #stage:not(.fire) #board .row:nth-child(3) .rk { background: #82beea; color: #212e4a; }
+html[data-theme="light"] #stage:not(.fire) #board .row[style] { padding-left: 12px; color: #6e6e6e !important; font-weight: 500; }
+html[data-theme="light"] #stage:not(.fire) .feed .it { height: 46px; gap: 10px; padding: 0 8px 0 12px; border-radius: 23px; font-size: 26px; font-weight: 600; color: #8c8c8c; }
+html[data-theme="light"] #stage:not(.fire) .feed .it .nm { color: #595959; font-weight: 700; max-width: 52%; }
+html[data-theme="light"] #stage:not(.fire) .feed .it .tx { color: #8c8c8c; font-weight: 500; }
+html[data-theme="light"] #stage:not(.fire) .feed .it .pt { flex: none; padding: 0 12px; border-radius: 999px; background: #e3ecf6; color: #2c416d; font-size: 22px; line-height: 32px; font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.ok { background: #edfcf5; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.ok .nm, html[data-theme="light"] #stage:not(.fire) .feed .it.ok .tx { color: #0c7054; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.ok .tx { font-weight: 800; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.ok .pt { background: #0f8c66; color: #fff; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.bad { background: #fdf3f3; }
+html[data-theme="light"] #stage:not(.fire) .feed .it.bad .nm, html[data-theme="light"] #stage:not(.fire) .feed .it.bad .tx { color: #cd3535; }
+/* khi đua máy bay hai ô nhỏ lại: hàng thấp hơn, huy hiệu nhỏ hơn */
+html[data-theme="light"] #stage.race:not(.fire) .panel { border-radius: 36px; padding: 14px 16px; }
+html[data-theme="light"] #stage.race:not(.fire) .panel h3 { margin-bottom: 6px; }
+html[data-theme="light"] #stage.race:not(.fire) #board .row { height: 36px; gap: 8px; padding: 0 8px 0 4px; border-radius: 19px; font-size: 22px; }
+html[data-theme="light"] #stage.race:not(.fire) #board .row .rk { width: 28px; height: 28px; font-size: 16px; }
+html[data-theme="light"] #stage.race:not(.fire) #feed .it:nth-child(n+6) { display: none; } /* 5 dòng vừa ô cao 262px */
+html[data-theme="light"] #stage.race:not(.fire) .feed .it { height: 34px; padding: 0 6px 0 8px; border-radius: 18px; font-size: 20px; }
+html[data-theme="light"] #stage.race:not(.fire) .feed .it .pt { font-size: 16px; line-height: 24px; padding: 0 8px; }
