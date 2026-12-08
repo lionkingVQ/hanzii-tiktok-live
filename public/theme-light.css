@@ -1077,3 +1077,9 @@ html[data-theme="light"] #stage.race #strip { border-radius: 36px; }
 #coupon .cp-tx span b { color: #BA2127; }
 #coupon .cp-tx em { font-style: normal; font-size: 58px; font-weight: 900; letter-spacing: 4px; color: #BA2127; }
 @keyframes cpBob { 0%, 100% { transform: translateX(-50%) rotate(-1deg); } 50% { transform: translateX(-50%) translateY(-8px) rotate(1deg); } }
+/* Dòng quảng cáo định kỳ trong ô Câu trả lời (server PROMO, index.html renderFeed f.promo, 08/12/2026): nền đỏ nhạt, chữ xuống dòng cho đọc đủ link */
+html[data-theme="light"] #stage .feed .it.promo { height: auto; min-height: 46px; padding: 6px 12px; border-radius: 18px; background: #fdecec; box-shadow: inset 0 0 0 2px #BA2127;
+  display: block; white-space: normal; line-height: 1.2; font-size: 24px; }
+html[data-theme="light"] #stage .feed .it.promo .nm { color: #BA2127; font-weight: 900; max-width: none; margin-right: 8px; }
+html[data-theme="light"] #stage .feed .it.promo .tx { color: #2C416D; font-weight: 800; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+html[data-theme="light"] #stage .feed .it.promo.new { animation: badShake .5s ease-in-out; }

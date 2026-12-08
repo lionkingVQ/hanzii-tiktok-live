@@ -1090,12 +1090,12 @@ function dashFx(screen) {
   dashFx.t2 = setTimeout(() => st.classList.remove('fly'), 3400);
 }
 
-// Mã giảm giá (#coupon, 08/12/2026): đặt ngay dưới khối thấp nhất đang hiện (hai bảng điểm, hoặc thẻ app ở màn nghỉ) để không đè lên gì.
-// Bảng điểm dài ngắn theo số người nên đo lại mỗi nửa giây. Không dùng :has() (OBS bản cũ chưa hiểu).
+// Mã giảm giá (#coupon, 08/12/2026): chỉ hiện ở màn chờ giữa hai lượt, ngay dưới thẻ app (đo lại mỗi nửa giây).
+// Không dùng :has() (OBS bản cũ chưa hiểu).
 function placeCoupon() {
   const cp = $('coupon'), st = $('stage'), sr = st.getBoundingClientRect(), k = sr.width / 1080 || 1;
   const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
-  const anchor = [document.querySelector('#breakScr.on .appcard'), document.querySelector('.wrap .panels')].find(vis);
+  const anchor = [document.querySelector('#breakScr.on .appcard')].find(vis); // chỉ màn chờ giữa hai lượt: lúc chơi vé mã vướng (người dùng chốt 08/12/2026)
   const hide = !anchor || st.classList.contains('racefull') || st.classList.contains('endsky');
   cp.style.display = hide ? 'none' : '';
   if (!hide) cp.style.top = Math.round((anchor.getBoundingClientRect().bottom - sr.top) / k + 24) + 'px';
@@ -1472,8 +1472,9 @@ function renderSide(s) {
 
 function renderFeed(feed) {
   const fresh = feed.length - seenFeed;
-  $('feed').innerHTML = feed.slice(-9).reverse().map((f, i) =>
-    `<div class="it ${f.ok ? 'ok' : f.choice ? 'bad' : ''} ${f.engage ? 'eg' : ''} ${i < fresh ? 'new' : ''}">` +
+  $('feed').innerHTML = feed.slice(-9).reverse().map((f, i) => f.promo
+    ? `<div class="it promo ${i < fresh ? 'new' : ''}"><span class="nm">${esc(f.name)}</span><span class="tx">${esc(f.text)}</span></div>` // dòng quảng cáo định kỳ (server PROMO)
+    : `<div class="it ${f.ok ? 'ok' : f.choice ? 'bad' : ''} ${f.engage ? 'eg' : ''} ${i < fresh ? 'new' : ''}">` +
     `<span class="nm">${esc(f.name)}</span><span class="tx ${f.ok ? 'ko' : ''}">${f.ok ? (f.words ? esc(f.words) : '✓') : f.choice ? '✗' : esc(f.text)}</span>` +
     ((f.ok || f.engage) && f.pts ? `<span class="pt">+${f.pts}</span>` : '') + '</div>').join(''); // Thế chữ: thế được từ chưa có điểm (chỉ người thắng ván +10)
   if (fresh > 0 && feed.slice(-fresh).some((f) => f.choice && !f.ok) && Date.now() - lastBuzz > 700) { lastBuzz = Date.now(); beep(196, .14, .06, 'sawtooth'); }

@@ -677,6 +677,17 @@ function logFeed(item) {
   if (controlFeed.length > 200) controlFeed.splice(0, controlFeed.length - 200);
 }
 
+// Dòng quảng cáo định kỳ trong ô Câu trả lời (người dùng chốt 08/12/2026): cứ --promo-sec giây (mặc định 90, 0 = tắt) chèn một dòng
+// của "Hanzii" vào feed khi đang hỏi / công bố. Màn live vẽ dòng có promo riêng (chữ xuống dòng, nền đỏ nhạt). Chỉ trên màn game, không gửi vào chat TikTok.
+const PROMO = { sec: Math.max(0, Number(arg('promo-sec', 90)) || 0), text: String(arg('promo-text', 'Giảm giá 50% app Hanzii: https://link.eup.ai/v/wEL8NgR')), last: Date.now() };
+setInterval(() => {
+  if (!PROMO.sec || !round || !['question', 'reveal'].includes(phase) || Date.now() - PROMO.last < PROMO.sec * 1000) return;
+  PROMO.last = Date.now();
+  round.feed.push({ name: 'Hanzii', text: PROMO.text, promo: true });
+  if (round.feed.length > 40) round.feed.splice(0, round.feed.length - 40);
+  broadcast({ type: 'feed', feed: round.feed.slice(-12) });
+}, 1000);
+
 const realSeen = new Map(); // uid người thật -> số thứ tự câu gần nhất họ bình luận (để bớt bot)
 function onChat(user, text) {
   if (!text) return;
