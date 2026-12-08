@@ -85,11 +85,6 @@ html[data-theme="light"] .slot { background: var(--hz-surface); color: var(--hz-
 html[data-theme="light"] .slot.empty { background: var(--hz-surface); box-shadow: none; }
 html[data-theme="light"] .slot.cho { background: var(--hz-surface); color: var(--hz-navy-900); box-shadow: inset 0 0 0 4px var(--hz-navy-500); }
 html[data-theme="light"] .slots.reveal .slot { background: var(--hz-surface); color: var(--hz-ink); box-shadow: none; }
-html[data-theme="light"] .tile { background: var(--hz-surface); color: var(--hz-ink); box-shadow: none; font-family: 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', sans-serif; }
-html[data-theme="light"] .tile .no { background: var(--hz-navy-500); color: var(--hz-ink); box-shadow: none; }
-html[data-theme="light"] .tile .hk { color: var(--hz-navy-900); }
-html[data-theme="light"] .tile.first { box-shadow: inset 0 0 0 6px var(--hz-navy-500); }
-html[data-theme="light"] .tiles.rev .tile { background: var(--hz-surface); color: var(--hz-ink); box-shadow: none; }
 
 /* ---------- Lớp học (Giờ học): thẻ trắng thay bảng đen ---------- */
 html[data-theme="light"] .wrap.room .bb { background: #fff; border: 0; box-shadow: none; border-radius: 84px; padding: 34px 40px 36px; }
@@ -181,8 +176,8 @@ html[data-theme="light"] .slot { width: 130px; height: 150px; font-size: 90px; b
 html[data-theme="light"] .slots { gap: 20px; margin-top: 30px; }
 html[data-theme="light"] .slots.many { gap: 14px; } html[data-theme="light"] .slots.many .slot { width: 104px; height: 128px; font-size: 72px; border-radius: 34px; }
 html[data-theme="light"] .slots.xmany { gap: 8px; } html[data-theme="light"] .slots.xmany .slot { width: 66px; height: 96px; font-size: 52px; border-radius: 24px; }
-html[data-theme="light"] .tile { border-radius: 40px; }
-html[data-theme="light"] .tiles.many { gap: 12px; } html[data-theme="light"] .tiles.many .tile { width: 96px; height: 116px; font-size: 66px; border-radius: 32px; }
+
+html[data-theme="light"] .tiles.many { gap: 12px; } 
 
 /* ---------- So găng 2 đội: thẻ trắng, chữ tối, gọn để không đè câu ETS (y 1536+) ---------- */
 html[data-theme="light"] .tug { height: 60px; box-shadow: none; }
@@ -272,7 +267,7 @@ html[data-theme="light"] #stage, html[data-theme="light"] #stage[data-seg], html
 html[data-theme="light"] #stage[data-seg] .scr, html[data-theme="light"] #outro {
   background: linear-gradient(180deg, var(--bg-a, rgba(82, 123, 190, .16)) 20.5%, var(--bg-b, rgba(82, 123, 190, 0)) 104.2%), #fff; }
 /* chữ đề bài (đen) đỏ dần theo cùng nhịp. Chữ teal (dòng "nghĩa là gì?", tên game) không đổi dần: teal → đỏ đi qua màu xám đục */
-html[data-theme="light"] #stage #q, html[data-theme="light"] #stage #q .rqq { color: var(--ink, var(--hz-ink)); }
+html[data-theme="light"] #stage #q { color: var(--ink, var(--hz-ink)); }
 
 /* thanh tên app + chip LIVE */
 html[data-theme="light"] .site { padding: 0 12px; gap: 16px; }
@@ -286,7 +281,7 @@ html[data-theme="light"] .wrap:not(.room) { height: 1516px; padding-top: 264px; 
 html[data-theme="light"] .wrap:not(.room) .bb { flex: 1 0 auto; justify-content: flex-start; background: transparent; margin-top: 0; padding: 28px 40px; }
 /* 08/12/2026: câu hỏi và đáp án nằm sát đầu thẻ (không căn giữa): người xem bật bàn phím điện thoại để gõ thì nửa dưới màn bị che */
 html[data-theme="light"] .wrap:not(.room) .prev, html[data-theme="light"] .wrap:not(.room) .pill, html[data-theme="light"] .wrap:not(.room) .footer { display: none; }
-html[data-theme="light"] .panels, html[data-theme="light"] #fillx { flex: none; }
+html[data-theme="light"] .panels { flex: none; }
 
 /* câu hỏi */
 html[data-theme="light"] .q { font-weight: 600; color: var(--hz-ink); line-height: 1.08; }
@@ -307,8 +302,8 @@ html[data-theme="light"] .howto b { color: var(--hz-ink); font-weight: 600; }
 
 /* bảng điểm / câu trả lời */
 html[data-theme="light"] .panels { margin-top: 16px; gap: 16px; }
-html[data-theme="light"] .panel, html[data-theme="light"] #fillx { border: 0; border-radius: 50px; padding: 26px 30px; box-shadow: 2px 2px 20px rgba(44, 65, 109, .2); }
-html[data-theme="light"] #fillx { font-weight: 500; }
+html[data-theme="light"] .panel { border: 0; border-radius: 50px; padding: 26px 30px; box-shadow: 2px 2px 20px rgba(44, 65, 109, .2); }
+
 html[data-theme="light"] .panel h3 { align-items: center; gap: 12px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hz-navy-900);
   font-size: 30px; font-weight: 800; color: var(--hz-navy-900); }
 html[data-theme="light"] .panel h3 small { display: flex; align-items: center; gap: 4px; font-size: 24px; font-weight: 600; color: var(--hz-ink-4); }
@@ -341,8 +336,7 @@ html[data-theme="light"] #moment { left: auto; right: 0; top: 246px; max-width: 
 html[data-theme="light"] #feed .it:nth-child(n+7) { display: none; }
 /* Đọc nhanh: bố cục mới còn chỗ → hai bảng cao 350px (bản cũ 280px làm cắt nửa hàng); 4 hàng điểm, 5 câu trả lời.
    Đo với bài dài nhất trong kho (doc-nhanh-800 #66: 292 ký tự) vẫn nằm trên dòng ETS */
-html[data-theme="light"] .wrap.readq .panel { height: 350px; }
-html[data-theme="light"] .wrap.readq #board .row:nth-child(n+5), html[data-theme="light"] .wrap.readq #feed .it:nth-child(n+6) { display: none; }
+
 /* dòng chờ "Chưa có ai — trả lời đi nào!" (có style màu riêng) không tô như hạng 1 */
 html[data-theme="light"] #board .row[style] { font-size: 28px; font-weight: 500; }
 
@@ -440,9 +434,7 @@ html[data-theme="light"] #breakScr.urgent .count-sub { color: var(--hz-err); fon
 @keyframes flyIn { from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.82) rotate(var(--fr, 0deg)); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
 /* luôn tắt hiệu ứng hiện màn cũ (tin): nếu chỉ tắt lúc có .fly thì khi gỡ .fly màn chờ / vinh danh chạy lại tin, mờ đi một nhịp */
 #stage .scr.on { animation: none; }
-#stage.fly :is(.wrap .pill, .wrap #q, .wrap .sub, .wrap .timer, .wrap .opt, .wrap .howto, .wrap .panel, .wrap .footer, .wrap .prev, #huntbox, #crossbox, .wrap .slots, .wrap .tiles,
-  #teamBox, #rank, #room, #teacher, .scr.on > *, .bhero > *, #outro.on > *) {
-  animation: flyIn .8s cubic-bezier(.16, 1, .3, 1) calc(var(--fly0, 1.45s) + var(--fd, 0) * 70ms) backwards; } /* --fly0: bộ giao diện có chuyển cảnh riêng thì đặt lại (skins/) */
+ /* --fly0: bộ giao diện có chuyển cảnh riêng thì đặt lại (skins/) */
 #stage.fly .bhero { animation: none; }
 /* từ trên xuống */
 #stage.fly :is(.wrap .prev, .wrap .pill, .wrap #q, .scr.on > .tag, .scr.on > h1, #outro.on > h1) { --fy: -520px; }
@@ -452,10 +444,10 @@ html[data-theme="light"] #breakScr.urgent .count-sub { color: var(--hz-err); fon
 /* từ phải */
 #stage.fly :is(.wrap .timer, .wrap .opt:nth-child(even), .wrap .panel:last-child, .bhero > .bcd, .scr.on > .rules, .scr.on > .teamwin, #outro.on > :nth-child(odd):not(h1)) { --fx: 1100px; --fr: 6deg; }
 /* từ dưới lên */
-#stage.fly :is(.wrap .howto, .wrap .footer, #huntbox, #crossbox, .wrap .slots, .wrap .tiles, #teamBox, #rank, #room, #teacher, .scr.on > .podium, .scr.on > .appcard, .scr.on > .soon, .scr.on > .lineup) { --fy: 900px; }
+
 /* thứ tự ghép: trên trước, dưới sau */
 #stage.fly :is(.wrap .sub, .wrap .timer, .bhero > *) { --fd: 2; }
-#stage.fly :is(.wrap .opt:nth-child(-n+2), #huntbox, #crossbox, .wrap .slots, .wrap .tiles, .scr.on > .podium, .scr.on > .gold) { --fd: 3; }
+
 #stage.fly :is(.wrap .opt:nth-child(n+3), .scr.on > .rules, .scr.on > .awards, .scr.on > .teamwin) { --fd: 4; }
 #stage.fly :is(.wrap .howto, .scr.on > .appcard) { --fd: 5; }
 #stage.fly :is(.wrap .panel, #teamBox, #rank, #room, .scr.on > .soon) { --fd: 6; }
@@ -612,27 +604,13 @@ html[data-theme="light"] #stage.fire .bb { background: rgba(22, 35, 63, .72); bo
 @keyframes fireRing { from { box-shadow: 0 0 0 5px rgba(186, 33, 39, .6), 0 0 46px rgba(186, 33, 39, .55); } to { box-shadow: 0 0 0 5px rgba(130, 190, 234, .95), 0 0 90px rgba(186, 33, 39, .95); } }
 html[data-theme="light"] #stage.fire .pill { background: linear-gradient(90deg, #ba2127, #ba2127); color: #fff; }
 html[data-theme="light"] #stage.fire .q, html[data-theme="light"] #stage.fire .wrap .q.ko { color: #fff !important; text-shadow: 0 4px 0 rgba(22, 35, 63, .6), 0 0 30px rgba(186, 33, 39, .7); }
-html[data-theme="light"] #stage.fire .cl { background: linear-gradient(180deg, #82beea 0%, #ba2127 46%, #ba2127 100%); color: #fff; text-shadow: 0 5px 0 rgba(22, 35, 63, .55); box-shadow: 0 9px 0 #1b2b4d, 0 0 34px rgba(186, 33, 39, .85); }
-html[data-theme="light"] #stage.fire .cl.lock { background: linear-gradient(180deg, #16233f, #0f1a30); color: #bcd4ea; box-shadow: 0 9px 0 #000, inset 0 0 0 5px #ba2127; text-shadow: none; }
-html[data-theme="light"] #stage.fire .cl .lk { background: #ba2127; box-shadow: 0 0 20px rgba(186, 33, 39, .9); }
-html[data-theme="light"] #stage.fire .cl.swap { background: linear-gradient(180deg, #ffffff 0%, #82beea 50%, #ba2127 100%); color: #1b2b4d; text-shadow: none; }
-html[data-theme="light"] #stage.fire .cl.swap::before { color: #fff; }
-html[data-theme="light"] #stage.fire .cl.swap::after { border-color: #ffffff; }
-html[data-theme="light"] #stage.fire .holder { box-shadow: 0 6px 0 rgba(0, 0, 0, .3), 0 0 0 5px #ba2127, 0 0 34px rgba(186, 33, 39, .9); }
-html[data-theme="light"] #stage.fire .holder b { color: #ba2127; }
-html[data-theme="light"] #stage.fire .holder .av { background-color: #ba2127; }
-html[data-theme="light"] #stage.fire .holder.none { background: transparent; box-shadow: none; color: #e3ecf6; }
-html[data-theme="light"] #stage.fire .holder.none b { color: #fff; }
+
 html[data-theme="light"] #stage.fire .bar { background: rgba(255, 255, 255, .2); }
 html[data-theme="light"] #stage.fire .bar i { background: linear-gradient(90deg, #cfe6f7, #ba2127 55%, #ba2127); box-shadow: 0 0 22px rgba(186, 33, 39, .95); }
 html[data-theme="light"] #stage.fire .secs, html[data-theme="light"] #stage.fire .secs.hot { color: #cfe6f7; }
-html[data-theme="light"] #stage.fire .cchip { border-color: #ba2127; background: #f4f5f9; color: #2c416d; }
-html[data-theme="light"] #stage.fire .cchip.start { background: #cfe6f7; border-color: #cfe6f7; }
-html[data-theme="light"] #stage.fire .cchip.cur { background: #ba2127; color: #fff; box-shadow: 0 0 0 4px #cfe6f7; }
-html[data-theme="light"] #stage.fire .clog .ok { color: #cfe6f7; } html[data-theme="light"] #stage.fire .clog .bad { color: #bcd4ea; }
+
 html[data-theme="light"] #stage.fire .howto { color: #e3ecf6; } html[data-theme="light"] #stage.fire .howto b { color: #fff; }
-html[data-theme="light"] #stage.fire .cgift { color: #2c416d; } html[data-theme="light"] #stage.fire .cgift span { background: #f4f5f9; box-shadow: 0 0 0 2px #ba2127; }
-html[data-theme="light"] #stage.fire .cgift b { color: #ba2127; }
+
 html[data-theme="light"] #stage.fire .panel { box-shadow: 0 0 0 4px rgba(186, 33, 39, .8), 0 0 40px rgba(186, 33, 39, .55); }
 html[data-theme="light"] #stage.fire .panel h3, html[data-theme="light"] #stage.fire .rk, html[data-theme="light"] #stage.fire .row:nth-child(n) .rk, html[data-theme="light"] #stage.fire .pt { color: #ba2127; }
 
@@ -758,19 +736,17 @@ html[data-theme="light"] #stage.race .footer { display: none; }
 html[data-theme="light"] #stage.fire .wrap .sub { color: #cfe6f7; }
 html[data-theme="light"] #stage.fire .wrap .sub b, html[data-theme="light"] #stage.fire .wrap .sub .ko { color: #fff; }
 html[data-theme="light"] #stage.fire .howto b[style*="--green"] { color: #cfe6f7 !important; } /* "Đáp án: …" tô xanh lá bằng style riêng */
-html[data-theme="light"] #stage.fire .se-rules, html[data-theme="light"] #stage.fire .opts.se, html[data-theme="light"] #stage.fire .se-ex h4 { color: #e3ecf6; }
-html[data-theme="light"] #stage.fire .se-rules b, html[data-theme="light"] #stage.fire .opts.se b { color: #fff; }
-html[data-theme="light"] #stage.fire .q.se .fix { color: #cfe6f7; }
-html[data-theme="light"] #stage.fire #q .rqq { color: #fff; }                       /* Đọc nhanh: câu hỏi dưới văn bản */
-html[data-theme="light"] #stage.fire .q.clue small { color: #cfe6f7; }              /* Giải ô chữ: "Hàng 3 · 10 chữ cái" */
-html[data-theme="light"] #stage.fire .ckey { color: #e3ecf6; }
-html[data-theme="light"] #stage.fire .ckey b { color: #fff; } html[data-theme="light"] #stage.fire .ckey .mask { color: #82beea; }
-html[data-theme="light"] #stage.fire .errold { color: #bcd4ea; opacity: 1; }        /* Săn lỗi: từ sai gạch ngang / từ đúng */
-html[data-theme="light"] #stage.fire .fillans { color: #cfe6f7; border-bottom-color: #82beea; }
-html[data-theme="light"] #stage.fire .hchips { color: #e3ecf6; }                    /* Săn từ: "Chưa ai tìm thấy từ nào…" */
-html[data-theme="light"] #stage.fire .irt .ih { color: #cfe6f7; }                   /* Chia động từ: tiêu đề cột V1 – V2 – V3 */
-html[data-theme="light"] #stage.fire .irt .ih i { color: #cfe6f7; }
-html[data-theme="light"] #stage.fire .q.irrq b { color: #cfe6f7; }                 /* Tìm bất quy tắc: chữ "bất quy tắc" trong đề */
+
+                       /* Đọc nhanh: câu hỏi dưới văn bản */
+              /* Giải ô chữ: "Hàng 3 · 10 chữ cái" */
+
+ 
+        /* Săn lỗi: từ sai gạch ngang / từ đúng */
+
+                    /* Săn từ: "Chưa ai tìm thấy từ nào…" */
+                   /* Chia động từ: tiêu đề cột V1 – V2 – V3 */
+
+                 /* Tìm bất quy tắc: chữ "bất quy tắc" trong đề */
 
 /* ---------- Về đích: bỏ màu xanh (20/11/2026 người dùng: "hạn chế màu xanh, không kết hợp được với màu đỏ") ----------
    Trong #stage.fire mọi màu xanh ngọc / xanh lá / xanh dương của khung chơi đổi sang tông lửa:
@@ -784,22 +760,15 @@ html[data-theme="light"] #stage.fire .opt .bar2 { background: rgba(186, 33, 39, 
 html[data-theme="light"] #stage.fire .opts.rev .opt.right { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; }
 html[data-theme="light"] #stage.fire .opts.rev .opt.right .n { background: #ba2127; color: #fff; }
 html[data-theme="light"] #stage.fire .opts.rev .opt.right .bar2 { background: rgba(255, 255, 255, .35); }
-html[data-theme="light"] #stage.fire .opts.irr .opt.right .fm { color: #1b2b4d; }
+
 /* ô chữ (Đoán emoji, khung gõ từ), thẻ chữ Ghép chữ */
 html[data-theme="light"] #stage.fire .slot, html[data-theme="light"] #stage.fire .slot.empty { background: #e3ecf6; color: #2c416d; box-shadow: none; }
 html[data-theme="light"] #stage.fire .slot.cho { background: #f4f5f9; color: #ba2127; box-shadow: inset 0 0 0 4px #ba2127; }
 html[data-theme="light"] #stage.fire .slots.reveal .slot { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; box-shadow: 0 8px 0 #1b2b4d; }
-html[data-theme="light"] #stage.fire .tile { background: #f4f5f9; color: #2c416d; }
-html[data-theme="light"] #stage.fire .tile.first { box-shadow: inset 0 0 0 6px #ba2127; }
-html[data-theme="light"] #stage.fire .tile .hk { color: #cfe6f7; }
-html[data-theme="light"] #stage.fire .tiles.rev .tile { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; box-shadow: 0 8px 0 #1b2b4d; }
+
 html[data-theme="light"] #stage.fire .howto .rom { color: #cfe6f7; }
 /* Chia động từ: bảng V1 – V2 – V3 */
-html[data-theme="light"] #stage.fire .irt .ic { background: #e3ecf6; color: #2c416d; }
-html[data-theme="light"] #stage.fire .irt .qq .ic { background: #f4f5f9; color: #1b2b4d; box-shadow: inset 0 0 0 3px #ba2127; }
-html[data-theme="light"] #stage.fire .irt .qq .ic.gap { background: #f4f5f9; box-shadow: inset 0 0 0 4px #82beea, 0 0 24px rgba(130, 190, 234, .6); }
-html[data-theme="light"] #stage.fire .irt .lt { background: #e3ecf6; color: #ba2127; }
-html[data-theme="light"] #stage.fire .irt.rev .qq .ic.gap { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; box-shadow: none; }
+
 /* Nghe – nghĩa (ô chữ hiện dần), Nghe – chép (ô chữ cả câu) */
 html[data-theme="light"] #stage.fire .lb { background: #e3ecf6; color: #2c416d; }
 html[data-theme="light"] #stage.fire .lb.on { background: #f4f5f9; box-shadow: inset 0 0 0 4px #ba2127; }
@@ -807,26 +776,19 @@ html[data-theme="light"] #stage.fire .lb.done { background: linear-gradient(180d
 html[data-theme="light"] #stage.fire .dl { background: #e3ecf6; color: #2c416d; }
 html[data-theme="light"] #stage.fire .dl.on { background: #82beea; color: #1b2b4d; }
 /* Săn từ: ô lưới, chip từ, màu từ đã tìm (bỏ xanh bạc hà / xanh dương / xanh lá), từ chưa ai tìm lúc công bố */
-html[data-theme="light"] #stage.fire .hc { background: #f4f5f9; color: #1b2b4d; }
-html[data-theme="light"] #stage.fire .hchip { background: #f4f5f9; color: #1b2b4d; }
+
 /* từ đã tìm trên nền lửa: 8 màu vàng / cam / đỏ đậm nhạt xen kẽ cho khác hẳn ô kem chưa tìm (26/11/2026: bảng 16×16, bản màu nhạt cũ lẫn vào nền ô) */
-html[data-theme="light"] #stage.fire :is(.hc, .hchip).f0 { background: #82beea; color: #1b2b4d; } html[data-theme="light"] #stage.fire :is(.hc, .hchip).f1 { background: #ba2127; color: #fff; }
-html[data-theme="light"] #stage.fire :is(.hc, .hchip).f2 { background: #ba2127; color: #1b2b4d; } html[data-theme="light"] #stage.fire :is(.hc, .hchip).f3 { background: #1b2b4d; color: #cfe6f7; }
-html[data-theme="light"] #stage.fire :is(.hc, .hchip).f4 { background: #82beea; color: #1b2b4d; } html[data-theme="light"] #stage.fire :is(.hc, .hchip).f5 { background: #ba2127; color: #fff; }
-html[data-theme="light"] #stage.fire :is(.hc, .hchip).f6 { background: #cfe6f7; color: #1b2b4d; } html[data-theme="light"] #stage.fire :is(.hc, .hchip).f7 { background: #ba2127; color: #fff; }
+
 /* Start or End: chip ví dụ đáp án */
-html[data-theme="light"] #stage.fire .se-ex .chip { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; }
+
 /* Hái từ: huy hiệu chữ cái, ô đã hái, chữ gợi ý */
-html[data-theme="light"] #stage.fire .frt .fk { background: #ba2127; color: #fff; }
-html[data-theme="light"] #stage.fire .frt .ft.hint .fe, html[data-theme="light"] #stage.fire .frt .ft.pk .fe { color: #ba2127; }
-html[data-theme="light"] #stage.fire .frt .ft.pk { background: #cfe6f7; }
+
 /* Giải ô chữ: ô đã giải, hàng đang hỏi */
-html[data-theme="light"] #stage.fire .cc.ok { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; }
-html[data-theme="light"] #stage.fire .crow2.act .cc, html[data-theme="light"] #stage.fire .crow2.act .cc.key { box-shadow: inset 0 0 0 4px #82beea; }
+
 /* Đọc nhanh, Điền từ, Săn lỗi, Nghe – chép: tiêu đề văn bản và thẻ lời giải bên dưới */
-html[data-theme="light"] #stage.fire .rdoc .rdh { color: #ba2127; }
-html[data-theme="light"] #stage.fire #fillx .why b, html[data-theme="light"] #stage.fire #fillx b { color: #ba2127; }
-html[data-theme="light"] #stage.fire #fillx .tip { color: var(--hz-brand); }
+
+
+
 /* hiệu ứng cộng điểm, thẻ huy chương, thông báo, thẻ cảm ơn quà */
 html[data-theme="light"] #stage.fire .ptfly { color: #ba2127; }
 html[data-theme="light"] #stage.fire .hit { background: linear-gradient(180deg, #cfe6f7 0%, #82beea 100%); color: #1b2b4d; }
@@ -839,18 +801,12 @@ html[data-theme="light"] #stage.fire .livedot.sim { background: #f4f5f9; color: 
 
 /* ---------- Săn từ (luật 26/11/2026): bố cục bảng 16×16 + nền mây trôi ----------
    Bảng cao 941px nên khung chơi dùng hết vùng an toàn y 236–1600 (dòng ETS đã ẩn): thanh giờ, bảng, thanh mana, dải từ vừa tìm, dòng luật, hai bảng 3 hàng. */
-html[data-theme="light"] .wrap.hunt:not(.room) { height: 1600px; }
-html[data-theme="light"] .wrap.hunt:not(.room) .bb { flex: none; padding: 0; justify-content: flex-start; }
-html[data-theme="light"] .wrap.hunt .timer { margin-top: 0; }
-html[data-theme="light"] .wrap.hunt .howto { margin-top: 2px; font-size: 26px; line-height: 34px; white-space: nowrap; }
-html[data-theme="light"] .wrap.hunt :is(.slots, .tiles, .opts, #crossbox, #lessonbox) { display: none; } /* khối của khung khác: ẩn hẳn kẻo lề của chúng đẩy bảng điểm xuống quá y 1600 */
+
+ /* khối của khung khác: ẩn hẳn kẻo lề của chúng đẩy bảng điểm xuống quá y 1600 */
 /* thẻ "vươn lên dẫn đầu" vốn nằm ở y 246 sẽ che thanh giờ và hàng đầu của bảng chữ → đưa lên ngang thanh tên kênh */
 html[data-theme="light"] #stage[data-seg="hunt"] #moment { top: 154px; }
-html[data-theme="light"] .wrap.hunt .panels { margin-top: 4px; }
-html[data-theme="light"] .wrap.hunt .panel { height: 214px; padding: 12px 30px; }
-html[data-theme="light"] .wrap.hunt .panel h3 { margin-bottom: 6px; padding-bottom: 6px; }
-html[data-theme="light"] .wrap.hunt .row { height: 46px; }
-html[data-theme="light"] .wrap.hunt #board .row:nth-child(n+4), html[data-theme="light"] .wrap.hunt #feed .it:nth-child(n+4) { display: none; } /* đúng 3 hàng, không để hàng thứ tư ló nửa chừng */
+
+ /* đúng 3 hàng, không để hàng thứ tư ló nửa chừng */
 /* Nền mây (người dùng 26/11/2026: dùng nền của bản video TikTok): chỉ hiện trong lúc chơi Săn từ, lượt về đích nhường nền lửa. Mây chỉ đổi transform;
    khung khác thì dừng hẳn animation. Biên độ ±75–120px: nhỏ hơn thì ở màn thu nhỏ gần như không thấy trôi (đã thử ở bản video). */
 #hsky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .6s; background: var(--hz-surface) url(img/nen/troi-pastel.png) center / cover no-repeat; }
@@ -862,23 +818,11 @@ html[data-theme="light"] .wrap.hunt #board .row:nth-child(n+4), html[data-theme=
 @keyframes hskyY { from { transform: translateY(calc(var(--dy) * -1)) scale(1); } to { transform: translateY(var(--dy)) scale(1.03); } }
 /* trên nền mây: ô chữ và hai bảng hơi trong để thấy mây trôi phía sau, chữ vẫn đậm */
 /* (:where để không thắng màu của từ đã tìm .f0–.f7 và ô gợi ý) */
-:where(#stage.hsky) .hc:not(.f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .hh, .boom) { background: rgba(255, 255, 255, .86); }
-:where(#stage.hsky) .hc.nw:not(.f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .hh) { background: rgba(227, 236, 246, .92); }
+
 html[data-theme="light"] #stage.hsky .panel { background: rgba(255, 255, 255, .9); }
 /* về đích (nền lửa): ô gợi ý và ô mới rơi theo tông cam */
-html[data-theme="light"] #stage.fire .hc.nw { background: #ffe9c2; }
-html[data-theme="light"] #stage.fire .hmana em { color: #ffe07a; }
-html[data-theme="light"] #stage.fire .hbolt .glow polyline { stroke: #ffb347; }
-html[data-theme="light"] #stage.fire .hray { --ray: #ffd34d; --rayglow: rgba(255, 150, 40, .9); }
-html[data-theme="light"] #stage.fire .hmana.gain .mt i { box-shadow: 0 0 22px 4px rgba(255, 190, 60, .95); }
-html[data-theme="light"] #stage.fire .hmana .mt { background: rgba(255, 255, 255, .2); }
-html[data-theme="light"] #stage.fire .hmana .mt i { background: linear-gradient(90deg, #ffe07a, #ff8a1f 55%, #ff3d17); box-shadow: 0 0 16px rgba(255, 150, 40, .9); }
-html[data-theme="light"] #stage.fire .hmana .mk { background: #fff3e0; color: #7a0d05; box-shadow: inset 0 0 0 2px #ff8a1f; }
-html[data-theme="light"] #stage.fire .hmana .mk.on { background: #e2260c; color: #fff; box-shadow: 0 0 0 3px #ffd34d, 0 0 18px rgba(255, 110, 20, .9); }
-html[data-theme="light"] #stage.fire .wrap.hunt .hchips { color: #ffe1c4; }
-html[data-theme="light"] #stage.fire .wrap.hunt .bb { background: transparent; box-shadow: none; animation: none; }
-html[data-theme="light"] #stage.fire .wrap.hunt .panel { padding: 0 30px 10px; }
-html[data-theme="light"] #stage.fire .wrap.hunt .panel h3 { margin: 0 -30px 4px; padding: 10px 30px 8px; }
+
+
 
 /* ===== Hai bảng "Bảng điểm" / "Câu trả lời" theo phong cách Hanzii (09/12/2026) =====
    Thẻ trắng bo tròn, đầu bảng có số đếm dạng viên, hạng bằng huy hiệu tròn (1 đỏ thương hiệu · 2 navy · 3 xanh phụ),
@@ -915,7 +859,6 @@ html[data-theme="light"] #stage.race:not(.fire) #board .row .rk { width: 28px; h
 html[data-theme="light"] #stage.race:not(.fire) #feed .it:nth-child(n+6) { display: none; } /* 5 dòng vừa ô cao 262px */
 html[data-theme="light"] #stage.race:not(.fire) .feed .it { height: 34px; padding: 0 6px 0 8px; border-radius: 18px; font-size: 20px; }
 html[data-theme="light"] #stage.race:not(.fire) .feed .it .pt { font-size: 16px; line-height: 24px; padding: 0 8px; }
-
 
 /* ===== Dải đua ngang (09/12/2026) =====
    Lúc đang hỏi: thẻ câu hỏi co về đúng cỡ nội dung, dải đua chiếm khoảng trống giữa thẻ và hai bảng, đội hình dọc (#planes) ẩn.

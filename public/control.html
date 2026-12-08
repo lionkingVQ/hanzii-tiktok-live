@@ -284,22 +284,14 @@ function render() {
     $('meta').textContent = 'Giảng xong nhóm này sẽ kiểm tra từng từ (gọi tên học sinh)';
   } else if (s.answer && s.answer.mode === 'mcq') {
     const a = s.answer;
-    $('mean').innerHTML = a.readQ ? esc(a.readQ) : a.fillS ? esc(a.fillS) : `<span class="ko">${esc(a.w)}</span> <small style="color:var(--muted);font-size:16px">${a.r ? `/${esc(a.r)}/` : ''}${a.listen ? ' · 🎧 câu nghe' : ''}</small>`;
+    $('mean').innerHTML = `<span class="ko">${esc(a.w)}</span> <small style="color:var(--muted);font-size:16px">${a.r ? `/${esc(a.r)}/` : ''}${a.listen ? ' · 🎧 câu nghe' : ''}</small>`;
     $('ans').innerHTML = `Đáp án: ${a.wq ? 'ABCD'[a.answerIdx] : 'số ' + (a.answerIdx + 1)}<small>${esc(a.options[a.answerIdx])}</small>`;
     $('meta').textContent = (a.called ? `🙋 Gọi: ${a.called.name}${a.called.bot ? ' 🤖' : ''}${a.called.result ? ` → ${a.called.result === 'right' ? 'đúng' : a.called.result === 'wrong' ? 'sai' : 'không trả lời'}` : ''} · ` : '') + a.options.map((o, i) => `${i + 1}. ${o} (${a.votes[i]})`).join(' · ') + ` · ${a.answered} người đã chọn`;
   } else if (s.answer) {
     const A = s.answer;
-    $('mean').textContent = A.mode === 'dictate' ? A.dictS : A.mode === 'errhunt' ? A.errS : A.mode === 'cross' ? (A.cross.stage === 'key' ? `🔑 Vòng từ khoá (${A.cross.key.length} chữ cái)` : `Hàng ${A.cross.idx + 1}/${A.cross.n}`) : A.m;
-    $('ans').innerHTML = A.mode === 'dictate' ? 'Nghe – chép' : A.mode === 'errhunt' ? `${esc(A.m.replace(' → ', ' - '))}` : A.mode === 'cross' ? esc(A.cross.stage === 'key' ? A.cross.key.toUpperCase() : A.m) : `${esc(A.w)}${A.r ? `<small>/${esc(A.r)}/</small>` : ''}`;
-    $('meta').textContent = A.mode === 'dictate' ? `🎙️ Nghe – chép · ${A.winners} người đã gõ đúng cả câu · cứ 2 giây hiện thêm 1 chữ cái` : A.mode === 'errhunt' ? `🔍 Săn lỗi · ${A.winners} người đã gõ đúng cặp từ sai - từ đúng`
-      : A.mode === 'cross' ? `🔠 Giải ô chữ · đã giải ${A.cross.solved}/${A.cross.n} hàng · ${A.cross.open ? '🔓 đã mở từ khoá (CHỮ HOA)' : '🔒 chưa mở từ khoá'} · từ khoá: ${A.cross.key.toUpperCase()} · ${A.winners} người đúng`
-      : s.answer.mode === 'chain' ? `🔗 Thế chữ · ${{ turn: 'đang chơi', over: 'hết ván' }[s.answer.chain.stage] || ''} · chuỗi ${s.answer.chain.len} từ · người giữ từ: ${s.answer.chain.holder || 'chưa có'} · ${s.answer.chain.players} người đã gõ từ`
-      : s.answer.mode === 'oneletter' ? `✂️ ${s.answer.one.red ? '🔥 VỀ ĐÍCH (điểm ×2) · ' : ''}${s.answer.one.k === 'add' ? 'THÊM' : 'BỚT'} 1 chữ · trên màn: ${s.answer.one.s} · ${s.answer.winners} người đúng`
-      : s.answer.mode === 'haitu' ? `🍎 Hái từ · chủ đề ${s.answer.w} · ${s.answer.winners} người đã hái · gõ thử: ${s.answer.demo}`
-      : s.answer.mode === 'bricky' ? `🧱 Bricky · ${s.answer.winners} người đã điền đủ bảng · gõ thử: ${s.answer.demo}`
-      : s.answer.mode === 'hunt' ? `🔎 Săn từ · ${s.answer.winners} người đã tìm được từ trong lượt này · vài từ đang có trên bảng: ${s.answer.demo}`
-      : s.answer.mode === 'startend' ? `🎯 Start or End · ${s.answer.winners} người đã gõ đủ 5 từ đúng · đáp án mẫu: ${s.answer.demo}`
-      : `${s.answer.course || ''} · ${s.answer.winners} người đúng · gợi ý mức ${s.answer.hint}/2`;
+    $('mean').textContent = A.m;
+    $('ans').innerHTML = `${esc(A.w)}${A.r ? `<small>/${esc(A.r)}/</small>` : ''}`;
+    $('meta').textContent = `${A.course || ''} · ${A.winners} người đúng · gợi ý mức ${A.hint}/2`;
   } else if (ph === 'podium' && s.podium) {
     $('mean').textContent = s.podium.top.length ? `🥇 ${s.podium.top.map((p) => `${p.name} (${p.score})`).join(' · ')}` : 'Lượt này chưa ai ghi điểm';
     $('ans').textContent = '';
