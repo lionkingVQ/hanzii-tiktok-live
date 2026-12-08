@@ -1,0 +1,4 @@
+/* Icon Hanzii: SVG lấy từ hanzii-web-client/src/assets/images/icons; icon một màu theo currentColor, icon nhiều màu giữ màu gốc */
+.hi { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex: none; background: currentColor; -webkit-mask: var(--hi) center / contain no-repeat; mask: var(--hi) center / contain no-repeat; }
+.hi.hcol { background: var(--hi) center / contain no-repeat; -webkit-mask: none; mask: none; }
+.hi.g1 { color: #2c416d; } .hi.g2 { color: #527bbe; } .hi.g3 { color: #82beea; }

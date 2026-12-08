@@ -83,7 +83,8 @@ function check(kind, msg, x) {
     if (!n) return null;
     // "con rùa" = "rùa", "chim sẻ" = "sẻ": bỏ chữ loại từ đầu ở cả bình luận lẫn đáp án
     const bare = (s) => s.replace(/^(con|chim|cai|cái) /, '');
-    for (const m of x.vi || [x.m]) {
+    // gõ nguyên cả dòng nghĩa trên màn ('Truyền hình; tv') cũng đúng, kẻo dòng đó hiện ra như tán gẫu và lộ đáp án cho người khác chép
+    for (const m of [...(x.vi || [x.m]), ...(x.m ? [x.m] : []), ...(x.vi && x.vi.length > 1 ? [x.vi.join(' ')] : [])]) {
       if (viNorm(m) === n || viFlat(m) === f) return 'ok';
       if (bare(viNorm(m)) === bare(n) || bare(viFlat(m)) === bare(f)) return 'ok';
     }

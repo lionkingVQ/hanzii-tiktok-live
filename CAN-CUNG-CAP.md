@@ -20,7 +20,7 @@ Bản này chạy được ở chế độ thử (`npm run demo`). Để lên li
 | # | Cần gì | Không có thì sao |
 |---|---|---|
 | 9 | Duyệt luật MC AI (`ai.js`) và token gateway AI | AI tự tắt |
-| 10 | Danh sách từ / cụm cấm tiếng Trung để che trong ô Câu trả lời (`dict.js` mới có tiếng Anh, tiếng Việt) | Bình luận tục bằng chữ Hán hiện nguyên lên màn |
+| 10 | ~~Danh sách từ / cụm cấm tiếng Trung~~ **Đã có bản đầu** (`zh_tuc.js`, 09/12/2026): chữ Hán, pinyin, viết rời / viết dính, chạy trong `dict.che`; kiểm bằng `npm run check:tuc` (không từ HSK nào bị che oan). Cần đội Hanzii / người bản ngữ duyệt danh sách và thêm dần khi đọc nhật ký bình luận (`npm run binh-luan`) | Đội Hanzii | `zh_tuc.js` |
 | 11 | Quyết định về bot không gắn nhãn (bản Migii bật mặc định 6 bot) | Giữ như Migii; tắt bằng `--bots 0` |
 | 12a | **Soát kho 3 kênh chủ đề**: một số dòng nghĩa / pinyin sai đã bỏ (`data/zh/topic/bo-qua.tsv`), phần còn lại chưa ai soát. Kênh Con vật đã lọc còn 137 từ quen (`con-vat-chon.txt`), chờ duyệt danh sách `data/zh/topic/con-vat/danh-sach.md`. Giấc ngủ, Món ăn chưa lọc (làm sau khi Con vật được duyệt) | Đội Hanzii | `danh-sach.md`, `con-vat-chon.txt`, `them-nghia.tsv` |
 | 12 | Kênh HSK 3–4, 5–6 (cần kho từ các cấp đó) và các khung tiếng Trung khác (ghép câu, đoán bộ thủ, thành ngữ…) | Chỉ có kênh HSK 1–2 |

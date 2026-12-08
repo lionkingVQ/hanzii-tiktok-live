@@ -1,4 +1,4 @@
-// Game live TikTok "Đố từ vựng TOEIC" cho app Migii TOEIC — người xem gõ đáp án vào bình luận.
+// Game live TikTok "Đố từ vựng tiếng Trung" cho app Hanzii — người xem gõ đáp án vào bình luận.
 // (Fork từ tiktok-live-quiz của Jaemy; remote `upstream` trỏ về repo gốc để kéo bản sửa lỗi.)
 //
 //   node server.js --sim                 # chạy thử với khán giả ảo, không cần TikTok
@@ -117,13 +117,13 @@ const CFG = {
   autoNext: true, // tắt = hết vinh danh thì chờ người dẫn bấm "Bắt đầu lượt"
   music: 0.25, // âm lượng nhạc nền 0..1 (0 = tắt)
   voice: true, // giọng đọc câu hỏi / cảm ơn / lời dẫn
-  ai: !arg('no-ai', false), // AI "Ninja Migii" trả lời bình luận (ai.js)
+  ai: !arg('no-ai', false), // AI "Panda Hanzii" trả lời bình luận (ai.js)
   // mcq = trắc nghiệm: hiện từ tiếng Anh (+ đọc), chọn nghĩa 1–4 bằng bình luận; type = nghe + gõ từ tiếng Anh
   mode: arg('mode') === 'type' ? 'type' : 'mcq',
   // người chơi ảo 🤖 mỗi câu (bots.js), chỉ ở live thật. 12/11/2026 người dùng chốt cần bot để mọi khung chạy được lúc mới mở live
   // → mặc định 6 (tự giảm khi đông người thật, tối thiểu 2). Tên không gắn nhãn trên màn live. Tắt: --bots 0 hoặc kéo thanh trên màn điều khiển.
   bots: clamp(arg('bots', 6), 0, 12, 6),
-  // style: quiz = đố liên tục · class = LỚP HỌC: Ninja Migii giảng nhóm từ cùng bài (teach) rồi kiểm tra từng từ, gọi tên học sinh,
+  // style: quiz = đố liên tục · class = LỚP HỌC: Panda giảng nhóm từ cùng bài (teach) rồi kiểm tra từng từ, gọi tên học sinh,
   // người xem bình luận/vào live được xếp chỗ ngồi trong lớp. Bật: --class hoặc đổi trong màn điều khiển (áp dụng từ lượt sau).
   // program = CHƯƠNG TRÌNH XOAY VÒNG (04/11): mỗi lượt một khung khác nhau (giờ học ↔ giải trí), giữa các khung có vinh danh.
   style: arg('class', false) ? 'class' : arg('quiz', false) ? 'quiz' : 'program',
@@ -134,11 +134,11 @@ const CFG = {
 const SEGMENTS = {
   // sec: 15 = giữ nhịp cũ cho Giờ học và 2 khung nghe. 11/11 thời gian mặc định (--round) giảm 15 → 10 cho Word và các khung trắc nghiệm nhanh,
   // người dùng không đổi giờ các khung này.
-  class: { icon: '📖', name: 'Giờ học', kind: 'học', rule: 'Ninja Migii dạy 3 từ mới rồi kiểm tra, gọi tên từng bạn', sec: 15 },
+  class: { icon: '📖', name: 'Giờ học', kind: 'học', rule: 'Panda dạy 3 từ mới rồi kiểm tra, gọi tên từng bạn', sec: 15 },
   quiz: { icon: '⚡', name: 'Đố nhanh', kind: 'giải trí', rule: 'Gõ số 1–4 chọn nghĩa đúng, nhanh nhất +10' },
   scramble: { icon: '🧩', name: 'Ghép chữ', kind: 'giải trí', rule: 'Các chữ cái bị xáo trộn — ghép lại, gõ từ tiếng Anh vào bình luận (sai được gõ lại)' },
   reverse: { icon: '🔁', name: 'Chọn từ tiếng Anh', kind: 'học', rule: 'Nhìn nghĩa tiếng Việt, gõ số 1–4 chọn đúng từ tiếng Anh' },
-  listen: { icon: '🎧', name: 'Luyện tai', kind: 'học', rule: 'Nghe Ninja đọc (không hiện chữ), gõ số 1–4 chọn nghĩa', sec: 15 },
+  listen: { icon: '🎧', name: 'Luyện tai', kind: 'học', rule: 'Nghe Panda đọc (không hiện chữ), gõ số 1–4 chọn nghĩa', sec: 15 },
   team: { icon: '🥊', name: 'So găng 2 đội', kind: 'giải trí', rule: 'Gõ tên đội để vào đội · trả lời đúng & tặng quà kéo điểm cho đội' },
   type: { icon: '✍️', name: 'Nghe & gõ chính tả', kind: 'học', rule: 'Nghe đọc + nhìn nghĩa, gõ từ tiếng Anh — gợi ý chữ cái mở dần', sec: 15 },
   // 4 kênh theo mốc TOEIC (11/11/2026): dưới 450 · 450–650 · 650–800 · 800+. Lệnh chạy từng kênh: npm run demo:duoi450 … (package.json).
@@ -2718,7 +2718,11 @@ function command(m) {
 // Chạy sau cổng chung (gateway.js): cổng chuyển tiếp qua loopback nên phải tin địa chỉ khách mà cổng báo lại (kèm mã bí mật chỉ cổng và các tiến trình con biết)
 const GW_TOKEN = process.env.GATEWAY_TOKEN || null;
 const clientAddr = (req) => (GW_TOKEN && req.headers['x-gw-token'] === GW_TOKEN ? String(req.headers['x-gw-client'] || '') : req.socket.remoteAddress);
-const isLocal = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(clientAddr(req));
+// Tunnel / reverse proxy chạy cùng máy (cloudflared, ngrok, nginx) làm mọi request đến từ 127.0.0.1: có header chuyển tiếp thì KHÔNG coi là máy local,
+// bắt buộc dùng CONTROL_KEY. Cổng chung (gateway.js) đã gửi x-gw-token nên không bị ảnh hưởng.
+const PROXY_HEADERS = ['x-forwarded-for', 'x-forwarded-host', 'x-real-ip', 'forwarded', 'cf-connecting-ip', 'cf-ray', 'x-forwarded-proto'];
+const viaProxy = (req) => !(GW_TOKEN && req.headers['x-gw-token'] === GW_TOKEN) && PROXY_HEADERS.some((h) => req.headers[h] != null);
+const isLocal = (req) => !viaProxy(req) && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(clientAddr(req));
 const allowed = (req, key) => isLocal(req) || (CONTROL_KEY && key === CONTROL_KEY);
 
 const server = http.createServer((req, res) => {
@@ -2726,9 +2730,11 @@ const server = http.createServer((req, res) => {
   // API cũ (go_live.sh, curl): /chat {name,text|gift,diamonds,count}, /outro?next=…, /resume
   if (req.method === 'POST' && ['/chat', '/outro', '/resume', '/cmd'].includes(url.pathname)) {
     if (!allowed(req, url.searchParams.get('key'))) return res.writeHead(403).end('forbidden');
-    let body = '';
-    req.on('data', (c) => (body += c));
+    let body = '', tooBig = false;
+    req.on('data', (c) => { if ((body += c).length > 64 * 1024) { tooBig = true; req.destroy(); } }); // lệnh điều khiển chỉ vài trăm byte
+    req.on('close', () => { if (tooBig && !res.writableEnded) res.writeHead(413).end('too large'); });
     req.on('end', () => {
+      if (tooBig) return;
       try {
         if (url.pathname === '/outro') command({ cmd: 'outro', next: url.searchParams.get('next') || undefined });
         else if (url.pathname === '/resume') command({ cmd: 'resumeLive' });
@@ -2737,7 +2743,10 @@ const server = http.createServer((req, res) => {
           const { name = 'Bạn', text, gift, diamonds = 1, count = 1 } = JSON.parse(body);
           command(gift ? { cmd: 'gift', name, gift, diamonds, count } : { cmd: 'chat', name, text });
         }
-      } catch {}
+      } catch (e) {
+        console.warn(`${url.pathname}: lệnh không hợp lệ (${e.message})`);
+        return res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('bad request');
+      }
       res.end('ok');
     });
     return;
@@ -2757,13 +2766,20 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(require('./sim').GIFTS.map(([name, diamonds]) => ({ name, diamonds }))));
   }
-  const file = url.pathname === '/' ? 'index.html' : ['/control', '/control.html'].includes(url.pathname) ? 'control.html' : url.pathname.slice(1);
-  const full = path.join(__dirname, 'public', path.normalize(file));
-  if (!full.startsWith(path.join(__dirname, 'public'))) return res.writeHead(403).end();
+  const file = url.pathname === '/' ? 'index.html' : ['/control', '/control.html'].includes(url.pathname) ? 'control.html' : ['/gallery', '/gallery/'].includes(url.pathname) ? 'gallery.html' : url.pathname.slice(1);
+  const PUB = path.join(__dirname, 'public');
+  let full;
+  try { full = path.join(PUB, path.normalize(decodeURIComponent(file))); } catch { return res.writeHead(400).end(); }
+  if (full !== PUB && !full.startsWith(PUB + path.sep)) return res.writeHead(403).end(); // có dấu / cuối: public-xyz không lọt
   fs.readFile(full, (err, data) => {
     if (err) return res.writeHead(404).end();
-    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' }[path.extname(full)];
-    res.writeHead(200, { 'Content-Type': `${type || 'application/octet-stream'}; charset=utf-8`, 'Cache-Control': 'no-store' });
+    const ext = path.extname(full).toLowerCase();
+    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+      '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+      '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' }[ext];
+    const isText = ['.html', '.js', '.css', '.json', '.svg'].includes(ext);
+    // chữ (html/js/css) luôn lấy mới để sửa là thấy ngay; ảnh, font, âm thanh cho trình duyệt giữ 1 giờ (màn live mở lại mỗi khi đổi cảnh)
+    res.writeHead(200, { 'Content-Type': type ? (isText ? `${type}; charset=utf-8` : type) : 'application/octet-stream', 'Cache-Control': isText ? 'no-store' : 'public, max-age=3600' });
     res.end(data);
   });
 });
@@ -2935,9 +2951,9 @@ const ai = require('./ai').create({
       summary = round.rev
         ? `đang đố câu ${game.qNo}/${game.total}: nghĩa "${round.word.m}" là từ tiếng Anh nào, người xem gõ số 1–4 (đáp án BÍ MẬT, không được nói từ tiếng Anh đúng hay số đúng)`
         : `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: từ ${round.listen ? '(nghe, giấu chữ)' : `"${round.word.w}"`} nghĩa là gì, người xem gõ số 1–4 chọn trong: ${round.options.map((o, i) => `${i + 1}. ${o}`).join('; ')} (đáp án đúng là BÍ MẬT, không được nói số hay nghĩa đúng)`;
-    else if (phase === 'question') summary = `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: "${round.word.m}" tiếng Anh là gì, người xem gõ từ tiếng Anh (đáp án BÍ MẬT, không được đánh vần hay gợi ý chữ cái)`;
+    else if (phase === 'question') summary = `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: "${round.word.m}" tiếng Trung là gì, người xem gõ chữ Hán hoặc pinyin (đáp án BÍ MẬT, không được đánh vần hay gợi ý chữ cái)`;
     else if (phase === 'reveal') summary = `vừa công bố đáp án: "${round.word.m}" = ${round.word.w} (${round.word.r})`;
-    else if (phase === 'teach') summary = `đang là LỚP HỌC: Ninja Migii đang giảng từ "${game.lesson.words[game.lesson.i].w}" = ${game.lesson.words[game.lesson.i].m} (${game.lesson.words[0].course}, ${game.lesson.words[0].lesson}), lát nữa kiểm tra trắc nghiệm`;
+    else if (phase === 'teach') summary = `đang là LỚP HỌC: Panda đang giảng từ "${game.lesson.words[game.lesson.i].w}" = ${game.lesson.words[game.lesson.i].m} (${game.lesson.words[0].course}, ${game.lesson.words[0].lesson}), lát nữa kiểm tra trắc nghiệm`;
     else if (phase === 'podium') summary = `vừa hết lượt ${podium?.no}, đang vinh danh: ${podium?.top.map((p) => p.name).join(', ') || 'không ai'}`;
     return {
       enabled: CFG.ai && !outro,
@@ -2948,8 +2964,8 @@ const ai = require('./ai').create({
     };
   },
   onReply(r) {
-    console.log(`🥷 → ${r.name}: ${r.reply}`);
-    logFeed({ name: '🥷 Ninja Migii', text: `@${r.name} ${r.reply}`, ai: true });
+    console.log(`🐼 → ${r.name}: ${r.reply}`);
+    logFeed({ name: '🐼 Panda Hanzii', text: `@${r.name} ${r.reply}`, ai: true });
     broadcast({ type: 'ai', ...r });
     sendControl();
   },

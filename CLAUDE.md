@@ -44,7 +44,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Phát âm chữ Hán: `zh_audio.js` (`/api/say?w=<chữ Hán>`). Chưa có `ZH_TALK_ID` thì trả 503 và màn live đọc bằng giọng zh-CN của trình duyệt
   (Chrome thật có giọng Google; trình duyệt nhúng có thể không có giọng nào).
 - Thương hiệu: logo và gấu trúc lấy từ tài liệu "Hanzii — Giới thiệu sản phẩm" (`public/img/hanzii-logo.png`, `panda-*.png`, `appicon.png`).
-  Lời đọc gọi linh vật là "Panda". Chuyển cảnh đổi màn (`dashFx` + `#dash` trong `theme-light.css`): gấu `panda-chao.png` nhảy / lộn bằng CSS, lá tre rơi. Màn "VỀ ĐÍCH" / điểm ×2 (`boostFx`, `#boost`) cũng dùng gấu này thay Ninja đỏ. Bảng màu vẫn là màu Migii (teal), chưa đổi sang màu Hanzii (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`).
+  Lời đọc gọi linh vật là "Panda". Chuyển cảnh đổi màn (`dashFx` + `#dash` trong `theme-light.css`): gấu `panda-chao.png` nhảy / lộn bằng CSS, lá tre rơi. Màn "VỀ ĐÍCH" / điểm ×2 (`boostFx`, `#boost`) cũng dùng gấu này thay Ninja đỏ. Giao diện đã theo design system Hanzii: token ở `public/hanzii-tokens.css` (navy `#2C416D`, đỏ `#BA2127`, xanh phụ `#82BEEA`), ghi đè ở `public/theme-light.css`. Icon lấy từ hanzii-web-client: SVG ở `public/icons/`, CSS `public/hanzii-icons.css` (`.hi` đơn sắc, `.hi.hcol` nhiều màu), và đoạn quét cuối `index.html` đổi mọi emoji trong chữ hiển thị thành icon (emoji chưa ánh xạ bị bỏ). Đua máy bay: dải ngang `#strip`; câu cuối bật `#stage.fire` (nền navy, màn "VỀ ĐÍCH" gradient đỏ + hào quang như popup sale ở web); bục vinh danh / outro dùng máy bay và nền trời (`#stage.endsky`). Chưa làm icon Hanzii cho `control.html`.
   `ninja-*.png` / `ninja-luot.webp` còn lại vẫn là của Migii (chỉ còn trong bộ giao diện `skins/`, kênh Hanzii không bật).
 - Điểm tương tác (`onEngage` trong `server.js`, người dùng chốt 06/12/2026): LIKE / SHARE / FOLLOW của TikTok cộng điểm có trần (`ENGAGE`),
   vào cả điểm ngày và điểm lượt, hiện trong ô Câu trả lời (`f.engage`). Khán giả ảo (`sim.js`) cũng thả tim / chia sẻ / theo dõi.
@@ -56,7 +56,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Bot (`bots.js`) mặc định 6, không gắn nhãn trên màn. Tắt: `--bots 0`. Thêm khung mới thì thêm cách chơi cho bot.
   Bản Hanzii (người dùng chốt 08/12/2026): bot lên **bục vinh danh và bảng vàng ngày** như người thật (bỏ qua bot đang dẫn bảng điểm làm người xem nghi ngờ);
   đổi lại bot chơi kém và chậm: trắc nghiệm ~40% đúng, khung gõ ~30% đúng, ~35% câu bỏ qua, trả lời từ ~55–60% thời gian câu. Bot vẫn không được "nhanh nhất".
-- Chữ bình luận hiện lên màn đi qua `dict.che` (che từ tục tiếng Anh / tiếng Việt). Chưa có danh sách từ tục tiếng Trung.
+- Chữ bình luận hiện lên màn đi qua `dict.che` (che từ tục tiếng Anh / tiếng Việt / tiếng Trung). Tiếng Trung ở `zh_tuc.js`: chữ Hán (bỏ qua dấu cách chen giữa), pinyin viết tắt (`cnm`, `nmsl`), cụm pinyin, viết dính. Không đưa chữ đơn / từ thường trong giáo trình vào danh sách; sửa danh sách xong chạy `npm run check:tuc` (kho HSK không được bị che oan). Token toàn âm tiết pinyin (`die`, `hate`, `shitang`) được coi là pinyin, bỏ qua luật từ cấm tiếng Anh. Chấm điểm vẫn dùng bình luận gốc.
 - Thống kê `stats.js`, nhật ký bình luận `binh-luan.js` (ngoài git), giao diện kênh `skin.js` / `skins/` dùng như bản Migii.
 
 ## Kiểm tra thay đổi
@@ -65,6 +65,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Đổi màn: `curl -s -X POST localhost:8790/cmd -d '{"cmd":"startGame"}'` (`endGame`, `next`). Bình luận chữ Hán gửi bằng Node `fetch`
   (curl của Git Bash trên Windows làm hỏng mã hoá chữ Hán).
 - Câu hỏi và đáp án nằm sát đầu thẻ `.bb` (không căn giữa), kết thúc trước y ~900: người xem điện thoại bật bàn phím để gõ thì nửa dưới bị che (08/12/2026). Đừng đẩy chúng xuống lại.
+- Duyệt mọi màn một lượt: `http://localhost:<cổng>/gallery` (lưới ảnh thu nhỏ, bấm để xem cỡ thật; mỗi ô là `index.html?g=<khoá>` dựng lại state đã ghi, đứng yên, không tiếng). Ảnh chụp state ở `public/gallery.json`; ghi lại bằng `node server.js --sim …` rồi `node gallery_rec.js <cổng>` (~6 phút) sau khi đổi dữ liệu / khung. Màn VỀ ĐÍCH là `?g=word|question|cuoi&boost=1`.
 - Đổi giao diện thì chụp lại mọi khung bị ảnh hưởng ở 540×960; nội dung chính trong y 150–1600 (đổi theo khung 1080×1920).
 
 ## Git
