@@ -290,9 +290,10 @@ html[data-theme="light"] .livedot { top: 163px; right: 80px; padding: 6px 12px; 
 html[data-theme="light"] .livedot.live { background: #d33a49; color: #fff; }
 html[data-theme="light"] #ets { font-weight: 500; }
 
-/* khung game (trừ Giờ học): câu hỏi nằm giữa khoảng trống, hai bảng sát đáy (kết thúc y 1516, trên dòng ETS 1536) */
+/* khung game (trừ Giờ học): câu hỏi sát đầu khoảng trống, hai bảng sát đáy (kết thúc y 1516, trên dòng ETS 1536) */
 html[data-theme="light"] .wrap:not(.room) { height: 1516px; padding-top: 236px; }
-html[data-theme="light"] .wrap:not(.room) .bb { flex: 1 0 auto; justify-content: center; background: transparent; margin-top: 0; padding: 28px 40px; }
+html[data-theme="light"] .wrap:not(.room) .bb { flex: 1 0 auto; justify-content: flex-start; background: transparent; margin-top: 0; padding: 28px 40px; }
+/* 08/12/2026: câu hỏi và đáp án nằm sát đầu thẻ (không căn giữa): người xem bật bàn phím điện thoại để gõ thì nửa dưới màn bị che */
 html[data-theme="light"] .wrap:not(.room) .prev, html[data-theme="light"] .wrap:not(.room) .pill, html[data-theme="light"] .wrap:not(.room) .footer { display: none; }
 html[data-theme="light"] .panels, html[data-theme="light"] #fillx { flex: none; }
 

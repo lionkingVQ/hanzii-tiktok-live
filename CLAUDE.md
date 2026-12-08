@@ -59,6 +59,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - `npm run demo` → `http://localhost:8788/` và `/control`. Thử nhanh một khung: `node server.js --sim --port 8790 --program-order zhpinyin --level mid`.
 - Đổi màn: `curl -s -X POST localhost:8790/cmd -d '{"cmd":"startGame"}'` (`endGame`, `next`). Bình luận chữ Hán gửi bằng Node `fetch`
   (curl của Git Bash trên Windows làm hỏng mã hoá chữ Hán).
+- Câu hỏi và đáp án nằm sát đầu thẻ `.bb` (không căn giữa), kết thúc trước y ~900: người xem điện thoại bật bàn phím để gõ thì nửa dưới bị che (08/12/2026). Đừng đẩy chúng xuống lại.
 - Đổi giao diện thì chụp lại mọi khung bị ảnh hưởng ở 540×960; nội dung chính trong y 150–1600 (đổi theo khung 1080×1920).
 
 ## Git
