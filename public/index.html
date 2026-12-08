@@ -69,8 +69,8 @@
   .appcard .qr img { width: 150px; height: 150px; display: block; }
   .wrap { position: relative; padding: 250px 56px 0; display: flex; flex-direction: column; align-items: center; }
   .bb { width: 100%; display: flex; flex-direction: column; align-items: center; }
-  #lessonbox, #teacher, #room, #rank { display: none; }
-  .wrap.room #rank { display: block; }
+  #rank { display: none; }
+  
   #rank { position: absolute; top: 298px; right: 30px; width: 214px; z-index: 5; background: rgba(8,22,16,.72); border: 2px solid rgba(255,255,255,.22); border-radius: 20px; padding: 10px 14px 8px; }
   #rank h3 { font-size: 21px; font-weight: 900; color: #ffd34d; margin-bottom: 4px; white-space: nowrap; }
   #rank .ri { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; height: 29px; color: #fff; }
@@ -78,70 +78,69 @@
   #rank .ri .nm { flex: 1; min-width: 0; }
   #rank .ri .pt { color: var(--orange2); font-variant-numeric: tabular-nums; }
   #rank .ri .x2 { font-size: 13px; padding: 1px 4px; }
-  .desk .mdl { position: absolute; top: -4px; left: 0; font-size: 34px; z-index: 3; }
+  
 
   /* ===== LỚP HỌC: bảng đen + Panda Hanzii + bàn học sinh ===== */
-  .wrap.room { padding-top: 222px; }
-  .wrap.room .panels, .wrap.room .footer, .wrap.room .prev { display: none; }
-  .wrap.room .bb { position: relative; background: radial-gradient(120% 90% at 30% 20%, #2f6b52, #1d4636 70%); border: 16px solid #8a5a2b;
-    border-radius: 30px; padding: 24px 30px 26px; box-shadow: 0 14px 0 #5e3b1a, inset 0 0 60px rgba(0,0,0,.35); }
-  .wrap.room .bb::after { content: ''; position: absolute; left: 40px; right: 40px; bottom: -16px; height: 14px; background: #a87445; border-radius: 6px; }
-  .wrap.room .pill { margin-top: 0; background: #f4f1e6; color: #1d4636; }
-  .wrap.room .q { color: #fdfbf3; text-shadow: 0 0 2px rgba(255,255,255,.4); }
-  .wrap.room .sub { color: #ffe9a8; }
-  .wrap.room .timer { margin-top: 22px; }
-  .wrap.room .opts { margin-top: 22px; }
-  .wrap.room .opt { min-height: 104px; }
-  .wrap.room .howto { margin-top: 18px; color: #e6efe9; font-size: 32px; }
-  .wrap.room.teach .opts { display: none; }
-  .wrap.room.teach #lessonbox { display: block; }
-  #lessonbox { margin-top: 18px; text-align: center; }
-  #lessonbox .mean { font-size: 68px; font-weight: 900; color: #fff; line-height: 1.1; }
-  #lessonbox .mean::before { content: '= '; color: #ffe9a8; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* câu ví dụ — gọn 2 dòng để lớp học không tràn xuống vùng khung bình luận TikTok */
-  #lessonbox .ex { margin-top: 8px; font-size: 27px; font-weight: 700; color: #e6efe9; line-height: 1.25; }
-  #lessonbox .ex:empty { display: none; }
-  #lessonbox .ex i { display: block; font-style: normal; font-size: 23px; color: #ffe9a8; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wrap.room .q.kw { font-size: 116px; } .wrap.room .q.kw.long { font-size: 92px; } .wrap.room .q.kw.xl { font-size: 70px; }
-  .wrap.room .desk { height: 146px; } .wrap.room .desk .kid { width: 114px; height: 118px; }
-  #lessonbox .done { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #lessonbox .done span { font-size: 28px; font-weight: 800; color: #1d4636; background: #e9f3ec; border-radius: 14px; padding: 6px 16px; }
-  .wrap.room #teacher { display: flex; }
-  #teacher { margin-top: 30px; width: 100%; align-items: center; gap: 22px; }
-  #teacher img { width: 120px; height: 120px; border-radius: 30px; flex: none; box-shadow: 0 8px 0 rgba(0,0,0,.3); background: #fff; object-fit: contain; }
-  #teacher .bubble { position: relative; flex: 1; background: #fff; color: #1f1f1f; border-radius: 30px; padding: 22px 30px; font-size: 38px; font-weight: 900; line-height: 1.2; min-height: 100px; display: flex; align-items: center; gap: 18px; }
-  #teacher .bubble::before { content: ''; position: absolute; left: -22px; top: 40px; border: 14px solid transparent; border-right: 14px solid #fff; border-left: 0; }
-  #teacher .av, .desk .av { border-radius: 50%; background: #42578b center/cover; display: grid; place-items: center; font-weight: 900; color: #fff; }
-  .desk:nth-child(5n+1) .av:not([style]) { background-color: #e0703a; } .desk:nth-child(5n+2) .av:not([style]) { background-color: #3a8fe0; }
-  .desk:nth-child(5n+3) .av:not([style]) { background-color: #b05ad6; } .desk:nth-child(5n+4) .av:not([style]) { background-color: #2fb37a; }
-  .desk:nth-child(5n) .av:not([style]) { background-color: #d6487a; }
-  #teacher .bubble .av { width: 76px; height: 76px; font-size: 36px; flex: none; }
-  #teacher .bubble b { color: var(--orange); }
-  #teacher .bubble.ok { background: var(--green); color: #05301b; } #teacher .bubble.ok::before { border-right-color: var(--green); }
-  #teacher .bubble.bad { background: #ffd9e3; } #teacher .bubble.bad::before { border-right-color: #ffd9e3; }
-  .wrap.room #room { display: grid; }
-  #room { margin-top: 26px; width: 100%; grid-template-columns: repeat(6, 1fr); gap: 14px 14px; }
-  .desk { position: relative; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .desk .tb { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: #b07a46; border-radius: 12px 12px 6px 6px; box-shadow: 0 6px 0 #6e4521; z-index: 2; }
-  .desk .kid { position: absolute; left: 50%; bottom: 30px; width: 124px; height: 128px; transform: translateX(-50%); z-index: 1; transform-origin: 50% 100%; }
-  .desk .nm { position: relative; z-index: 3; flex: none; max-width: 100%; font-size: 20px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.6); padding: 0 6px 12px; text-align: center; }
-  .desk .st { position: absolute; top: 0; right: 0; font-size: 20px; font-weight: 900; color: #ffd34d; z-index: 3; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
-  .desk.empty .kid { opacity: .5; }
-  .desk.called::before { content: '✋'; position: absolute; top: -4px; right: 2px; font-size: 40px; z-index: 4; animation: wave .6s ease-in-out infinite alternate; }
+  
+  
+  
+    
+   
+  
+  
+  
+  
+  
+  
+  
+  
+   
+   
+  
+  
+  
+   
+   
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @keyframes wave { to { transform: rotate(18deg) } }
-  .desk.called .kid { animation: bob 1s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,170,60,.9)); }
-  .desk.right .kid { filter: drop-shadow(0 0 9px rgba(62,224,143,.95)); }
-  .desk.right::after { content: '✓'; position: absolute; top: 2px; left: 4px; font-size: 32px; font-weight: 900; color: var(--green); z-index: 3; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
-  .desk.wrong .kid { filter: grayscale(.7) brightness(.8); }
-  .desk .mdl { position: absolute; top: -6px; left: 0; font-size: 34px; z-index: 3; }
+  
+  
+  
+  
+  
   #hall { display: none; }
-  .wrap.room #hall:not([hidden]) { display: flex; }
+  
   #hall { margin-top: 14px; width: 100%; flex-direction: column; align-items: center; gap: 4px; padding: 12px 18px; border-radius: 20px;
     background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 40px, rgba(255,255,255,.02) 40px 80px), rgba(60,40,20,.55);
     border: 2px dashed rgba(255,211,77,.5); text-align: center; }
-  #hall .hd { font-size: 26px; font-weight: 900; color: #ffd34d; }
+  
   #hall .hn { font-size: 22px; font-weight: 800; color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #hall .hk { font-size: 20px; font-weight: 800; color: #bfbfbf; }
+  
   @keyframes bob { 50% { transform: translateX(-50%) translateY(-10px) } }
 
   .prev {
@@ -199,242 +198,74 @@
   #stage[data-seg="emoji"] #hurry { display: none; }
   /* Đoán quốc kỳ (26/11/2026): ảnh cờ thay chữ câu hỏi (bo góc, viền mảnh để cờ nền trắng như Nhật không lẫn vào thẻ); 4 gợi ý là ô chữ
      không gắn A–D; chưa tới mốc gợi ý thì chỗ đó là một dòng đếm giây. Số đếm lớn 3-2-1 nằm đúng chỗ cờ nên bỏ ở khung này. */
-  #stage .q.flagq { display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 76px; line-height: 1.1; text-shadow: none; }
-  #stage .q.flagq .fl { display: block; width: 460px; height: 345px; object-fit: cover; border-radius: 28px; box-shadow: 0 0 0 3px rgba(31, 31, 31, .14), 0 14px 34px rgba(31, 31, 31, .2); animation: flagIn .5s cubic-bezier(.2, 1.3, .4, 1) both; }
-  #stage .q.flagq.rev .fl { width: 330px; height: 248px; animation: none; }
+
   #stage[data-seg="flag"] .wrap .sub { margin-top: 22px; }
-  #stage .q.flagq .fn { color: #2c416d; font-weight: 800; animation: pop .35s ease-out; }
-  #stage .q.flagq .fn.lg { font-size: 60px; }
-  @keyframes flagIn { 0% { transform: scale(.7) rotate(-4deg); opacity: 0 } 100% { transform: none; opacity: 1 } }
-  #stage[data-seg="flag"] .opts.flago { display: grid; margin-top: 28px; }
-  #stage[data-seg="flag"] .opts.flago.wait { display: block; }
-  #stage .opts.flago .opt { justify-content: center; text-align: center; min-height: 104px; padding: 12px 20px; animation: pop .35s ease-out both; }
-  #stage .opts.flago .opt:nth-child(2) { animation-delay: .06s; } #stage .opts.flago .opt:nth-child(3) { animation-delay: .12s; } #stage .opts.flago .opt:nth-child(4) { animation-delay: .18s; }
-  #stage .opts.flago .opt .t { flex: none; font-size: 40px; font-weight: 700; }
-  #stage .opts.flago .opt .t.sm { font-size: 30px; }
-  #stage .opts.flago .fw { margin: 6px auto 0; width: fit-content; max-width: 100%; padding: 16px 30px; border-radius: 60px; background: #e3ecf6; color: #595959; font-size: 30px; font-weight: 500; text-align: center; }
-  #stage .opts.flago .fw b { color: #2c416d; font-weight: 800; }
+
   #stage[data-seg="flag"] #hurry { display: none; }
-  #stage.fire .q.flagq .fn { color: #ffe07a; }
-  #stage.fire .opts.flago .fw { background: rgba(255, 255, 255, .16); color: #ffe9d6; } #stage.fire .opts.flago .fw b { color: #fff; }
+
   /* Chia động từ (17/11/2026): bảng V1–V2–V3 ba hàng đặt trong #q. Hàng đố viền teal, ô khuyết rộng hơn hai ô kia (cột --c0/1/2 đặt lúc vẽ)
      và chứa ô chữ cái mở dần; hai hàng ví dụ nền xám nhạt. Bảng nằm đúng chỗ số đếm 3-2-1 nên bỏ số đếm ở khung này. */
-  #stage .q.irrt { width: 888px; max-width: 888px; font-size: 48px; line-height: 1; letter-spacing: 0; text-shadow: none; }
-  #stage .irt .ih, #stage .irt .ir { display: grid; grid-template-columns: var(--c0, 1fr) var(--c1, 1fr) var(--c2, 1fr); gap: 12px; }
-  #stage .irt .ih { font-size: 30px; font-weight: 800; color: #2c416d; margin-bottom: 10px; }
-  #stage .irt .ih i { font-style: normal; font-weight: 500; font-size: 24px; color: #6e6e6e; margin-left: 8px; }
-  #stage .irt .ir { margin-top: 10px; }
-  #stage .irt .ic { height: 96px; border-radius: 22px; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0;
-    background: #e3ecf6; color: #595959; font-weight: 600; white-space: nowrap; }
-  #stage .irt .ic.lg { font-size: 37px; }
-  #stage .irt .qq .ic { background: #fff; color: #1f1f1f; font-weight: 800; box-shadow: inset 0 0 0 3px #527bbe; }
-  #stage .irt .qq .ic.gap { background: #e3ecf6; box-shadow: inset 0 0 0 3px #2c416d; }
-  #stage .irt .lt { width: var(--lw, 46px); height: calc(var(--lw, 46px) * 1.3); border-radius: 10px; background: #fff; color: #2c416d;
-    display: grid; place-items: center; font-size: calc(var(--lw, 46px) * .82); font-weight: 800; }
-  #stage .irt .lt.on { animation: pop .35s ease-out; }
-  #stage .irt.rev .qq .ic.gap { background: #2c416d; color: #fff; box-shadow: none; animation: pop .4s ease-out; }
-  #stage .wrap.irrf .slots { display: none; }
+
   #stage[data-seg="irrfill"] #hurry { display: none; }
   /* Tìm bất quy tắc: đề một dòng cao cố định (công bố đổi thành bộ ba V1 – V2 – V3 của từ bất quy tắc, cỡ chữ --fs theo độ dài);
      công bố thì mỗi đáp án thêm dòng dạng quá khứ để so sánh: từ có quy tắc tô đuôi "ed", từ bất quy tắc in đậm. */
-  #stage .q.irrq { height: 120px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: var(--fs, 56px); letter-spacing: 0; }
-  #stage .q.irrq b { color: #2c416d; font-weight: 800; margin: 0 .25em; }
-  #stage .opts.irr .opt .t { display: flex; flex-direction: column; -webkit-line-clamp: unset; overflow: visible; }
-  #stage .opts.irr .opt .fm { font-size: 28px; line-height: 36px; font-weight: 500; color: #6e6e6e; white-space: nowrap; }
-  #stage .opts.irr .opt .fm u { text-decoration: none; color: #cd3535; font-weight: 700; }
-  #stage .opts.irr .opt.right .fm { color: #1f1f1f; font-weight: 800; }
-  #stage .opts.irr .opt .fm.sm { font-size: 24px; }
-  #stage .opts.irr .opt .pct { position: absolute; right: 22px; top: 16px; } /* % lên góc trên để dòng dạng quá khứ dài (understood · understood) đủ chỗ */
-  #stage .opts.irr.rev .opt:not(.right) { opacity: .85; }
+
+   /* % lên góc trên để dòng dạng quá khứ dài (understood · understood) đủ chỗ */
 
   /* Bricky (19/11/2026): tất cả nằm trong #q. Trên cùng là bảng ô 2 cột (.bkb, mỗi từ một khối .bw: hàng "gạch" + dòng chú thích nghĩa · tên người mở),
      dưới bảng là khay chữ cái cho sẵn (.bkl), cuối là dải "Từ thêm" (.bkx) một hàng. Người dùng sửa 19/11: chữ cho sẵn KHÔNG đóng khung từng chữ
      (dễ tưởng là một từ trên bảng), nằm dưới bảng, gom trong một khung nhạt và không nổi hơn gạch của bảng.
      Ô: trống xám nhạt · gợi ý (chữ đầu) viền teal · đã mở nền teal · công bố mà chưa ai tìm ra viền cam. Số đếm 3-2-1 nằm đè lên bảng nên bỏ. */
-  #stage .q.brk { width: 888px; max-width: 888px; font-size: 40px; line-height: 1; letter-spacing: 0; text-shadow: none; }
-  #stage .brk .bkb { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 40px; row-gap: 10px; }
-  #stage .brk .bw { width: 400px; text-align: left; }
-  #stage .brk .bts { display: flex; gap: 8px; }
-  #stage .brk .bts i { width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-size: 46px; font-weight: 800;
-    text-transform: uppercase; background: #e3ecf6; color: #1f1f1f; box-shadow: inset 0 0 0 3px #cfcfcf; }
-  #stage .brk .bw.hint .bts i:first-child { background: #fff; color: #2c416d; box-shadow: inset 0 0 0 3px #527bbe; }
-  #stage .brk .bw.open .bts i { background: #527bbe; color: #fff; box-shadow: inset 0 -7px 0 #527bbe; padding-bottom: 5px; }
-  #stage .brk .bw.miss .bts i { background: #fff; color: #c2562a; box-shadow: inset 0 0 0 3px #e8743b; }
-  #stage .brk .bw.pop .bts i { animation: pop .35s ease-out both; animation-delay: calc(var(--i) * 70ms); }
-  #stage .brk .bc { margin-top: 3px; height: 30px; font-size: 24px; line-height: 30px; font-weight: 500; color: #8c8c8c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #stage .brk .bc b { color: #1f1f1f; font-weight: 700; }
-  #stage .brk .bw.open .bc { color: #2c416d; }
-  #stage .brk .bw.miss .bc { color: #c2562a; }
-  #stage .brk .bkl { margin: 18px auto 0; width: max-content; max-width: 100%; height: 88px; padding: 0 40px; border-radius: 28px; display: flex; align-items: center; gap: 34px;
-    background: #f3f7f6; box-shadow: inset 0 0 0 3px #cfcfcf; }
-  #stage .brk .bkl b { font-size: 58px; font-weight: 700; text-transform: uppercase; color: #595959; }
-  #stage .brk .bkl.in b { animation: bkin .4s ease-out both; animation-delay: calc(var(--i) * 70ms + var(--base, 0ms)); }
+
   @keyframes bkin { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
-  #stage .brk .bkx { margin-top: 14px; height: 46px; overflow: hidden; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 10px; white-space: nowrap; }
-  #stage .brk .bkx small { font-size: 26px; line-height: 46px; font-weight: 700; color: #2c416d; }
-  #stage .brk .bkx small.r { color: #c2562a; margin-left: 12px; }
-  #stage .brk .bkx em { font-style: normal; font-size: 26px; line-height: 46px; font-weight: 500; color: #8c8c8c; }
-  #stage .brk .bkx span { flex: none; height: 46px; padding: 0 16px; border-radius: 23px; display: inline-flex; align-items: center; font-size: 28px; font-weight: 700; background: #e3ecf6; color: #1f1f1f; }
-  #stage .brk .bkx span.new { animation: pop .35s ease-out; }
-  #stage .brk .bkx span.r { background: #fff; color: #c2562a; box-shadow: inset 0 0 0 2px #f0b79b; font-weight: 600; }
+
   /* bộ 6 chữ cái (bảng cuối): ô 60px để từ 6 chữ vẫn vừa khối 400px, bảng 8 từ = 4 hàng */
-  #stage .brk.six .bts i { width: 60px; height: 60px; border-radius: 14px; font-size: 38px; }
-  #stage .brk.six .bkl { gap: 28px; }
+
   /* Bảng cuối: giao diện "về đích" dùng chung với ván tăng tốc Thế chữ (nền, thẻ .bb, thanh giờ, bảng điểm đổi theo #stage.fire ở theme-light.css).
      Ở đây chỉ tô lại phần riêng của Bricky: ô gạch, chú thích, khay chữ, dải "Từ thêm", dòng tiến độ. */
-  html[data-theme="light"] #stage.fire .q.brk { text-shadow: none; }
-  html[data-theme="light"] #stage.fire .brk .bts i { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 3px rgba(255, 170, 90, .6); }
-  html[data-theme="light"] #stage.fire .brk .bw.hint .bts i:first-child { background: rgba(255, 224, 122, .18); color: #ffe07a; box-shadow: inset 0 0 0 3px #ffe07a; }
-  html[data-theme="light"] #stage.fire .brk .bw.open .bts i { background: linear-gradient(180deg, #ffd34d 0%, #ff8a1f 46%, #e2260c 100%); color: #fff;
-    text-shadow: 0 3px 0 rgba(122, 13, 5, .55); box-shadow: inset 0 -6px 0 rgba(122, 13, 5, .55), 0 0 18px rgba(255, 130, 30, .7); }
-  html[data-theme="light"] #stage.fire .brk .bw.miss .bts i { background: #fff3e0; color: #c21807; box-shadow: inset 0 0 0 3px #ff8a1f; }
-  html[data-theme="light"] #stage.fire .brk .bc, html[data-theme="light"] #stage.fire .brk .bw.miss .bc { color: #ffd9b0; }
-  html[data-theme="light"] #stage.fire .brk .bc b { color: #fff; }
-  html[data-theme="light"] #stage.fire .brk .bw.open .bc { color: #ffe07a; }
-  html[data-theme="light"] #stage.fire .brk .bkl { background: rgba(0, 0, 0, .32); box-shadow: inset 0 0 0 3px rgba(255, 150, 40, .7); }
-  html[data-theme="light"] #stage.fire .brk .bkl b { color: #ffe9c2; }
-  html[data-theme="light"] #stage.fire .brk .bkx small { color: #ffe07a; }
-  html[data-theme="light"] #stage.fire .brk .bkx small.r, html[data-theme="light"] #stage.fire .brk .bkx em { color: #ffd9b0; }
-  html[data-theme="light"] #stage.fire .brk .bkx span { background: #fff3e0; color: #5a0705; box-shadow: inset 0 0 0 2px #ff8a1f; }
-  html[data-theme="light"] #stage.fire .brk .bkx span.r { background: transparent; color: #ffd9b0; box-shadow: inset 0 0 0 2px #ffb38a; }
-  html[data-theme="light"] #stage.fire .wrap.brk .sub { color: #ffe07a; }
-  html[data-theme="light"] #stage.fire .wrap.brk .sub b { color: #fff; }
-  #stage .wrap.brk .slots { display: none; }
+
   #stage[data-seg="bricky"] #hurry { display: none; }
   /* Hái từ (19/11/2026, lúc đầu tên Fruity): lưới 4×4 ô ảnh nằm trong #q, mỗi bảng một chủ đề. Mỗi ô (.ft): chữ ô A–P (.fk), ảnh thật của quả, tên tiếng Việt (.fv), dòng phụ (.fe).
      Quả có người hái: ảnh rơi khỏi ô (.fall), chỗ ảnh hiện tên tiếng Anh (.fw), dòng phụ hiện tên người hái. Còn nửa giờ: dòng phụ hiện chữ cái đầu.
      Công bố: quả chưa ai hái giữ ảnh, dòng phụ hiện tên tiếng Anh màu cam. Hai ô Bảng điểm / Câu trả lời thấp lại (3 và 4 hàng) nhường chỗ cho lưới.
      Người dùng 19/11: ảnh phải là ảnh thật dễ nhận, không dùng emoji; dưới ô không ghi "x chữ cái". */
-  #stage .q.frt { width: 888px; max-width: 888px; font-size: 26px; line-height: 1; letter-spacing: 0; text-shadow: none; }
-  #stage .frt .fg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  #stage .frt .ft { position: relative; height: 188px; box-sizing: border-box; padding: 8px 6px 4px; border-radius: 22px; background: #fff; box-shadow: 2px 2px 10px rgba(82, 123, 190, .2);
-    display: flex; flex-direction: column; align-items: center; overflow: hidden; }
-  #stage .frt .fk { position: absolute; left: 8px; top: 8px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #2c416d; color: #fff; font-size: 24px; font-weight: 800; }
-  #stage .frt .ft img { width: 100%; height: 112px; object-fit: contain; }
-  #stage .frt .fw { position: absolute; left: 4px; right: 4px; top: 8px; height: 112px; display: none; align-items: center; justify-content: center; text-align: center; font-size: 32px; line-height: 34px; font-weight: 800; color: #2c416d; }
-  #stage .frt .fv { margin-top: 4px; height: 30px; font-size: 26px; line-height: 30px; font-weight: 700; color: #1f1f1f; white-space: nowrap; }
-  #stage .frt .fe { height: 26px; max-width: 100%; font-size: 22px; line-height: 26px; font-weight: 600; color: #8c8c8c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #stage .frt .ft.hint .fe { color: #2c416d; font-weight: 800; letter-spacing: 2px; }
-  #stage .frt .ft.pk { background: #e3ecf6; box-shadow: none; }
-  #stage .frt .ft.pk .fk { background: #82beea; }
+
   /* Ô đã hái (người dùng 20/11): chữ A–P đổi thành avatar người hái + tên nhỏ bên cạnh, ở góc trên trái; dòng dưới tên tiếng Việt không lặp tên nữa. */
-  #stage .frt .ft .fby { position: absolute; left: 6px; top: 6px; right: 6px; z-index: 2; display: flex; align-items: center; gap: 6px; min-width: 0; }
-  #stage .frt .ft .fby .av { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2c416d center/cover no-repeat; color: #fff;
-    display: grid; place-items: center; font-size: 18px; font-weight: 800; box-shadow: 0 0 0 2px #fff; }
-  #stage .frt .ft .fby span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 19px; font-weight: 700; color: #2c416d; }
-  #stage .frt .ft.pk .fby { animation: pop .35s ease-out .5s both; }
-  html[data-theme="light"] #stage.fire .frt .ft .fby .av { background-color: #e2260c; }
-  html[data-theme="light"] #stage.fire .frt .ft .fby span { color: #a8120a; }
+
   /* Ô đã hái (người dùng 20/11): KHÔNG giấu ảnh nữa, chỉ phủ một lớp màu lên ảnh; tên tiếng Anh, tên tiếng Việt, avatar + tên người hái nằm trên lớp đó (chữ trắng). */
-  #stage .q.frt .ft::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(16, 92, 80, .66); opacity: 0; pointer-events: none; transition: opacity .4s; }
-  #stage .q.frt .ft.pk::before { opacity: 1; }
-  #stage .q.frt .ft.pk img { opacity: 1; }
-  #stage .q.frt .ft.pk.fall img { animation: none; }
-  #stage .q.frt .ft .fw { z-index: 2; }
-  #stage .q.frt .ft .fv, #stage .q.frt .ft .fe { position: relative; z-index: 2; }
-  #stage .q.frt .ft .fby { z-index: 3; }
-  #stage .q.frt .ft.pk .fw { top: 44px; height: 80px; line-height: 30px; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
-  #stage .q.frt .ft.pk .fv, #stage .q.frt .ft.pk .fe, #stage .q.frt .ft.pk .fby span { color: #fff; }
-  #stage .q.frt .ft.pk.fall .fw { animation: pop .35s ease-out .1s both; }
-  html[data-theme="light"] #stage.fire .frt .ft::before { background: rgba(150, 16, 8, .64); }
-  html[data-theme="light"] #stage.fire .frt .ft.pk .fw, html[data-theme="light"] #stage.fire .frt .ft.pk .fv, html[data-theme="light"] #stage.fire .frt .ft.pk .fe,
-  html[data-theme="light"] #stage.fire .frt .ft.pk .fby span { color: #fff; }
-  #stage .frt .ft.pk img { opacity: 0; }
-  #stage .frt .ft.pk .fw { display: flex; }
-  #stage .frt .ft.pk .fe { color: #2c416d; }
-  #stage .frt .ft.pk.fall img { animation: frFall .7s cubic-bezier(.5, 0, .9, .5) both; }
-  #stage .frt .ft.pk.fall .fw { animation: pop .35s ease-out .45s both; }
+
   @keyframes frFall { 0% { opacity: 1; transform: none; } 20% { transform: translateY(-10px) rotate(-8deg); } 100% { opacity: 0; transform: translateY(190px) rotate(40deg); } }
-  #stage .frt .ft.ms .fe { color: #c2562a; font-weight: 800; font-size: 24px; }
+  
   /* Bản thử 20/11 (người dùng: "cho thử ảnh làm background của widget"): ảnh phủ kín ô, chữ ô ở góc, tên tiếng Việt trên dải trắng mờ ở đáy.
      Ảnh vẫn là thẻ <img> (đặt tuyệt đối, cover) để hiệu ứng quả rơi giữ nguyên. Xem lại kiểu cũ: thêm ?o=anh vào đường dẫn màn live. */
-  #stage .frt.bg .ft { padding: 0; justify-content: flex-end; }
-  #stage .frt.bg .ft img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  #stage .frt.bg .ft .fv, #stage .frt.bg .ft .fe { position: relative; z-index: 1; width: 100%; box-sizing: border-box; margin: 0; padding: 0 6px; background: rgba(255, 255, 255, .9); }
-  #stage .frt.bg .ft .fv { height: 36px; padding-top: 5px; line-height: 30px; }
-  #stage .frt.bg .ft .fe { height: 28px; padding-bottom: 2px; }
-  #stage .frt.bg .ft .fe:empty { height: 8px; }
-  #stage .frt.bg .ft.pk .fv, #stage .frt.bg .ft.pk .fe { background: transparent; }
-  html[data-theme="light"] #stage.fire .frt.bg .ft.pk .fv, html[data-theme="light"] #stage.fire .frt.bg .ft.pk .fe { background: transparent; }
+
   /* Công bố Hái từ (người dùng 20/11/2026): ẩn hết lưới, dòng chữ, đồng hồ và hai bảng dưới; các từ chưa ai hái hiện thành flash card lớn
      lần lượt chạy từ phải vào giữa màn, dừng cho Panda đọc, rồi trôi sang trái (.ftk = sân khấu thẻ, .fcard = một thẻ). */
-  #stage .frt .ftk { display: none; position: relative; height: 1040px; overflow: hidden; }
-  #stage .frt.rev .fg { display: none; }
-  #stage .frt.rev .ftk { display: block; }
-  #stage .frt .ftk h3 { margin: 0; position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 40px; font-weight: 800; color: #2c416d; }
-  #stage .frt .ftk h3 small { display: block; margin-top: 6px; font-size: 30px; font-weight: 600; color: #6e6e6e; }
-  #stage .frt .fcard { position: absolute; top: 150px; left: 0; width: 600px; height: 820px; box-sizing: border-box; padding: 36px 36px 30px; border-radius: 48px;
-    background: #fff; box-shadow: 4px 8px 30px rgba(44, 65, 109, .28); display: flex; flex-direction: column; align-items: center; transform: translateX(2000px); }
-  #stage .frt .fcard img { width: 528px; height: 528px; border-radius: 32px; object-fit: cover; }
-  #stage .frt .fcard b { margin-top: 28px; max-width: 100%; font-size: 84px; line-height: 1.05; font-weight: 800; color: #2c416d; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #stage .frt .fcard span { margin-top: 12px; max-width: 100%; font-size: 50px; font-weight: 600; color: #595959; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #stage .frt .fcard i { position: absolute; right: 30px; top: 26px; font-style: normal; font-size: 26px; font-weight: 700; color: #8c8c8c; }
-  #stage .frt .ftk .all { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 56px; font-weight: 800; color: #2c416d; }
-  #stage .wrap.frev .sub, #stage .wrap.frev .timer, #stage .wrap.frev .howto, #stage .wrap.frev .panels { display: none; }
-  html[data-theme="light"] #stage.fire .frt .ftk h3 { color: #ffe07a; }
-  html[data-theme="light"] #stage.fire .frt .ftk h3 small { color: #ffe1c4; }
-  html[data-theme="light"] #stage.fire .frt .fcard { box-shadow: 0 0 0 6px #ff9d3c, 0 0 50px rgba(255, 120, 30, .7); }
-  html[data-theme="light"] #stage.fire .frt .fcard b { color: #a8120a; }
-  html[data-theme="light"] #stage.fire .frt .ftk .all { color: #ffe07a !important; }
-  #stage .wrap.frt .slots { display: none; }
-  #stage .wrap.frt .sub { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 34px; } /* chủ đề dài + người dẫn: luôn một dòng để không đẩy hai bảng dưới quá y 1600 */
-  #stage .wrap.frt .panel { height: 272px; }
-  #stage .wrap.frt #board .row:nth-child(n+4), #stage .wrap.frt #feed .it:nth-child(n+5) { display: none; }
+
+   /* chủ đề dài + người dẫn: luôn một dòng để không đẩy hai bảng dưới quá y 1600 */
+
   #stage[data-seg="haitu"] #hurry { display: none; }
   /* Hái từ ở chặng Về đích (#stage.fire, bảng cuối): luật chung của giao diện lửa cho chữ đề bài màu trắng + bóng đỏ cam, bóng đó lan vào chữ trong
      các ô trắng của lưới làm nhoè (người dùng 20/11 phàn nàn). Trong lưới: bỏ bóng, chữ đậm như thường; ô giữ nền trắng, thêm viền cam. */
-  html[data-theme="light"] #stage.fire .q.frt, html[data-theme="light"] #stage.fire .q.frt * { text-shadow: none !important; }
-  html[data-theme="light"] #stage.fire .q.frt { color: #1f1f1f !important; }
-  html[data-theme="light"] #stage.fire .frt .ft { box-shadow: 0 0 0 3px #ff9d3c, 0 0 18px rgba(255, 120, 30, .55); }
-  html[data-theme="light"] #stage.fire .frt .fk { background: #e2260c; }
-  html[data-theme="light"] #stage.fire .frt .ft.pk { background: #ffe9c2; box-shadow: 0 0 0 3px #ffd34d; }
-  html[data-theme="light"] #stage.fire .frt .ft.pk .fk { background: #f0a060; }
-  html[data-theme="light"] #stage.fire .frt .ft.pk .fw, html[data-theme="light"] #stage.fire .frt .ft.pk .fe { color: #a8120a; }
-  html[data-theme="light"] #stage.fire .frt .ft.hint .fe { color: #c2562a; }
 
   /* Thêm bớt 1 chữ (19/11/2026): trong #q là nhãn lệnh (THÊM xanh lá / BỚT đỏ cam) + hàng ô chữ của chữ viết sai (chữ thường, cỡ ô --tw theo độ dài).
      Gợi ý: THÊM = ô "+" nhấp nháy ở chỗ thiếu · BỚT = khoanh cam cặp 2 chữ có chữ thừa. Công bố: THÊM thì ô chữ mới nảy vào (xanh),
      BỚT thì ô chữ thừa đỏ rơi xuống và hàng khép lại. Về đích (3 câu cuối) dùng #stage.fire như bảng cuối Bricky. Số đếm 3-2-1 đè lên hàng chữ nên bỏ. */
-  #stage .q.one { width: 888px; max-width: 888px; font-size: 40px; line-height: 1; letter-spacing: 0; text-shadow: none; }
-  #stage .one .olk { display: inline-flex; align-items: center; gap: 12px; height: 70px; padding: 0 34px; border-radius: 35px; font-size: 40px; font-weight: 900; color: #fff; letter-spacing: 1px; }
-  #stage .one .olk i { font-style: normal; font-size: 48px; line-height: 1; }
-  #stage .one .olk.add { background: #0f8c66; box-shadow: 0 7px 0 #116b40; }
-  #stage .one .olk.cut { background: #e0553a; box-shadow: 0 7px 0 #a3321f; }
-  #stage .one .olt { margin: 30px 0 16px; height: calc(var(--tw) * 1.25 + 8px); display: flex; justify-content: center; align-items: center; gap: 10px; }
-  #stage .one .olt b { flex: none; position: relative; width: var(--tw); height: calc(var(--tw) * 1.25); border-radius: 18px; display: grid; place-items: center; padding-bottom: 6px;
-    font-size: calc(var(--tw) * .74); font-weight: 800; background: #fff; color: #1f1f1f; box-shadow: inset 0 0 0 3px #cfcfcf, 0 7px 0 #cfcfcf; }
-  #stage .one .olt.in b { animation: bkin .4s ease-out both; animation-delay: calc(var(--i) * 60ms + var(--base, 0ms)); }
-  #stage .one .olt .gap { flex: none; width: calc(var(--tw) * .55); height: calc(var(--tw) * 1.25); border-radius: 14px; display: grid; place-items: center; font-style: normal;
-    font-size: calc(var(--tw) * .6); font-weight: 900; color: #0f8c66; box-shadow: inset 0 0 0 4px #0f8c66; background: #e6f6ee; animation: olGap 1s ease-in-out infinite alternate; }
+
   @keyframes olGap { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.06); opacity: 1; } }
-  #stage .one .olt b.pr { background: #fff3e0; box-shadow: inset 0 0 0 4px #e0553a, 0 7px 0 #f0b79b; animation: olWig .5s ease-in-out infinite alternate; }
+  
   @keyframes olWig { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-  #stage .one .olt.rev b { background: #e3ecf6; box-shadow: inset 0 0 0 3px #527bbe, 0 7px 0 #9fd8cd; }
-  #stage .one .olt.rev b.new { background: #0f8c66; color: #fff; box-shadow: 0 7px 0 #116b40; animation: olNew .6s cubic-bezier(.2, 1.6, .4, 1) .15s both; }
+
   @keyframes olNew { 0% { transform: translateY(-120px) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
-  #stage .one .olt.rev b.out { background: #e0553a; color: #fff; box-shadow: 0 7px 0 #a3321f; animation: olOut 1.1s ease-in .3s both; }
+  
   @keyframes olOut { 0%, 30% { transform: none; opacity: 1; width: var(--tw); margin: 0; } 100% { transform: translateY(160px) rotate(28deg); opacity: 0; width: 0; margin: 0 -5px; } }
-  #stage .wrap.one .sub { font-size: 40px; }
-  #stage .wrap.one .sub .ko { font-weight: 800; }
-  #stage .wrap.one .sub .vs { color: #8c8c8c; font-weight: 500; }
-  #stage .wrap.one .sub.vs2 { font-size: 34px; line-height: 1.3; max-width: 888px; text-align: center; } /* công bố cặp từ dễ nhầm: "desert = sa mạc · dessert = món tráng miệng" */
-  #stage .wrap.one .howto b.ans { color: var(--green); }
-  html[data-theme="light"] #stage.fire .wrap.one .howto b.ans { color: #ffe07a; }
-  #stage .wrap.one .slots { display: none; }
+
+   /* công bố cặp từ dễ nhầm: "desert = sa mạc · dessert = món tráng miệng" */
+
   #stage[data-seg="oneletter"] #hurry { display: none; }
   /* về đích: ô chữ lửa như ô của Thế chữ, nhãn lệnh viền vàng */
-  html[data-theme="light"] #stage.fire .one .olt b { background: linear-gradient(180deg, #ffd34d 0%, #ff8a1f 46%, #e2260c 100%); color: #fff; text-shadow: 0 4px 0 rgba(122, 13, 5, .55);
-    box-shadow: 0 7px 0 #7a0d05, 0 0 30px rgba(255, 130, 30, .8); }
-  html[data-theme="light"] #stage.fire .one .olt b.pr { background: #fff3e0; color: #c21807; text-shadow: none; box-shadow: inset 0 0 0 4px #ffe07a, 0 0 30px rgba(255, 224, 122, .9); }
-  html[data-theme="light"] #stage.fire .one .olt .gap { background: rgba(255, 255, 255, .12); color: #ffe07a; box-shadow: inset 0 0 0 4px #ffe07a; }
-  html[data-theme="light"] #stage.fire .one .olt.rev b { background: #fff3e0; color: #5a0705; text-shadow: none; box-shadow: 0 7px 0 #7a0d05; }
-  html[data-theme="light"] #stage.fire .one .olt.rev b.new { background: linear-gradient(180deg, #fffbe6 0%, #ffd34d 100%); color: #7a0d05; text-shadow: none; box-shadow: 0 7px 0 #7a0d05, 0 0 34px rgba(255, 224, 122, .95); }
-  html[data-theme="light"] #stage.fire .one .olt.rev b.out { background: #2a0503; color: #ffb38a; box-shadow: inset 0 0 0 4px #ff5a1f; }
-  html[data-theme="light"] #stage.fire .one .olk { box-shadow: 0 7px 0 #5a0705, 0 0 0 4px #ffe07a; }
-  html[data-theme="light"] #stage.fire .one .olk.add { background: linear-gradient(180deg, #ffe07a 0%, #ff9a2a 100%); color: #3a0705; } /* THÊM: bỏ xanh lá trên nền lửa */
-  html[data-theme="light"] #stage.fire .wrap.one .sub { color: #ffe07a; }
-  html[data-theme="light"] #stage.fire .wrap.one .sub b, html[data-theme="light"] #stage.fire .wrap.one .sub .ko { color: #fff; }
-  html[data-theme="light"] #stage.fire .wrap.one .sub .vs { color: #ffd9b0; }
+
+   /* THÊM: bỏ xanh lá trên nền lửa */
 
   /* Trắc nghiệm 4 đáp án */
   .q.kw { font-size: 132px; letter-spacing: 2px; }
@@ -524,7 +355,6 @@
   @keyframes fly { from { transform: translateY(20px) rotate(-6deg) } to { transform: translateY(-40px) rotate(6deg) } }
   .confetti { position: absolute; top: -40px; width: 22px; height: 34px; border-radius: 4px; z-index: 6;
               animation: fall linear forwards; }
-  @keyframes fall { to { transform: translateY(2000px) rotate(720deg) } }
 
   /* Màn cảm ơn cuối phiên */
   #thanks { z-index: 7; }
@@ -571,209 +401,101 @@
   #stage[data-seg="startend"], #stage[data-seg="startend"] .scr { background: #2e2210; }
   #stage[data-seg="word"] .pill { background: #7fb2ff; } #stage[data-seg="startend"] .pill { background: #ffb347; }
   /* Start or End: cụm chữ cho trước + ô trống, ô quy tắc / ví dụ đáp án nằm ở chỗ 4 đáp án của khung trắc nghiệm */
-  .q.se .fix { color: var(--orange2); }
-  .q.se .gap { font-style: normal; letter-spacing: 10px; opacity: .35; margin: 0 16px; }
-  .wrap.mcq .opts.se { display: block; }
-  .se-rules { display: flex; flex-direction: column; gap: 10px; padding: 6px 28px; font-size: 36px; font-weight: 700; line-height: 1.2; }
-  .se-rules b { font-weight: 900; }
-  .se-ex h4 { font-size: 30px; font-weight: 800; margin: 0 0 10px; text-align: center; opacity: .8; }
-  .se-ex .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-height: 128px; overflow: hidden; } /* tối đa 2 hàng: không đẩy bảng điểm xuống đè dòng ETS */
+
+   /* tối đa 2 hàng: không đẩy bảng điểm xuống đè dòng ETS */
   /* Săn từ (luật 26/11/2026): bảng chữ 16×16 chiếm gần hết bề ngang, thay ô câu hỏi. Từ đã có người tìm tô màu riêng từng từ; hết lượt các ô đó
      nổ (.boom), chữ phía trên và chữ mới rơi xuống (.fall). Ô 56px + khe 3px = bước 59px (HSTEP trong renderHunt; 26/11 thu từ 58px để có chỗ cho thanh mana). Nền mây, về đích: theme-light.css */
-  #huntbox { display: none; width: calc(100% + 16px); margin: 0 -8px; flex-direction: column; align-items: center; }
-  .wrap.hunt #huntbox { display: flex; }
-  .wrap.hunt .q, .wrap.hunt .sub, .wrap.hunt .prev, .wrap.hunt .footer { display: none; }
-  .hwrap { position: relative; margin-top: 10px; }
-  .hwrap.drop { clip-path: inset(-6px); } /* lúc chữ rơi: chữ mới đi vào từ mép trên bảng, không đè lên thanh giờ */
-  .hgrid { display: grid; grid-template-columns: repeat(16, 56px); gap: 3px; }
-  .hc { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 10px; font-size: 37px; line-height: 1; font-weight: 900; text-transform: uppercase; background: #fff; color: #1f1f1f; }
+
+  
+   /* lúc chữ rơi: chữ mới đi vào từ mép trên bảng, không đè lên thanh giờ */
+  
   /* từ vừa được tìm ra: từng chữ nổi to rồi thu lại và đổi màu, lần lượt từ chữ đầu (--d = độ trễ của chữ, --from = màu ô trước đó) */
-  .hc.pop { position: relative; z-index: 2; animation: huntPop .6s cubic-bezier(.2, 1.4, .4, 1) var(--d, 0ms) backwards; }
-  .hc.intro { animation: huntIntro .45s cubic-bezier(.2, 1.4, .4, 1) calc(var(--base, 0ms) + var(--i, 0) * 26ms) backwards; }
-  @keyframes huntIntro { 0% { transform: scale(.2); opacity: 0; } 55% { transform: scale(1.3); opacity: 1; background: #bfe6de; } 100% { transform: none; } }
-  @keyframes huntPop { 0% { transform: none; background: var(--from, #fff); box-shadow: none; }
-    40% { transform: scale(1.7) rotate(-5deg); box-shadow: 0 10px 24px rgba(31, 31, 31, .28); } 100% { transform: none; box-shadow: none; } }
+  
+  
   /* từ gợi ý (10 giây chưa ai tìm được gì): các ô của từ nhấp nháy vàng */
-  .hc.hh { position: relative; z-index: 1; animation: huntHint .55s ease-in-out infinite alternate; }
-  @keyframes huntHint { from { background: #fff; transform: none; box-shadow: none; } to { background: #ffd34d; transform: scale(1.14); box-shadow: 0 0 0 3px #ff9a1f, 0 6px 18px rgba(255, 154, 31, .55); } }
+  
   /* hết lượt: ô nổ */
-  .hc.boom { position: relative; z-index: 3; animation: huntBoom .5s cubic-bezier(.3, 0, .7, 1) var(--d, 0ms) forwards; }
-  @keyframes huntBoom { 0% { transform: none; } 32% { transform: scale(1.45) rotate(-6deg); background: #fff7c2; color: #c2562a; box-shadow: 0 0 0 5px rgba(255, 211, 77, .85), 0 0 30px 8px rgba(255, 154, 31, .8); }
-    100% { transform: scale(0) rotate(40deg); opacity: 0; } }
+
   /* chữ rơi: --dy = quãng rơi (âm), --t = thời gian theo quãng, chạm đáy nảy nhẹ */
-  .hc.fall { animation: huntFall var(--t, .5s) var(--d, 0ms) backwards; }
-  @keyframes huntFall { 0% { transform: translateY(var(--dy)); animation-timing-function: cubic-bezier(.45, 0, .9, .55); } 76% { transform: translateY(0); animation-timing-function: ease-out; }
-    87% { transform: translateY(-8px); animation-timing-function: ease-in; } 100% { transform: none; } }
-  .hc.nw { background: #e9f8f4; }
+
   /* tên người tìm + điểm bay lên từ chỗ từ vừa tìm */
-  #hfx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-  .hpop { position: absolute; transform: translate(-50%, -100%); padding: 4px 16px; border-radius: 999px; background: #1f1f1f; color: #fff; font-size: 26px; font-weight: 800; white-space: nowrap;
-    animation: huntName 1.7s ease-out forwards; }
-  .hpop b { color: #ffd34d; margin-left: 8px; }
-  @keyframes huntName { 0% { opacity: 0; margin-top: 16px; } 12% { opacity: 1; margin-top: 0; } 75% { opacity: 1; margin-top: -26px; } 100% { opacity: 0; margin-top: -44px; } }
+
+  
   /* Thanh mana (26/11/2026): mỗi từ +1; ba mốc 10 / 20 / 30 sáng lên khi đạt. Hết lượt đạt mốc nào thì dùng chiêu đó: tên lửa (.hrk), bom (.hbm + .hbeam), bàn cờ (.ck) */
-  .hmana { margin-top: 6px; width: 941px; height: 34px; display: flex; align-items: center; gap: 14px; }
-  .hmana .mt { position: relative; flex: 1; height: 18px; border-radius: 9px; background: rgba(91, 63, 214, .18); }
-  .hmana .mt i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 9px; background: linear-gradient(90deg, #6aa8ff, #7b5cff 60%, #c05cff); box-shadow: 0 0 12px rgba(123, 92, 255, .6);
-    transition: width .5s cubic-bezier(.2, 1.2, .4, 1); }
-  .hmana .mk { position: absolute; top: 50%; transform: translate(-50%, -50%); height: 32px; padding: 0 10px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px #b9aef5;
-    display: flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 800; color: #5b3fd6; white-space: nowrap; }
-  .hmana .mk:last-child { transform: translate(-100%, -50%); }
-  .hmana .mk.on { background: #7b5cff; color: #fff; box-shadow: 0 0 0 3px #ffd34d, 0 0 16px rgba(123, 92, 255, .8); animation: manaOn .5s ease-in-out infinite alternate; }
+
   @keyframes manaOn { to { box-shadow: 0 0 0 5px #ffd34d, 0 0 26px rgba(123, 92, 255, 1); } }
-  .hmana em { min-width: 72px; text-align: right; font-style: normal; font-size: 24px; font-weight: 800; color: #5b3fd6; }
-  .hmana.fire .mt i { animation: manaFire .5s ease-in-out 2; }
-  .hmana.gain .mt i { filter: brightness(1.7); box-shadow: 0 0 22px 4px rgba(160, 130, 255, .95); }
+
   /* tia sáng bay từ các chữ vừa tìm được về đầu thanh mana (người dùng 26/11/2026): khối ngoài xoay về hướng thanh, vệt sáng bên trong chạy --dist px */
-  .hray { position: absolute; width: 0; height: 0; transform: rotate(var(--a)); }
-  .hray i { position: absolute; left: -76px; top: -7px; width: 76px; height: 14px; border-radius: 7px; opacity: 0; background: linear-gradient(90deg, rgba(123, 92, 255, 0), var(--ray, #7b5cff) 45%, #efe8ff 86%, #fff);
-    box-shadow: 0 0 20px 7px var(--rayglow, rgba(123, 92, 255, .85)); animation: huntRay .62s cubic-bezier(.55, 0, .85, .45) var(--d, 0ms) forwards; }
-  @keyframes huntRay { 0% { opacity: 0; transform: translateX(28px) scaleX(.3); } 14% { opacity: 1; transform: translateX(40px) scaleX(1); } 88% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--dist)) scaleX(.45); } }
+  
   @keyframes manaFire { 50% { filter: brightness(1.8); transform: scaleY(1.7); } }
   /* chiêu mana, vẽ trong #hfx: tên lửa bay chéo từ trên trái xuống tâm nổ · bom rơi vào chỗ rồi hai vệt sáng ngang dọc · ô đen bàn cờ tối lại trước khi nổ */
-  .hrk, .hbm { position: absolute; font-size: 78px; line-height: 1; margin: -39px 0 0 -39px; opacity: 0; }
-  .hrk { animation: huntRocket .52s cubic-bezier(.5, 0, .9, .6) var(--d, 0ms) forwards; }
-  @keyframes huntRocket { 0% { opacity: 1; transform: translate(-640px, -640px) rotate(90deg) scale(.7); } 92% { opacity: 1; transform: rotate(90deg) scale(1.15); } 100% { opacity: 0; transform: rotate(90deg) scale(2); } }
-  .hbm { animation: huntBomb .5s cubic-bezier(.3, 0, .6, 1) var(--d, 0ms) forwards; }
-  @keyframes huntBomb { 0% { opacity: 0; transform: translateY(-260px) scale(2.4); } 55% { opacity: 1; transform: none; } 75% { transform: scale(1.3) rotate(-10deg); } 90% { opacity: 1; transform: scale(1.5) rotate(10deg); } 100% { opacity: 0; transform: scale(3); } }
-  .hbeam { position: absolute; opacity: 0; border-radius: 14px; background: linear-gradient(90deg, rgba(255, 211, 77, 0), #fff7c2 20%, #fff 50%, #fff7c2 80%, rgba(255, 211, 77, 0)); box-shadow: 0 0 40px 10px rgba(255, 154, 31, .8);
-    animation: huntBeam .65s ease-out var(--d, 0ms) forwards; }
-  .hbeam.v { background: linear-gradient(180deg, rgba(255, 211, 77, 0), #fff7c2 20%, #fff 50%, #fff7c2 80%, rgba(255, 211, 77, 0)); }
-  @keyframes huntBeam { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: .95; transform: none; } 100% { opacity: 0; } }
-  .hc.ck { background: #1f1f1f !important; color: #fff !important; transition: background .2s, color .2s; }
+  
+  
+  
+  
   /* bom: rung màn (không đặt transform lên #stage vì #stage đang bị co giãn bằng transform) */
-  #stage.hshake .wrap, #stage.hshake #hsky { animation: huntShake .22s linear; }
-  #stage.hshake2 .wrap, #stage.hshake2 #hsky { animation: huntShake2 .6s linear; }
-  @keyframes huntShake { 0%, 100% { transform: none; } 30% { transform: translate(0, 14px); } 65% { transform: translate(0, -6px); } }
-  @keyframes huntShake2 { 0%, 100% { transform: none; } 8% { transform: translate(-22px, 14px) rotate(-.6deg); } 20% { transform: translate(20px, -16px) rotate(.6deg); } 32% { transform: translate(-16px, -10px) rotate(-.4deg); }
-    46% { transform: translate(14px, 12px) rotate(.4deg); } 60% { transform: translate(-9px, 6px); } 74% { transform: translate(7px, -5px); } 88% { transform: translate(-3px, 2px); } }
+
+  
   /* bàn cờ: tia sét lan từ ô đen này sang ô đen kia; hai lớp nét (quầng tím + lõi trắng), mỗi tia loé theo --d */
-  .hbolt { position: absolute; left: 0; top: 0; overflow: visible; }
-  .hbolt polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; animation: huntBolt .34s ease-out var(--d, 0ms) forwards; }
-  .hbolt .glow polyline { stroke: #8f6bff; stroke-width: 13; }
-  .hbolt .core polyline { stroke: #fff; stroke-width: 4; }
-  @keyframes huntBolt { 0% { opacity: 0; } 12% { opacity: 1; } 45% { opacity: .9; } 60% { opacity: .25; } 72% { opacity: .85; } 100% { opacity: 0; } }
-  .hchips { margin-top: 6px; display: flex; flex-wrap: nowrap; gap: 8px; justify-content: center; align-items: center; height: 46px; overflow: hidden; font-size: 28px; font-weight: 600; color: #595959; white-space: nowrap; }
-  .hchip { flex: none; padding: 2px 16px; border-radius: 999px; font-size: 26px; line-height: 40px; white-space: nowrap; font-weight: 500; color: #1f1f1f; background: #e3ecf6; }
-  .hchip b { font-weight: 800; margin-right: 8px; }
-  .hchip.new { animation: pop .35s ease-out; }
+  
+
   .f0 { background: #ffd34d; } .f1 { background: #7fdcc8; } .f2 { background: #ff9eb5; } .f3 { background: #9ec5ff; }
   .f4 { background: #ffb347; } .f5 { background: #c9a7ff; } .f6 { background: #a3e07c; } .f7 { background: #ff8a7a; }
   /* Thế chữ (luật 13/11: không đội): chuỗi từ, nhật ký lượt thử, thẻ người giữ từ ngay dưới từ */
-  .wrap.chain .prev { display: none; }
-  .cchips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-height: 112px; overflow: hidden; padding: 0 8px; }
-  .cchip { padding: 4px 16px; border-radius: 999px; font-size: 30px; font-weight: 800; border: 3px solid #2c416d; background: #fff; color: #1f1f1f; }
-  .cchip.start { background: #e3ecf6; color: #1f1f1f; border-color: #e3ecf6; }
-  .cchip.cur { background: #2c416d; color: #fff; box-shadow: 0 0 0 4px #ffb347; }
-  .clog { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; font-size: 26px; font-weight: 700; max-height: 70px; overflow: hidden; }
-  .clog .ok { color: #16805f; } .clog .bad { color: #c2410c; }
+
   /* thẻ người giữ từ: ảnh + tên, nảy lên mỗi lần đổi người */
-  .holder { display: inline-flex; align-items: center; gap: 16px; max-width: 900px; padding: 10px 30px 10px 10px; border-radius: 999px; background: #fff; box-shadow: 0 6px 0 rgba(31,31,31,.10), 0 0 0 4px #ffb347;
-    font-size: 40px; font-weight: 700; color: #1f1f1f; }
-  .holder .av { width: 84px; height: 84px; flex: none; border-radius: 50%; background: #527bbe center/cover; display: grid; place-items: center; font-size: 42px; font-weight: 900; color: #fff; }
-  .holder b { font-weight: 900; color: #2c416d; max-width: 480px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .holder.new { animation: holderPop .6s cubic-bezier(.2,1.5,.4,1) both; }
-  .holder.none { box-shadow: none; background: transparent; padding: 10px 20px; color: #2c416d; }
-  .holder.none b { max-width: none; overflow: visible; white-space: normal; }
-  .holder.none > span { text-align: center; }
+
   /* "2 chữ cái" ở ván tăng tốc: thẻ vàng viền lửa, to hơn chữ quanh nó và nhấp nháy */
   .two { display: inline-block; font-style: normal; font-weight: 900; font-size: 1.22em; line-height: 1.15; padding: 0 .4em; margin: 0 .12em; border-radius: .35em; white-space: nowrap;
     background: linear-gradient(180deg, #fffbe6, #ffd34d); color: #7a0d05; box-shadow: 0 0 0 4px #ff5a1f, 0 0 28px rgba(255, 210, 80, .95); animation: twoPulse .65s ease-in-out infinite alternate; }
   @keyframes twoPulse { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.13) rotate(2deg); box-shadow: 0 0 0 4px #ffe07a, 0 0 46px rgba(255, 230, 120, 1); } }
-  .holder.win { box-shadow: 0 6px 0 rgba(31,31,31,.10), 0 0 0 6px #ffb347; font-size: 44px; }
-  .holder.win .av { width: 110px; height: 110px; font-size: 54px; }
+
   @keyframes holderPop { 0% { transform: translateY(40px) scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
   /* từ hiện tại thành các ô chữ; ô vừa đổi bay vào (nền teal), chữ cũ rơi ra */
-  .q.cw { display: flex; gap: 14px; justify-content: center; perspective: 700px; text-shadow: none; font-size: 0; }
-  .cl { position: relative; width: 168px; height: 188px; display: grid; place-items: center; font-size: 124px; font-weight: 900; line-height: 1; text-transform: uppercase; border-radius: 30px; background: #e3ecf6; color: #1f1f1f; box-shadow: 0 8px 0 rgba(31,31,31,.14); }
-  .cl.swap { background: #2c416d; color: #fff; }
-  .cl.in { animation: tileIn .5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * 80ms); }
-  .cl.swap { animation: tileSwap .75s cubic-bezier(.2,1.3,.4,1) both; z-index: 1; }
-  .cl.swap::before { content: attr(data-old); position: absolute; inset: 0; display: grid; place-items: center; color: #1f1f1f; opacity: 0; animation: oldOut .6s ease-in both; }
-  .cl.swap::after { content: ''; position: absolute; inset: -8px; border-radius: 38px; border: 7px solid #ffb347; opacity: 0; animation: tileRing .9s ease-out .1s; }
+
   @keyframes tileIn { from { transform: translateY(46px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes tileSwap { 0% { transform: rotateX(95deg) translateY(-40px) scale(.7); opacity: 0; } 55% { transform: rotateX(-14deg) scale(1.2); opacity: 1; } 100% { transform: none; opacity: 1; } }
   @keyframes oldOut { 0% { opacity: .55; transform: none; } 100% { opacity: 0; transform: translateY(90px) scale(.5) rotate(14deg); } }
   @keyframes tileRing { 0% { opacity: .95; transform: scale(.88); } 100% { opacity: 0; transform: scale(1.22); } }
-  .cchip.new { animation: chipPop .5s cubic-bezier(.2,1.5,.4,1) both; }
+  
   /* bản 19/11: ô chữ khoá, từ 5 chữ (ván tăng tốc), từ do hệ thống / quà đưa vào, dải ưu đãi quà, nhãn ×2 của người giữ từ */
-  .cl.lock { background: #1f1f1f; color: #fff; }
-  .cl .lk { position: absolute; top: -18px; right: -14px; width: 60px; height: 60px; border-radius: 50%; background: #ffb347; display: grid; place-items: center; font-size: 32px; line-height: 1; box-shadow: 0 4px 0 rgba(31,31,31,.18); }
-  .q.cw.w5 { gap: 12px; }
-  .q.cw.w5 .cl { width: 150px; height: 176px; font-size: 112px; border-radius: 28px; }
-  .cchip.sys { border-style: dashed; }
-  .holder .hx2 { flex: none; margin-left: 4px; padding: 2px 14px; border-radius: 999px; background: #cd3535; color: #fff; font-size: 30px; font-weight: 900; font-style: normal; }
-  .cgift { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; font-size: 26px; font-weight: 700; color: #595959; }
-  .cgift span { padding: 4px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #f3c4cb; white-space: nowrap; }
-  .cgift b { color: #cd3535; }
-  .toast.perk { background: #fff; color: #1f1f1f; box-shadow: 0 0 0 4px #f3c4cb; font-size: 28px; font-weight: 700; padding: 10px 26px; }
-  .toast.perk b { color: #cd3535; }
+
   @keyframes chipPop { from { transform: scale(.3) translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
   /* Điền từ: câu hỏi dài, khi công bố lời giải thay chỗ bảng điểm */
-  .q.fillq { font-size: 46px; font-weight: 800; line-height: 1.28; text-shadow: none; max-width: 940px; }
-  .fillgap { display: inline-block; min-width: 150px; border-bottom: 6px solid #ffb347; margin: 0 6px; }
-  .fillans { color: #16805f; border-bottom: 6px solid #527bbe; padding: 0 6px; }
-  #fillx { display: none; width: 100%; margin-top: 24px; height: 400px; padding: 18px 26px; border-radius: 28px; background: #fff; border: 1px solid var(--line); overflow: hidden; font-size: 30px; font-weight: 700; line-height: 1.3; color: #1f1f1f; }
+  
   .wrap.fill .prev { display: none; }
-  .wrap.fillrev .panels:not(#chainPanels), .wrap.fillrev .footer { display: none; } .wrap.fillrev #fillx { display: block; }
-  #fillx .fx { margin: 0 0 9px; } #fillx .why b { color: #16805f; }
-  #fillx .top { background: #fff3e0; border-radius: 16px; padding: 8px 14px; color: #7a3b00; }
-  #fillx .oth { font-size: 25px; font-weight: 600; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #fillx .tip { font-size: 25px; color: #2c416d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+   
+
   /* Nghe – nghĩa: ô chữ cái hiện dần, chữ mới hiện thì nảy lên */
-  .q.lm { display: flex; flex-wrap: nowrap; justify-content: center; gap: 8px; width: 100%; text-shadow: none; font-size: 0; } /* luôn 1 hàng, ô co theo số chữ cái */
+   /* luôn 1 hàng, ô co theo số chữ cái */
   .lb { width: var(--bw, 90px); height: calc(var(--bw, 90px) * 1.22); border-radius: 14px; background: #e3ecf6; display: grid; place-items: center; font-size: calc(var(--bw, 90px) * .62); font-weight: 900; line-height: 1; text-transform: uppercase; color: #1f1f1f; box-shadow: inset 0 -6px 0 rgba(31,31,31,.1); }
   .lb.on { background: #fff; box-shadow: inset 0 0 0 4px #527bbe; } .lb.done { background: #527bbe; color: #1f1f1f; box-shadow: none; }
   .lb.pop { animation: lbPop .45s cubic-bezier(.2,1.5,.4,1) both; }
   @keyframes lbPop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } to { transform: none; opacity: 1; } }
   /* Nghe – chép: mỗi từ là một dãy ô chữ cái, chữ hiện dần (nảy lên khi mới hiện); dấu câu luôn hiện */
-  .q.dq { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; width: 100%; text-shadow: none; font-size: 0; }
-  .dw { display: flex; align-items: flex-end; gap: 4px; }
+
   .dl { width: var(--bw, 42px); height: calc(var(--bw, 42px) * 1.25); border-radius: 9px; background: #e3ecf6; display: grid; place-items: center; font-size: calc(var(--bw, 42px) * .62); font-weight: 900; line-height: 1; text-transform: uppercase; color: #1f1f1f; }
   .dl.on { background: #527bbe; color: #1f1f1f; } .dl.pop { animation: lbPop .45s cubic-bezier(.2,1.5,.4,1) both; }
   .opts.empty { display: none; }
-  .dp { font-size: calc(var(--bw, 42px) * .8); font-weight: 900; line-height: 1; color: #1f1f1f; margin-left: -1px; }
+  
   /* Đọc nhanh: văn bản kiểu Part 7 + câu hỏi trong khung câu hỏi, 4 phương án bên dưới; công bố tô đoạn chứa đáp án */
-  .q.rq { width: 100%; text-shadow: none; font-size: 0; }
-  .rdoc mark { background: #ffe08a; color: inherit; border-radius: 8px; padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: markIn .6s ease both; }
+
   @keyframes markIn { from { background: transparent; } }
-  .rqq { margin-top: 10px; font-size: 35px; line-height: 1.22; font-weight: 900; color: #1f1f1f; text-align: center; }
+  
   /* bài + câu hỏi + 4 phương án cùng màn: thu gọn cho vừa trên dòng ETS (y 1536) */
-  .wrap.readq .sub, .wrap.readq .pill { display: none; }
-  .wrap.readq .rdoc .rdp { font-size: 33px; line-height: 1.24; }
+
   /* 4 phương án 1 cột (phương án dài tới 32 ký tự vẫn 1 dòng, công bố không bị cắt) */
-  .wrap.readq .opts { margin-top: 12px; gap: 8px; grid-template-columns: 1fr; } .wrap.readq .opt { min-height: 0; padding-top: 3px; padding-bottom: 3px; }
-  html[data-theme="light"] .wrap.readq .opt .n { width: 48px; height: 48px; font-size: 27px; border-radius: 14px; }
-  .wrap.readq .opt .t, .wrap.readq .opt .t.sm { font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wrap.readq .timer { margin-top: 12px; }
-  html[data-theme="light"] .wrap.readq .panel { height: 280px; }
-  .wrap.readq #fillx { height: auto; max-height: 330px; font-size: 27px; padding: 14px 22px; }
-  .rdoc { width: 100%; background: #f1f7f5; border-radius: 22px; padding: 16px 24px 18px; text-align: left; }
-  .rdoc .rdh { font-size: 26px; font-weight: 900; color: #2c416d; letter-spacing: .5px; margin-bottom: 6px; }
-  .rdoc .rdp { font-size: 37px; line-height: 1.32; font-weight: 700; color: #1f1f1f; }
-  #fillx .key { font-size: 28px; background: #e6f4f0; border-radius: 16px; padding: 8px 14px; color: #1f1f1f; }
+  
   /* Săn lỗi: câu có chỗ sai; công bố gạch từ sai và điền từ đúng */
-  .errold { text-decoration: line-through; color: #c2410c; opacity: .85; margin-right: 8px; }
+  
   /* Giải ô chữ: các hàng ngang cắt cột dọc màu cam (từ khoá) */
-  #crossbox { display: none; width: 100%; flex-direction: column; align-items: center; }
-  .wrap.cross #crossbox { display: flex; }
-  .wrap.cross .prev, .wrap.cross .footer { display: none; }
-  .wrap.cross .panels { margin-top: 8px; } .wrap.cross .panel { height: 172px; } .wrap.cross .row { height: 44px; } .wrap.cross .howto { margin-top: 8px; font-size: 30px; }
-  .q.clue { font-size: 46px; font-weight: 800; line-height: 1.2; text-shadow: none; max-width: 940px; }
-  .q.clue small { display: block; font-size: 28px; font-weight: 800; color: #2c416d; letter-spacing: 1px; margin-bottom: 4px; }
-  .cgrid { margin-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .crow2 { display: flex; gap: 4px; }
-  .cc { width: var(--cs, 60px); height: var(--cs, 60px); border-radius: 10px; display: grid; place-items: center; font-size: calc(var(--cs, 60px) * .6); font-weight: 900; line-height: 1; text-transform: uppercase; background: #e3ecf6; color: #1f1f1f; }
-  .cc.key { background: #ffe2b0; box-shadow: inset 0 0 0 3px #ffb347; }
-  .cc.ok { background: #527bbe; color: #1f1f1f; } .cc.key.ok { background: #ffb347; color: #3a2200; box-shadow: none; }
-  .cc.miss { background: #f3d5d5; color: #9a3b3b; } .cc.key.miss { background: #ffc4b4; box-shadow: none; }
-  .cc.new { animation: lbPop .5s cubic-bezier(.2,1.5,.4,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
-  .crow2.act .cc { box-shadow: inset 0 0 0 4px #2c416d; animation: crowPulse 1.2s ease-in-out infinite; }
-  .crow2.act .cc.key { box-shadow: inset 0 0 0 4px #2c416d; }
+  
+     
+  
+
   @keyframes crowPulse { 50% { transform: translateY(-3px); } }
-  .ckey { margin-top: 10px; font-size: 27px; font-weight: 700; text-align: center; max-width: 960px; line-height: 1.25; }
-  .ckey b { font-weight: 900; } .ckey .mask { letter-spacing: 3px; color: #ba2127; font-weight: 900; }
-  .se-ex .chip { padding: 5px 20px; border-radius: 999px; font-size: 32px; font-weight: 800; background: #527bbe; color: #1f1f1f; }
+   
+  
   #segchip { position: absolute; left: 56px; top: 258px; z-index: 6; font-size: 24px; font-weight: 900; padding: 6px 18px; border-radius: 999px;
              background: rgba(0,0,0,.35); color: #fff; display: none; }
   #segchip.on { display: block; }
@@ -784,41 +506,32 @@
   #breakScr .kindtag { margin-top: 10px; font-size: 34px; font-weight: 900; color: #ffd34d; }
   /* Ghép chữ: thẻ âm tiết xáo trộn */
   .tiles { margin-top: 40px; margin-bottom: 30px; display: none; gap: 22px; justify-content: center; flex-wrap: wrap; }
-  .wrap.scr2 .tiles { display: flex; }
-  .wrap.scr2 .slots { display: none; }
-  .tile { width: 150px; height: 160px; border-radius: 28px; display: grid; place-items: center; font-size: 100px; font-weight: 900;
-          background: #fff; color: #2a1846; box-shadow: 0 10px 0 #9b6bd6; animation: pop .35s ease-out; }
-  .tile:nth-child(2n) { transform: rotate(-4deg); } .tile:nth-child(3n) { transform: rotate(5deg); }
-  .tiles.many { gap: 16px; } .tiles.many .tile { width: 116px; height: 130px; font-size: 80px; }
-  .tiles.rev .tile { background: var(--green); color: #05301b; box-shadow: 0 10px 0 #1f9c5e; transform: none; }
-  .tile { position: relative; }
-  .tile .no { position: absolute; top: -18px; left: -14px; width: 56px; height: 56px; border-radius: 50%; background: #ffd34d; color: #2a1846;
-              font: 900 36px/56px 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', sans-serif; font-style: normal; text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.3); }
-  .tile .hk { position: absolute; bottom: -34px; left: 0; right: 0; font: 900 22px 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', sans-serif; font-style: normal; color: #ffd34d; }
-  .tile.first { box-shadow: 0 10px 0 #9b6bd6, inset 0 0 0 6px #ffd34d; }
+
+  .tiles.many { gap: 16px; } 
+
   /* So găng 2 đội */
-  #teamBox { display: none; margin-top: 26px; width: 100%; }
-  .wrap.team #teamBox { display: block; }
+  
+  
   .wrap.team .panels { display: none; }
-  .tug { position: relative; height: 70px; border-radius: 999px; overflow: hidden; display: flex; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
-  .tug .a { background: #ff4d6d; transition: flex-grow .6s ease-out; display: flex; align-items: center; padding-left: 24px; font-size: 36px; font-weight: 900; }
-  .tug .b { background: #3d7bff; transition: flex-grow .6s ease-out; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; font-size: 36px; font-weight: 900; }
-  .tug .mid { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 6px; background: #fff; transform: translateX(-50%); }
-  .tcols { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .tcol { border-radius: 26px; padding: 16px 18px; min-height: 360px; background: rgba(0,0,0,.25); }
-  .tcol h3 { font-size: 40px; font-weight: 900; text-align: center; }
-  .tcol h3 small { display: block; font-size: 22px; font-weight: 800; color: var(--muted); }
-  .tcol .fans { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .tcol .fan { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; }
-  .tcol .fan .av { width: 54px; height: 54px; border-radius: 50%; flex: none; background: #42578b center/cover; display: grid; place-items: center; font-size: 24px; font-weight: 900; border: 3px solid #fff; }
-  .tcol .fan .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tcol .fan .pt { color: #ffd34d; }
-  .tcol .join { margin-top: 10px; text-align: center; font-size: 24px; font-weight: 800; color: #fff; opacity: .85; }
-  .teamwin { margin-top: 26px; width: 100%; border-radius: 30px; padding: 20px 24px; background: rgba(0,0,0,.3); text-align: center; }
-  .teamwin .t { font-size: 52px; font-weight: 900; color: #ffd34d; }
-  .teamwin .sc { font-size: 32px; font-weight: 800; margin-top: 4px; }
-  .teamwin .faces { margin-top: 14px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .teamwin .faces .av { width: 84px; height: 84px; border-radius: 50%; border: 4px solid #ffd34d; background: #42578b center/cover; display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Màn nghỉ giữa lượt + màn vinh danh: phủ khung, dưới thẻ cảm ơn quà */
   .scr { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center;
@@ -947,7 +660,6 @@
     <div class="tag" id="pTag">Kết thúc lượt 1</div>
     <h1 class="ptitle"><span class="g">Vinh danh</span><span class="in" aria-hidden="true">Vinh danh</span><span class="sh" aria-hidden="true">Vinh danh</span></h1>
     <div class="pfan" id="pPodium"></div>
-    <div class="teamwin" id="pTeam" hidden></div>
     <div class="awards" id="pAwards"></div>
     <div class="appcard">
       <img class="ic" src="img/hanzii-mark.webp" alt="Hanzii">
@@ -977,19 +689,12 @@
     <div class="q" id="q">…</div>
     <div class="sub" id="sub">nghĩa là gì?</div>
     <div class="timer"><div class="bar"><i id="bar"></i></div><div class="secs" id="secs">15</div></div>
-    <div id="huntbox"><div class="hwrap" id="hwrap"><div class="hgrid" id="hgrid"></div><div id="hfx"></div></div><div class="hmana" id="hmana"></div><div class="hchips" id="hchips"></div></div>
-    <div id="crossbox"><div class="cgrid" id="cgrid"></div><div class="ckey" id="ckey"></div></div>
     <div class="slots" id="slots"></div>
     <div class="tiles" id="tiles"></div>
     <div class="opts" id="opts"></div>
-    <div id="lessonbox"><div class="mean" id="lMean"></div><div class="ex" id="lEx"></div><div class="done" id="lDone"></div></div>
     <div class="howto" id="howto"></div>
     </div>
-    <div id="teacher"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="bubble" id="tBubble"></div></div>
-    <div id="room"></div>
     <div id="hall" hidden></div>
-    <div id="rank"><h3>🏆 Xếp hạng</h3><div id="rankL"></div></div>
-    <div id="teamBox"><div class="tug" id="tug"></div><div class="tcols" id="tcols"></div></div>
     <div id="strip"><div id="stripTrack"></div><i class="sfin"></i></div>
     <div class="panels">
       <div class="panel">
@@ -1001,7 +706,6 @@
         <div id="feed"></div>
       </div>
     </div>
-    <div id="fillx"></div>
     <div class="footer">
       <span>🎁 Tặng quà: <b>+điểm & x2 cho 3 câu</b></span>
       <span class="brand">Ôn từ trong app <b>Hanzii</b> 📲</span>
@@ -1052,7 +756,7 @@ let skinTr = null, skinFin = null;
 // Cùng cách với skinHold: màn chơi đang hiện đứng yên tới lúc lớp phủ che kín rồi mới dựng câu về đích; boostFx của từng game chỉ điền chữ.
 // Màn chơi có giao diện lửa "về đích" không (chỉ trong lúc hỏi và công bố):
 //   ván tăng tốc Thế chữ, bảng cuối Bricky, câu đỏ Thêm bớt 1 chữ; Word: câu cuối = chặng về đích; chặng về đích dùng chung (server.js markFinish).
-const fireOf = (s) => ['question', 'reveal'].includes(s.phase) && (((s.q?.mode === 'chain' || s.q?.mode === 'bricky') && !!s.q.final) || (s.q?.mode === 'oneletter' && !!s.q.red) || !!s.race?.final || !!s.fin);
+const fireOf = (s) => ['question', 'reveal'].includes(s.phase) && (!!s.race?.final || !!s.fin);
 function skinFinRun() {
   const el = document.querySelector('.skinfin');
   if (!el) return false;
@@ -1121,9 +825,7 @@ function unlockAudio() { if (muted) return; if (!actx) { actx = new (window.Audi
 // --use-fake-ui-for-media-stream --use-fake-device-for-media-stream nên tự được quyền, không đụng micro thật.
 // Không chuyển được: giọng đọc của trình duyệt (speechSynthesis, chỉ dùng khi VieNeu hỏng) → vẫn ra loa máy, không lên sóng.
 // Tên cửa sổ có tên kênh (theo bộ game, giống KENH trong stats.js): chạy nhiều kênh một máy thì LIVE Studio chọn đúng cửa sổ để quay
-const kenhTen = (p) => { const has = (id) => p.some((x) => x.id === id);
-  const k = has('scramble') || has('chain') ? 'Dưới 450' : has('fillin') || has('errhunt') ? '450–650' : has('dictate') ? '650–800' : has('speedread') ? '800+' : '';
-  return k ? `${k} · ` : ''; };
+const kenhTen = () => '';
 const sinkWant = (qs.get('loa') || '').trim().toLowerCase();
 let sinkId = '';
 const setSink = (el) => { if (sinkId && el?.setSinkId) el.setSinkId(sinkId).catch(() => {}); return el; };
@@ -1258,37 +960,18 @@ function renderOutro(s) {
 const initial = (n) => esc([...String(n || '?')][0].toUpperCase());
 const avatar = (p) => p.avatar ? `<div class="av" style="background-image:url('${esc(encodeURI(String(p.avatar)).replace(/'/g, '%27'))}')"></div>` : `<div class="av">${initial(p.name)}</div>`;
 
-const isClass = (s) => (s.seg ? s.seg.id === 'class' : s.cfg.style === 'class');
 const SEG_RULES = {
-  quiz: null, class: null,
   // ---- Bản Hanzii ----
   zhpinyin: [`🔤 Hiện <b>chữ Hán</b> kèm nghĩa · gõ <b>pinyin</b> vào bình luận`, `✅ Không cần dấu thanh: <b>xuexi</b> = <b>xué xí</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được · chữ cái gợi ý mở dần`],
   zhhanzi: [`✍️ Cho <b>nghĩa + pinyin</b> · gõ <b>chữ Hán</b> vào bình luận`, `⌨️ Bật <b>bàn phím tiếng Trung</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
   zhnghia: [`💬 Hiện <b>chữ Hán</b> · gõ <b>nghĩa tiếng Việt</b>`, `✅ Có dấu hay <b>không dấu</b> đều được · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
   zhnghe: [`🎧 Panda <b>đọc một từ</b>, không hiện chữ — nghe thật kỹ`, `💬 Gõ <b>A, B, C</b> hoặc <b>D</b> chọn <b>chữ Hán</b> đúng · nhanh nhất <b>+10</b>`, `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`],
-  scramble: [`🧩 Các <b>chữ cái bị xáo trộn</b>, ghép lại thành từ`, `💬 Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
   reverse: [`🔁 Hiện <b>nghĩa tiếng Việt</b>, chọn đúng <b>từ tiếng Anh</b>`, `💬 Gõ số <b>1, 2, 3 hoặc 4</b> · nhanh nhất <b>+10</b>`, `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`],
   listen: [`🎧 Panda <b>đọc từ tiếng Anh</b>, không hiện chữ — nghe thật kỹ`, `💬 Gõ số <b>1–4</b> chọn nghĩa đúng · nhanh nhất <b>+10</b>`, `🔁 Mỗi câu Panda đọc <b>2 lần</b>`],
   team: [`🥊 Gõ <b>tên đội</b> vào bình luận để vào đội`, `💬 Trả lời đúng (số <b>1–4</b>) = <b>kéo điểm cho đội</b>`, `🎁 Tặng quà: đội được <b>+10 đến +100</b> điểm`, `🏆 Đội thắng: <b>cả đội +10</b> bảng vàng`],
   type: [`🎧 Nghe Panda đọc + nhìn <b>nghĩa tiếng Việt</b>`, `✍️ Gõ <b>từ tiếng Anh</b> vào bình luận · nhanh nhất <b>+10</b>`, `🔤 Gợi ý mở dần <b>c _ _ _ _ _ t</b> · phải đúng chính tả`],
   // chữ theo Figma node 46:12 (12/11/2026)
   word: [`🛩️ Mỗi người một <b>máy bay</b> · gõ <b>A, B, C</b> hoặc <b>D</b>, đúng thì <b>tăng tốc</b>`, `⚡ Đúng nhanh nhất <b>+10 km/h</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`, `💥 Sai hoặc bỏ câu: <b>hỏng động cơ</b> · câu cuối <b>về đích</b>`],
-  hunt: [`🔎 Bảng chữ <b>16×16</b>: tìm từ theo hàng <b>ngang →</b> hoặc cột <b>dọc ↓</b>`, `💬 Gõ từ vào bình luận · ai gõ <b>trước</b> được <b>+2</b> mỗi từ`, `💥 Hết <b>30 giây</b> từ đã tìm <b>nổ</b>, chữ rơi xuống cho lượt mới`, `✨ Mỗi từ <b>+1 mana</b> · đủ <b>10 / 20 / 30</b>: tên lửa, bom, nổ bàn cờ`],
-  speedread: [`📰 Hiện <b>một văn bản ngắn</b> (email, thông báo, quảng cáo…) kèm <b>1 câu hỏi</b>`, `🔎 Tìm chi tiết trong bài rồi gõ <b>A, B, C</b> hoặc <b>D</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  dictate: [`🎧 Nghe <b>một câu tiếng Anh</b>, phát lặp lại, cách nhau 5 giây`, `💬 Gõ lại <b>cả câu</b> vào bình luận, cứ <b>2 giây</b> hiện thêm 1 chữ cái`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  errhunt: [`🔍 Câu có <b>đúng 1 từ sai</b> (chính tả hoặc ngữ pháp)`, `💬 Gõ <b>từ sai - từ đúng</b>, vd <b>goning - going</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  crossword: [`🔠 Mỗi hàng là <b>một từ tiếng Anh</b> theo nghĩa tiếng Việt, cột cam ghép thành <b>từ khoá</b>`, `💬 Gõ <b>chữ thường</b> giải hàng (<b>+10, +5, +3, +1</b>) · <b>CHỮ HOA</b> đoán từ khoá (<b>+50</b>)`, `🔓 Giải hơn <b>một nửa</b> số hàng mới được đoán từ khoá`],
-  fillin: [`✏️ Hiện <b>câu thiếu 1 từ</b>, chọn từ điền vào chỗ trống`, `💬 Gõ <b>A, B, C hoặc D</b> · nhanh nhất <b>+10</b>, rồi <b>+5</b>, <b>+3</b>, còn lại <b>+1</b>`, `🧠 Sau mỗi câu có <b>lời giải</b> và các lỗi hay nhầm`],
-  listenmean: [`🎧 Nghe audio <b>một lần</b> · chữ cái hiện sẵn <b>một nửa</b>, mỗi giây thêm 1`, `💬 Gõ <b>A, B, C hoặc D</b> chọn nghĩa đúng`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  chain: [`🔗 Đổi <b>1 chữ cái</b> để ra từ mới và <b>giữ từ</b> · chữ có <b>🔒</b> thì giữ nguyên`, `🏆 Hết <b>12 giây</b> không ai thế được, hoặc chuỗi đủ <b>40 từ</b>: người giữ từ thắng <b>+10</b>`, `🔥 Ván cuối <b>tăng tốc</b>: từ <b>5 chữ</b>, được đổi <b>2 chữ</b>`],
-  emoji: [`🤔 Nhìn <b>emoji</b>, đoán <b>từ tiếng Anh</b>`, `💬 Gõ từ vào bình luận · sai thì <b>gõ lại</b> được · chữ gợi ý <b>mở dần</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  flag: [`🚩 Nhìn <b>quốc kỳ</b>, đoán <b>tên nước</b>`, `💬 Gõ tên nước bằng <b>tiếng Anh</b> vào bình luận · sai thì <b>gõ lại</b> được`, `💡 Sau <b>10 giây</b> chưa ai đúng: hiện <b>4 đáp án gợi ý</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  irrfill: [`📝 Bảng động từ bất quy tắc <b>V1 – V2 – V3</b> khuyết <b>1 ô</b>`, `💬 Gõ <b>từ còn thiếu</b> vào bình luận · sai thì <b>gõ lại</b> được · chữ gợi ý <b>mở dần</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  haitu: [`🍎 Mỗi bảng <b>một chủ đề</b>: lưới <b>16 ảnh</b> kèm tên tiếng Việt`, `💬 Gõ <b>tên tiếng Anh</b> để hái · ai gõ đúng trước thì từ rụng, <b>+2</b>`, `🏆 Hết bảng ai <b>hái nhiều nhất</b> được <b>+5</b>`],
-  bricky: [`🧱 Cho <b>4–5 chữ cái</b>: ghép thành <b>từ tiếng Anh</b> từ 3 chữ trở lên`, `💬 Gõ từ vào bình luận · mỗi từ đúng <b>+1</b>, kể cả từ <b>ngoài bảng</b>`, `🏆 Người đầu tiên <b>điền đủ bảng</b> được <b>+10</b>`, `🔥 Bảng cuối: <b>6 chữ cái</b>, nhiều từ hơn, mọi điểm <b>×2</b>`],
-  oneletter: [`✂️ Chữ trên màn <b>viết sai</b>: <b>THÊM</b> hoặc <b>BỚT</b> đúng <b>1 chữ cái</b> để thành từ có nghĩa`, `💬 Gõ <b>cả từ</b> vào bình luận · sai thì <b>gõ lại</b> được`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`, `🔥 <b>Về đích</b> 3 câu cuối: từ <b>rất dễ nhầm</b>, điểm <b>×2</b>`],
-  irrfind: [`👀 Trong <b>4 động từ</b>, tìm từ <b>bất quy tắc</b>`, `💬 Gõ <b>A, B, C</b> hoặc <b>D</b> · chỉ tính <b>lần chọn đầu</b>`, `⚡ Nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
-  startend: [`🎯 Tìm <b>5 từ</b> bắt đầu / kết thúc bằng chữ cho trước`, `💬 Gõ cả 5 từ trong <b>một</b> bình luận, cách nhau bằng <b>dấu cách</b> hoặc <b>dấu phẩy</b>`, `⚡ Đúng nhanh nhất <b>+10</b> · rồi <b>+5</b>, <b>+3</b> · còn lại <b>+1</b>`],
 };
 // Dòng luật trên màn chuẩn bị: emoji đầu dòng đổi thành biểu tượng nét (theme-light.css vẽ bằng mask SVG, theo Figma node 46:12);
 // emoji chưa có biểu tượng thì giữ nguyên trong ô biểu tượng.
@@ -1300,40 +983,21 @@ function ruleRow(x) {
   return `<div><i class="ri${ic ? ' ri-' + ic : ''}">${ic ? '' : m[1]}</i><span>${x.slice(m[0].length)}</span></div>`;
 }
 function renderBreak(s) {
-  const cls = isClass(s), nx = s.next || s.seg;
+  const nx = s.next || s.seg;
   const prog = !!s.program;
-  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? `Lớp học <span>${esc(s.topic || 'HSK')}</span>` : `Đố từ vựng <span>${esc(s.topic || 'HSK')}</span>`;
-  $('bTag').textContent = (cls ? `Buổi học ${s.nextGame}` : `Lượt ${s.nextGame}`) + (s.topic ? ` · Chủ đề ${s.topic}` : '');
+  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : `Đố từ vựng <span>${esc(s.topic || 'HSK')}</span>`;
+  $('bTag').textContent = `Lượt ${s.nextGame}` + (s.topic ? ` · Chủ đề ${s.topic}` : '');
   $('bKind').textContent = prog && nx ? (nx.kind === 'học' ? '📚 Giờ học' : '🎉 Giờ giải trí') : '';
   $('bLineup').innerHTML = prog ? s.program.map((x) => `<span class="${x.id === nx.id ? 'now' : ''}">${x.icon} ${esc(x.name)}</span>`).join('') : '';
   if (prog && SEG_RULES[nx.id]) {
     // dòng đầu (số câu · giây mỗi câu) và dòng cuối (Top 3) theo Figma node 46:12: "10 câu · 10s/câu", "Top 3 người điểm cao nhất…"
-    const don = nx.id === 'hunt' ? 'lượt' : 'câu';
-    $('bRules').innerHTML = [nx.id === 'chain' ? `🔗 <b>${nx.total} ván</b> · mỗi lượt <b>${nx.sec} giây</b>` : nx.id === 'crossword' ? `🔠 <b>1 ô chữ</b> · mỗi hàng <b>${nx.sec} giây</b>` : nx.id === 'speedread' ? `📰 <b>${nx.total}</b> bài - ${nx.sec}s/bài` : `⏱ <b>${nx.total || s.cfg.questions}</b> ${don} - ${nx.sec || s.cfg.roundSec}s/${don}`, ...SEG_RULES[nx.id],
-      ...(nx.fin ? [`🔥 <b>Về đích</b>: ${nx.id === 'crossword' ? 'hàng cuối / vòng từ khoá' : `${nx.fin.unit.toLowerCase()} cuối`}, điểm <b>×${nx.fin.mult}</b>`] : []),
+    const don = 'câu';
+    $('bRules').innerHTML = [`⏱ <b>${nx.total || s.cfg.questions}</b> ${don} - ${nx.sec || s.cfg.roundSec}s/${don}`, ...SEG_RULES[nx.id],
+      ...(nx.fin ? [`🔥 <b>Về đích</b>: ${nx.fin.unit.toLowerCase()} cuối, điểm <b>×${nx.fin.mult}</b>`] : []),
       `❤️ Thả tim · chia sẻ · theo dõi cũng được <b>cộng điểm</b>`, // bản Hanzii: điểm tương tác (server.js onEngage)
-      ...(nx.id === 'team' ? [] : [`🏆 <b>Top 3</b> người điểm cao nhất sẽ được vinh danh`])]
+      `🏆 <b>Top 3</b> người điểm cao nhất sẽ được vinh danh`]
       .map(ruleRow).join('');
-  } else if (cls) {
-    $('bRules').innerHTML = [
-      `🙋 <b>Bình luận</b> để vào lớp — có chỗ ngồi riêng`,
-      `📖 Panda Hanzii dạy <b>3 từ mới</b> → kiểm tra ngay`,
-      `💬 Gõ số <b>1–4</b> chọn nghĩa · đúng nhanh <b>+10</b>`,
-      `⭐ Được Panda <b>gọi tên</b> mà đúng: <b>+5</b>`,
-      `🏆 Hết buổi: <b>vinh danh Top 3</b> học sinh giỏi`,
-    ].map(ruleRow).join('');
-  } else $('bRules').innerHTML = [
-    `⏱ <b>${s.cfg.questions} câu</b> · mỗi câu <b>${s.cfg.roundSec} giây</b>`,
-    ...(s.cfg.mode === 'mcq' ? [
-      `💬 Gõ số <b>1, 2, 3 hoặc 4</b> vào bình luận — đúng nhanh nhất <b>+10</b>`,
-      `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`,
-    ] : [
-      `💬 Nghe đọc, gõ <b>từ tiếng Anh</b> vào bình luận — nhanh nhất <b>+10</b>`,
-      `🔤 Gợi ý chữ cái mở dần · phải đúng chính tả`,
-    ]),
-    `🎁 Tặng quà: <b>+điểm & x2</b> cho 3 câu tới`,
-    `🏆 Hết lượt: <b>vinh danh Top 3</b> lên màn hình`,
-  ].map(ruleRow).join('');
+  }
   $('bGold').style.display = s.board.length ? '' : 'none';
   $('bBoard').innerHTML = s.board.map((p, i) =>
     `<div class="row"><span class="rk">${i + 1}</span><span class="nm">${esc(p.name)}${p.wins ? `<span class="wins">🏆×${p.wins}</span>` : ''}</span><span class="pt">${p.score}</span></div>`).join('');
@@ -1367,21 +1031,11 @@ function countUp(el, to, delay, dur = 800) {
 function renderPodium(s, entering) {
   const p = s.podium, scr = $('podiumScr');
   $('pTag').textContent = p.seg && s.program ? `Kết thúc ${p.seg.icon} ${p.seg.name}` : `Kết thúc lượt ${p.no}`;
-  const key = JSON.stringify([p.no, p.top, p.fastest, p.gifters, p.cross, p.chain, p.stats, p.teams, p.teamWin]);
+  const key = JSON.stringify([p.no, p.top, p.fastest, p.gifters, p.stats]);
   if (scr.dataset.k !== key) {
     scr.dataset.k = key;
-    const pt = $('pTeam');
-    pt.hidden = !p.teams;
-    scr.classList.toggle('team', !!p.teams);
-    if (p.teams) {
-      const w = p.teamWin != null ? p.teams[p.teamWin] : null;
-      pt.innerHTML = w
-        ? `<div class="t">${w.icon} Đội ${esc(w.name)} thắng!</div><div class="sc">${p.teams[0].icon} ${p.teams[0].score} — ${p.teams[1].score} ${p.teams[1].icon} · cả đội +10 điểm bảng vàng</div>` +
-          `<div class="faces">${w.top.slice(0, 6).map(avatar).join('')}</div>`
-        : `<div class="t">🤝 Hai đội hoà!</div><div class="sc">${p.teams[0].icon} ${p.teams[0].score} — ${p.teams[1].score} ${p.teams[1].icon}</div>`;
-    }
     // ba thẻ: hạng 2 bên trái, hạng 3 bên phải, quán quân ở giữa nằm trên cùng. Thiếu người thì bỏ thẻ đó
-    const unit = p.chain ? 'THẮNG' : 'ĐÚNG';
+    const unit = 'ĐÚNG';
         const card = (i) => { const x = p.top[i]; return !x ? '' : `<div class="pstep s${i + 1}"><div class="pplane" style="--c:${planeColor(x.name)}"><span class="sv">${PLANE_SVG}</span></div>` +
       `<div class="pbase"><span class="no">${i + 1}</span>${avatar(x)}<div class="nm${[...x.name].length > 9 ? ' long' : ''}">${esc(x.name)}</div>` +
       `<div class="sc"><div class="a"><b data-n="${x.score}">${x.score}</b><span>${p.seg?.id === 'word' ? 'KM/H' : 'ĐIỂM'}</span></div><div class="b"><b>${x.correct}</b><span>${unit}</span></div></div></div></div>`; };
@@ -1391,11 +1045,9 @@ function renderPodium(s, entering) {
       : '<div class="pwait">Bục vinh danh đang chờ bạn!<span>Lượt sau gõ đáp án vào bình luận nhé!</span></div>';
     // hai ô thông tin + các dòng phụ (quà, từ khoá ô chữ)
     const tiles = [], lines = [];
-    if (p.chain) tiles.push(pTile('link', 'Chuỗi dài nhất', `${p.chain.longest} từ`, `kỷ lục: ${p.chain.record.len || 0} từ`));
-    else if (p.fastest) tiles.push(pTile('bolt', 'Nhanh tay nhất', esc(p.fastest.name), `${p.fastest.first} lần trả lời đầu tiên`));
-    tiles.push(pTile('users', 'Lượt này', `${p.stats.players} người chơi`, p.chain ? `${p.chain.matches.length} ván` : `${p.stats.questions} câu · ${p.stats.correct} lượt đúng`));
+    if (p.fastest) tiles.push(pTile('bolt', 'Nhanh tay nhất', esc(p.fastest.name), `${p.fastest.first} lần trả lời đầu tiên`));
+    tiles.push(pTile('users', 'Lượt này', `${p.stats.players} người chơi`, `${p.stats.questions} câu · ${p.stats.correct} lượt đúng`));
     if (p.gifters.length) lines.push(`${pIcon('gift', 30)}<span class="names">Cảm ơn quà: <b>${p.gifters.map((g) => esc(g.name)).join(', ')}</b></span>`);
-    if (p.cross) lines.push(`${pIcon('key', 30)}<span class="names">Từ khoá: <b>${esc(p.cross.key.toUpperCase())}</b> · ${p.cross.keyBy ? `giải bởi <b>${esc(p.cross.keyBy)}</b>` : 'chưa ai giải được'}</span><span>${p.cross.solved}/${p.cross.n} hàng</span>`);
     $('pAwards').innerHTML = `<div class="ptiles">${tiles.join('')}</div>` + lines.map((l, i) => `<div class="pline" style="--i:${i + 1}">${l}</div>`).join('');
     scr.classList.toggle('dense', lines.length > 1); // hai dòng phụ: ẩn dòng "lượt sau sắp bắt đầu" cho vừa vùng an toàn
   }
@@ -1450,7 +1102,6 @@ function render() {
   // ván tăng tốc / bảng cuối / chặng về đích: giao diện lửa CHỈ trong lúc hỏi và công bố. Đặt trước các nhánh return của màn chờ / vinh danh / cảm ơn
   // để những màn đó luôn về nền thường (19/11/2026 người dùng: vinh danh sau về đích phải nền thường, không nền đỏ).
   $('stage').classList.toggle('fire', fireOf(s));
-  $('stage').classList.toggle('hsky', s.q?.mode === 'hunt' && ['question', 'reveal'].includes(s.phase) && !$('stage').classList.contains('fire')); // Săn từ: nền mây trôi (về đích thì nhường nền lửa)
   raceUpdate(s);
   if (s.phase === 'outro') { $('breakScr').classList.remove('on'); $('podiumScr').classList.remove('on'); return renderOutro(s); }
   $('outro').classList.remove('on');
@@ -1470,36 +1121,16 @@ function render() {
   $('podiumScr').classList.toggle('on', s.phase === 'podium');
   if (s.phase === 'break') { if (changed && s.endsAt != null) say(LINES.intro(s), { interrupt: true }); return renderBreak(s); }
   if (s.phase === 'podium') return renderPodium(s, changed);
-  const room = isClass(s);
-  document.querySelector('.wrap').classList.toggle('room', room);
-  document.querySelector('.wrap').classList.toggle('team', !!s.teams);
-  document.querySelector('.wrap').classList.toggle('scr2', s.q?.mode === 'scramble');
-  document.querySelector('.wrap').classList.toggle('hunt', s.q?.mode === 'hunt');
-  document.querySelector('.wrap').classList.toggle('chain', s.q?.mode === 'chain');
-  const fillish = s.q?.wq?.t === 'fill' || s.q?.wq?.t === 'read' || s.q?.mode === 'errhunt' || s.q?.mode === 'dictate';
-  document.querySelector('.wrap').classList.toggle('fillrev', fillish && s.phase === 'reveal');
-  document.querySelector('.wrap').classList.toggle('fill', fillish);
-  document.querySelector('.wrap').classList.toggle('cross', s.q?.mode === 'cross');
-  document.querySelector('.wrap').classList.toggle('readq', s.q?.wq?.t === 'read');
-  document.querySelector('.wrap').classList.toggle('irrf', s.q?.mode === 'irrfill');
-  document.querySelector('.wrap').classList.toggle('brk', s.q?.mode === 'bricky');
-  document.querySelector('.wrap').classList.toggle('frt', s.q?.mode === 'haitu');
-  document.querySelector('.wrap').classList.toggle('frev', s.q?.mode === 'haitu' && s.phase === 'reveal');
-  document.querySelector('.wrap').classList.toggle('one', s.q?.mode === 'oneletter');
-  if (s.teams) renderTeams(s);
-  document.querySelector('.wrap').classList.toggle('teach', s.phase === 'teach');
-  if (room) renderRoom(s);
-  if (s.phase === 'teach') return renderTeach(s, changed);
   if (changed) {
     if (s.phase === 'question') {
       beep(660, .12); setTimeout(() => beep(990, .18), 120); seenFeed = 0;
-      const ln0 = room ? LINES.classQuestion(s) : LINES.question(s);
+      const ln0 = LINES.question(s);
       // về đích dùng chung: trễ 1,6 giây cho khớp màn chuyển, đọc câu mở chặng rồi mới đọc câu hỏi như thường
       const ln = s.fin?.first ? [1600, kb('ve_dich', { x: s.fin.unit === 'Từ khoá' ? 'vòng từ khoá' : `${s.fin.unit.toLowerCase()} cuối` }), 300, ...ln0] : ln0;
       if (ln.length) say(ln, { interrupt: true });
     }
     if (s.phase === 'reveal') {
-      say(room && s.q.mode === 'mcq' ? LINES.classReveal(s) : LINES.reveal(s), { interrupt: true });
+      say(LINES.reveal(s), { interrupt: true });
       setTimeout(() => { const r = document.querySelector('.opts.rev .opt.right'); if (r && r.offsetParent) { const p = stagePos(r); sparks(p.x, p.y, 20, true); beep(988, .12, .12); setTimeout(() => beep(1318, .2, .12), 120); } }, 80);
     }
   }
@@ -1507,7 +1138,7 @@ function render() {
   $('prev').innerHTML = s.prev
     ? `Câu trước: <b class="ko">${esc(s.prev.w)}</b> = ${esc(s.prev.m)} · ${s.prev.n} người đúng`
     : 'Gõ đáp án vào bình luận để ghi điểm!';
-  $('pill').textContent = room ? `✏️ Kiểm tra · Câu ${s.game.qNo}/${s.game.total}` : s.q?.mode === 'chain' && s.q.final ? `🔥 TĂNG TỐC · Ván ${s.q.match}/${s.game.total}` : s.q?.mode === 'bricky' && s.q.final ? `🔥 BẢNG CUỐI · điểm ×${s.q.mult}` : s.q?.mode === 'oneletter' && s.q.red ? `🔥 VỀ ĐÍCH · Câu ${s.q.redNo}/${s.q.redN} · điểm ×${s.q.mult}` : s.program && s.seg ? `${s.seg.icon} ${s.seg.name} · ${{ hunt: 'Lượt', chain: 'Ván', bricky: 'Bảng', haitu: 'Bảng' }[s.seg.id] || 'Câu'} ${s.q?.mode === 'chain' ? s.q.match : s.game.qNo}/${s.game.total}` : `Lượt ${s.game.no} · Câu ${s.game.qNo}/${s.game.total}`;
+  $('pill').textContent = s.program && s.seg ? `${s.seg.icon} ${s.seg.name} · Câu ${s.game.qNo}/${s.game.total}` : `Lượt ${s.game.no} · Câu ${s.game.qNo}/${s.game.total}`;
   if (s.race?.final) $('pill').textContent = `🔥 VỀ ĐÍCH · Câu ${s.game.qNo}/${s.game.total}`;
   if (s.fin) {
     const fu = s.fin.unit === 'Từ khoá' ? 'Vòng từ khoá' : `${s.fin.unit} cuối`;
@@ -1518,23 +1149,10 @@ function render() {
       boostFx(null, { title: 'VỀ ĐÍCH', sub: `<b>${fu}</b> · mọi điểm <em class="two">×${s.fin.mult}</em>` });
     }
   }
-  const mcq = s.q.mode === 'mcq' || s.q.mode === 'startend' || s.q.mode === 'chain' || s.q.mode === 'errhunt' || s.q.mode === 'dictate'; // Start or End, Thế chữ dùng chung bố cục khung trắc nghiệm (ô dưới thay 4 đáp án)
+  const mcq = s.q.mode === 'mcq';
   document.querySelector('.wrap').classList.toggle('mcq', mcq);
-  if (s.q.mode === 'startend') { renderStartEnd(s); return renderSide(s); }
-  if (s.q.mode === 'errhunt') { renderErr(s); renderFillx(s); return renderSide(s); }
-  if (s.q.mode === 'dictate') { renderDict(s); renderFillx(s); return renderSide(s); }
-  if (s.q.mode === 'cross') { renderCross(s); renderSide(s); for (const id of ['board', 'feed']) [...$(id).children].slice(2).forEach((n) => n.remove()); return; }
-  if (s.q.mode === 'hunt') { renderHunt(s); renderSide(s); for (const id of ['board', 'feed']) [...$(id).children].slice(3).forEach((n) => n.remove()); return; } // 3 hàng vừa khít ô thấp của khung này
-  if (s.q.mode === 'chain') return renderChain(s);
-  if (mcq) { renderMcq(s); renderFillx(s); return renderSide(s); }
-  if (s.q.mode === 'scramble') return renderScramble(s);
+  if (mcq) { renderMcq(s); return renderSide(s); }
   if (s.q.mode === 'zhtype') return renderZh(s);
-  if (s.q.mode === 'emoji') return renderEmoji(s);
-  if (s.q.mode === 'flag') return renderFlag(s);
-  if (s.q.mode === 'irrfill') return renderIrrFill(s);
-  if (s.q.mode === 'bricky') return renderBricky(s);
-  if (s.q.mode === 'haitu') return renderHaiTu(s);
-  if (s.q.mode === 'oneletter') return renderOneLetter(s);
   const q = s.q.m;
   $('q').textContent = q.charAt(0).toUpperCase() + q.slice(1);
   $('q').className = 'q' + (q.length > 18 ? ' xlong' : q.length > 11 ? ' long' : '');
@@ -1585,422 +1203,23 @@ function renderZh(s) {
   renderSide(s);
 }
 
-// ---- Đoán emoji ----
-// s.q.slots = mảng từ, mỗi từ là mảng ô {ch, kind}. Cỡ ô theo tổng số chữ cái: từ đơn tới 12 chữ và cụm từ đều vừa bề ngang thẻ (888px).
-const EMO_T = { ghep: 'Từ ghép', mota: 'Đoán từ', cum: 'Cụm từ' };
-function renderEmoji(s) {
-  const rev = s.phase === 'reveal', q = s.q, nw = q.slots.length;
-  $('q').textContent = q.e;
-  $('q').className = 'q emo';
-  $('sub').innerHTML = rev ? `Nghĩa: <b>${esc(q.m)}</b>` : `${EMO_T[q.t] || 'Đoán từ'} · ${nw > 1 ? `${nw} từ, ` : ''}${q.n} chữ cái`;
-  const sl = $('slots');
-  sl.className = 'slots emo' + (rev ? ' reveal' : '') + (q.n + nw - 1 > 7 ? ' xmany' : q.n + nw - 1 > 5 ? ' many' : '');
-  const html = q.slots.map((w) => `<div class="wd">${w.map((x) => `<div class="slot ${x.kind} ko">${esc(x.ch)}</div>`).join('')}</div>`).join('');
-  if (sl.innerHTML !== html) sl.innerHTML = html;
-  $('howto').innerHTML = rev ? `Đáp án: <b style="color:var(--green)">${esc(q.w)}</b> · ${s.winners} người đoán đúng` :
-    `Gõ <b>từ tiếng Anh</b> vào bình luận · sai thì gõ lại`;
-  renderSide(s);
-}
+ // ảnh làm nền ô (bản thử 20/11); ?o=anh = kiểu cũ (ảnh nằm trong ô)
 
-// ---- Đoán quốc kỳ (26/11/2026) ----
-// s.q.img = ảnh cờ. s.q.options = 4 tên nước, chỉ có sau 10 giây mà chưa ai đoán đúng (server chốt); ô gợi ý KHÔNG gắn chữ A–D vì người xem
-// phải gõ tên nước bằng tiếng Anh chứ không gõ chữ cái. Chưa tới mốc (s.q.optsAt) thì chỗ đó ghi "gợi ý sau N giây" và tự đếm.
-// Công bố: tên tiếng Anh thay câu hỏi dưới cờ, tên tiếng Việt ở dòng phụ, ô gợi ý đúng (nếu đang hiện) tô xanh.
-let flagView = { key: '', opts: false }, flagTimer = 0;
-function renderFlag(s) {
-  const rev = s.phase === 'reveal', q = s.q, key = `${s.game.no}.${s.game.qNo}`;
-  const el = $('q'), html = `<img class="fl" src="${esc(q.img)}" alt="">${rev ? `<b class="fn ko${q.w.length > 14 ? ' lg' : ''}">${esc(q.w)}</b>` : ''}`;
-  el.className = 'q flagq' + (rev ? ' rev' : '');
-  if (el.innerHTML !== html) el.innerHTML = html;
-  const won = s.winners ? `${s.winners} người đoán đúng` : 'Chưa ai đoán đúng';
-  $('sub').innerHTML = rev ? (q.m && q.m !== q.w ? `Tiếng Việt: <b>${esc(q.m)}</b>` : won) : 'Đây là quốc kỳ nước nào?';
-  $('slots').innerHTML = '';
-  const op = $('opts'), on = !!q.options;
-  op.className = 'opts flago' + (on ? '' : ' wait') + (rev ? ' rev' : '');
-  const oh = on ? q.options.map((o, i) => `<div class="opt${rev && i === q.answer ? ' right' : ''}"><span class="t ko${o.length > 14 ? ' sm' : ''}">${esc(o)}</span></div>`).join('')
-    : !rev && q.optsAt ? '<div class="fw">💡 Chưa ai đoán ra thì <b id="flagIn"></b> giây nữa có <b>4 đáp án gợi ý</b></div>'
-    : !rev && s.winners ? '<div class="fw">✅ Đã có người đoán đúng · câu này <b>không có gợi ý</b></div>' : '';
-  if (op.innerHTML !== oh) op.innerHTML = oh;
-  if (flagView.key !== key) flagView = { key, opts: false };
-  if (on && !rev && !flagView.opts) { // 4 gợi ý vừa bật: Panda nhắc một câu
-    flagView.opts = true;
-    beep(880, .12, .12); setTimeout(() => beep(1175, .16, .12), 120);
-    say([kb('goi_y_flag')]);
-  }
-  clearInterval(flagTimer);
-  const cd = () => {
-    const b = $('flagIn');
-    if (!b) return clearInterval(flagTimer); // đã sang màn khác
-    b.textContent = Math.max(1, Math.ceil((q.optsAt - (state?.paused ? state.pausedAt : Date.now() + clockSkew)) / 1000));
-  };
-  if (!on && !rev && q.optsAt) { cd(); flagTimer = setInterval(cd, 250); }
-  $('howto').innerHTML = rev ? (q.m && q.m !== q.w ? won : '') :
-    on ? `Chọn 1 trong 4 tên rồi <b>gõ lại tên đó</b> vào bình luận` : `Gõ <b>tên nước bằng tiếng Anh</b> vào bình luận · sai thì gõ lại`;
-  renderSide(s);
-}
 
-// ---- Chia động từ (game Động từ bất quy tắc, mode "Chia từ") ----
-// s.q.rows = 3 hàng [V1, V2, V3]; hàng s.q.at là hàng đố, ô s.q.col của hàng đó là null (đáp án không gửi lúc hỏi) và vẽ bằng s.q.slots.
-// Cột có ô khuyết rộng hơn (1.45fr) để đáp án 10 chữ cái vẫn đủ chỗ cho ô chữ.
-const IRR_HEAD = [['V1', 'nguyên mẫu'], ['V2', 'quá khứ'], ['V3', 'phân từ II']];
-function renderIrrFill(s) {
-  const rev = s.phase === 'reveal', q = s.q, n = q.slots.length;
-  const lw = Math.min(54, Math.floor((338 - 4 * (n - 1)) / n));
-  const cell = (x) => `<span class="ic ko${x.length > 8 ? ' lg' : ''}">${esc(x)}</span>`;
-  const gap = rev ? `<span class="ic gap ko${q.w.length > 8 ? ' lg' : ''}">${esc(q.w)}</span>`
-    : `<span class="ic gap ko" style="--lw:${lw}px">${q.slots.map((x) => `<b class="lt${x.ch ? ' on' : ''}">${esc(x.ch)}</b>`).join('')}</span>`;
-  const html = `<div class="irt${rev ? ' rev' : ''}" style="${[0, 1, 2].map((c) => `--c${c}:${c === q.col ? 1.45 : 1}fr`).join(';')}">` +
-    `<div class="ih">${IRR_HEAD.map(([a, b]) => `<span>${a}<i>${b}</i></span>`).join('')}</div>` +
-    q.rows.map((r, i) => `<div class="ir ${i === q.at ? 'qq' : 'ex'}">${r.map((x) => (x == null ? gap : cell(x))).join('')}</div>`).join('') + '</div>';
-  const el = $('q');
-  el.className = 'q irrt';
-  if (el.innerHTML !== html) el.innerHTML = html;
-  $('sub').innerHTML = `Nghĩa: <b>${esc(q.m)}</b>`;
-  $('slots').innerHTML = '';
-  $('howto').innerHTML = rev ? `Đáp án: <b style="color:var(--green)">${esc(q.w)}</b> · ${s.winners} người chia đúng` :
-    `Gõ <b>từ còn thiếu</b> (${n} chữ cái) vào bình luận · sai thì gõ lại`;
-  renderSide(s);
-}
-
-// ---- Hái từ ----
-// s.q.tiles = 16 ô { k (chữ ô), img, vi, n (số chữ cái) }; đã có người hái thêm { w, by }; tới mức gợi ý thêm { h (chữ đầu) }; công bố thêm { w }.
-// Lưới dựng một lần cho mỗi bảng, sau đó chỉ đổi ô nào đổi trạng thái để hiệu ứng quả rơi không bị cắt ngang.
-// Flash card lúc công bố: dựng một lần mỗi bảng. Thẻ i chạy từ phải vào giữa (18% thời gian của thẻ), đứng giữa màn (64%), trôi sang trái (18%);
-// thẻ sau bắt đầu vào khi thẻ trước bắt đầu ra. Thời gian chia đều cho vừa hết lượt công bố (server cho dài theo số thẻ). Thẻ tới giữa thì Panda đọc từ.
-// Cỡ chữ trên flash card theo độ dài, để chữ dài (hand sanitizer, trung tâm mua sắm) vẫn nằm gọn trong 528px: ước bề rộng một ký tự ≈ k × cỡ chữ.
-const fcFont = (text, max, k) => Math.max(36, Math.min(max, Math.floor(528 / (Math.max(1, [...String(text)].length) * k))));
-function haituTicker(s, box, key) {
-  if (!box || box.dataset.k === key) return;
-  box.dataset.k = key;
-  (haituTicker.timers || []).forEach(clearTimeout);
-  haituTicker.timers = [];
-  const left = s.q.tiles.filter((t) => !t.by), q = s.q;
-  const head = q.bonus ? `<small>🏆 ${esc(q.bonus.name)} hái nhiều nhất: ${q.bonus.n} từ +${q.bonus.pts}</small>` : '';
-  if (!left.length) { box.innerHTML = `<div class="all">🎉 Cả bảng đã được hái hết!${head ? `<br>${head}` : ''}</div>`; return; }
-  box.innerHTML = `<h3>📚 Học ${left.length} từ mới · ${esc(q.topic)}${head}</h3>` +
-    left.map((t, i) => `<div class="fcard"><i>${i + 1}/${left.length}</i><img src="${esc(t.img)}" alt=""><b class="ko" style="font-size:${fcFont(t.w, 84, 0.6)}px">${esc(t.w)}</b><span style="font-size:${fcFont(t.vi, 50, 0.56)}px">${esc(t.vi)}</span></div>`).join('');
-  requestAnimationFrame(() => {
-    const W = box.clientWidth, cards = [...box.querySelectorAll('.fcard')], cw = cards[0].offsetWidth, mid = (W - cw) / 2;
-    const now = Date.now() + clockSkew, t0 = s.startedAt || now, lead = 900, n = cards.length;
-    const avail = Math.max(3000, (s.endsAt || t0 + 8000) - t0 - lead - 600);
-    const per = Math.min(2600, avail / (0.82 * (n - 1) + 1)), step = per * 0.82, off = W + 80;
-    cards.forEach((c, i) => {
-      const start = t0 + lead + i * step - now; // âm = thẻ đã chạy được một đoạn (mở trang giữa lúc công bố)
-      c.animate([{ transform: `translateX(${off}px)` }, { transform: `translateX(${mid}px)`, offset: 0.18 }, { transform: `translateX(${mid}px)`, offset: 0.82 },
-        { transform: `translateX(${-cw - 80}px)` }], { duration: per, delay: start, easing: 'ease-in-out', fill: 'both' });
-      const sayAt = start + per * 0.2;
-      if (sayAt > 0) haituTicker.timers.push(setTimeout(() => say([{ audio: `api/say?w=${encodeURIComponent(left[i].w)}` }]), sayAt));
-    });
-  });
-}
-const FR_BG = !/[?&]o=anh\b/.test(location.search); // ảnh làm nền ô (bản thử 20/11); ?o=anh = kiểu cũ (ảnh nằm trong ô)
-function renderHaiTu(s) {
-  const rev = s.phase === 'reveal', q = s.q, el = $('q');
-  const key = `${s.game.no}.${s.game.qNo}.${q.tiles.map((t) => t.img).join('|')}`;
-  const fresh = el.dataset.fr !== key || !el.querySelector('.fg');
-  if (fresh) {
-    el.dataset.fr = key;
-    el.innerHTML = `<div class="fg">${q.tiles.map((t) => `<div class="ft"><b class="fk">${esc(t.k)}</b><img src="${esc(t.img)}" alt=""><div class="fw ko"></div><div class="fv"${[...t.vi].length > 15 ? ' style="font-size:20px"' : [...t.vi].length > 13 ? ' style="font-size:22px"' : ''}>${esc(t.vi)}</div><div class="fe"></div></div>`).join('')}</div><div class="ftk"></div>`;
-  }
-  el.className = 'q frt' + (FR_BG ? ' bg' : '') + (rev ? ' rev' : '');
-  if (rev) haituTicker(s, el.querySelector('.ftk'), key);
-  [...el.querySelectorAll('.ft')].forEach((ft, i) => {
-    const t = q.tiles[i], sig = t.by ? `p|${t.by}` : t.w ? 'm' : t.h ? `h${t.h}` : '-', was = ft.dataset.sig || '';
-    if (was === sig) return;
-    ft.dataset.sig = sig;
-    ft.className = 'ft' + (t.by ? ' pk' + (!fresh ? ' fall' : '') : t.w ? ' ms' : t.h ? ' hint' : '');
-    const fw = ft.querySelector('.fw');
-    ft.querySelector('.fby')?.remove();
-    ft.querySelector('.fk').style.display = t.by ? 'none' : '';
-    if (t.by) ft.insertAdjacentHTML('afterbegin', `<div class="fby">${avatar({ name: t.by, avatar: t.av })}<span>${esc(t.by)}</span></div>`);
-    fw.textContent = t.by ? t.w : '';
-    fw.style.fontSize = t.by && t.w.length > 9 ? '26px' : '';
-    ft.querySelector('.fe').textContent = t.by ? '' : t.w ? t.w : t.h ? `${t.h}${' _'.repeat(Math.max(0, t.n - 1))}` : '';
-  });
-  $('sub').innerHTML = rev
-    ? (q.bonus ? `🏆 <b>${esc(q.bonus.name)}</b> hái nhiều nhất: ${q.bonus.n} từ <b>+${q.bonus.pts}</b>` : 'Chưa ai hái được từ nào')
-    : `<b>${esc(q.topic)}</b> · còn <b>${q.left}</b> từ${q.top ? ` · <b>${esc(q.top.name)}</b> dẫn: ${q.top.n}` : ''}`;
-  $('slots').innerHTML = '';
-  $('howto').innerHTML = rev ? `${esc(q.topic)} · hái được <b>${q.tiles.length - q.left}</b>/${q.tiles.length} từ` :
-    `Gõ <b>tên tiếng Anh</b> của hình · mỗi từ <b>+${q.pts}</b> · hái nhiều nhất <b>+${q.win}</b>`;
-  renderSide(s);
-}
-
-// ---- Bricky ----
-// s.q.tiles = bộ chữ cái đã xáo (vẽ trong khay dưới bảng, không đóng khung từng chữ) · s.q.board = các từ trên bảng: chưa mở { n, h? (chữ đầu khi tới mức gợi ý) }, đã mở hoặc công bố { n, w, m, by? }
-// s.q.extra = từ ngoài bảng đã có người tìm (10 từ gần nhất, `more` = số từ cũ hơn) · công bố thêm s.q.rest = vài từ chưa ai tìm.
-// Khung dựng một lần cho mỗi bảng; sau đó chỉ vẽ lại khối từ nào đổi trạng thái để hiệu ứng nổi ô không bị cắt ngang.
-function renderBricky(s) {
-  const rev = s.phase === 'reveal', q = s.q, el = $('q');
-  const key = `${s.game.no}.${s.game.qNo}.${q.tiles.join('')}`;
-  const fresh = el.dataset.bk !== key || !el.querySelector('.bkb');
-  if (fresh) {
-    const base = $('stage').classList.contains('fly') ? 2300 : 0; // đang đổi màn thì chờ bảng vào chỗ rồi gạch mới rơi
-    el.dataset.bk = key;
-    el.innerHTML = `<div class="bkb">${q.board.map(() => '<div class="bw"></div>').join('')}</div>` +
-      `<div class="bkl in" style="--base:${base}ms">${q.tiles.map((c, i) => `<b class="ko" style="--i:${i}">${esc(c)}</b>`).join('')}</div><div class="bkx"></div>`;
-    renderBricky.seen = new Set(q.extra.map((e) => e.w));
-  }
-  el.className = 'q brk' + (q.tiles.length > 5 ? ' six' : '');
-  // bảng cuối vừa mở: màn chuyển lửa + Panda đỏ, một lần mỗi bảng, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa bảng thì không chạy lại)
-  if (q.final && !rev && boostFx.k !== 'bk' + key && Date.now() < (s.startedAt || 0)) {
-    boostFx.k = 'bk' + key;
-    boostFx(q, { title: 'BẢNG CUỐI', size: 156, sub: `<b>${q.tiles.length} chữ cái</b> · <b>${q.board.length} từ</b> · điểm <em class="two">×${q.mult}</em>` });
-  }
-  [...el.querySelectorAll('.bw')].forEach((bw, i) => {
-    const x = q.board[i], open = !!x.w, sig = open ? `${x.w}|${x.by || ''}` : `_${x.n}|${x.h || ''}`, was = bw.dataset.sig || '';
-    if (was === sig) return;
-    bw.dataset.sig = sig;
-    const letters = open ? [...x.w] : Array.from({ length: x.n }, (_, k) => (k === 0 && x.h) || '');
-    bw.className = 'bw' + (open ? (x.by ? ' open' : ' miss') : x.h ? ' hint' : '') + (open && !fresh && !was.startsWith(x.w + '|') ? ' pop' : '');
-    bw.innerHTML = `<div class="bts">${letters.map((c, k) => `<i class="ko" style="--i:${k}">${esc(c)}</i>`).join('')}</div>` +
-      `<div class="bc">${open ? `<b>${esc(x.m)}</b>${x.by ? ` · ${esc(x.by)}` : ''}` : ''}</div>`; // 19/11 người dùng: dưới ô chỉ hiện nghĩa và tên người mở
-  });
-  // Dải "Từ thêm" chỉ một hàng: lấy các từ mới nhất vừa bề ngang (ước lượng theo số chữ cái), phần còn lại gộp thành "+N".
-  // Công bố: nhường nửa hàng cho vài từ chưa ai tìm ("Còn nữa").
-  const seen = renderBricky.seen, rest = rev ? (q.rest || []).slice(0, 3) : [];
-  const chipW = (w) => w.length * 18 + 42, fit = (list, room) => { const out = []; for (const e of [...list].reverse()) { room -= chipW(e.w); if (room < 0) break; out.unshift(e); } return out; };
-  const shown = fit(q.extra, rest.length ? 330 : 640), hid = q.more + q.extra.length - shown.length;
-  const xh = `<small>Từ thêm</small>` + (shown.length ? shown.map((e) => `<span class="ko${seen.has(e.w) ? '' : ' new'}">${esc(e.w)}</span>`).join('') + (hid > 0 ? `<em>+${hid}</em>` : '')
-      : rev ? '<em>chưa ai tìm thêm</em>' : '<em>từ đúng ngoài bảng cũng +1</em>') +
-    (rest.length ? `<small class="r">Còn nữa</small>${rest.map((w) => `<span class="ko r">${esc(w)}</span>`).join('')}` : '');
-  const bx = el.querySelector('.bkx');
-  if (bx.dataset.h !== xh) { bx.dataset.h = xh; bx.innerHTML = xh; }
-  q.extra.forEach((e) => seen.add(e.w));
-  const m1 = q.mult || 1, win = q.win || 10;
-  $('sub').innerHTML = q.done ? `🏆 <b>${esc(q.done)}</b> điền đủ bảng đầu tiên <b>+${win}</b>` : `Đã tìm <b>${q.found}</b>/${q.all} từ ghép được`;
-  $('slots').innerHTML = '';
-  $('howto').innerHTML = rev ? `Hết giờ · tìm được <b>${q.found}</b>/${q.all} từ · ${s.winners} người điền đủ bảng` :
-    `${q.final ? '🔥 Bảng cuối · ' : 'Gõ <b>từ ghép được</b> vào bình luận · '}mỗi từ <b>+${m1}</b> · đủ bảng đầu tiên <b>+${win}</b>`;
-  renderSide(s);
-}
-
-// ---- Thêm bớt 1 chữ ----
-// s.q: k = 'add' (THÊM) | 'cut' (BỚT) · s = chữ viết sai · m = nghĩa của đáp án · n = số chữ cái của đáp án · hint = { gap: chỗ thiếu } | { pair: [a, b] } (từ 35% thời gian)
-// · red / redFirst / redNo / redN / mult = về đích · công bố thêm w (đáp án), i (add: chỗ chèn trong s · cut: chữ thừa trong s), sm = nghĩa của chữ hiện ra (cặp từ dễ nhầm).
-// Hàng ô chữ chỉ dựng lại khi đổi câu / mở gợi ý / công bố để hiệu ứng không chạy lại mỗi lần có bình luận.
-function renderOneLetter(s) {
-  const rev = s.phase === 'reveal', q = s.q, el = $('q'), h = q.hint || {};
-  const len = rev && q.k === 'add' ? q.w.length : q.s.length, slots = len + (h.gap != null ? 0.6 : 0);
-  const tw = Math.min(116, Math.floor((870 - 10 * (slots - 1)) / slots));
-  const key = `${s.game.no}.${s.game.qNo}.${q.s}.${rev ? 'r' : h.gap != null || h.pair ? 'h' : 'q'}`;
-  if (el.dataset.one !== key) {
-    const fresh = !(el.dataset.one || '').startsWith(`${s.game.no}.${s.game.qNo}.${q.s}.`); // câu mới: ô chữ lần lượt rơi vào
-    const base = $('stage').classList.contains('fly') ? 2300 : q.redFirst && !rev && Date.now() < (s.startedAt || 0) ? 2600 : 0; // đang đổi màn / màn chuyển Panda đỏ: chờ xong rồi ô mới rơi
-    el.dataset.one = key;
-    const tile = (c, j, cls = '') => `<b class="ko${cls}" style="--i:${j}">${esc(c)}</b>`;
-    let row;
-    if (rev && q.k === 'add') row = [...q.w].map((c, j) => tile(c, j, j === q.i ? ' new' : '')).join('');
-    else if (rev) row = [...q.s].map((c, j) => tile(c, j, j === q.i ? ' out' : '')).join('');
-    else row = [...q.s].map((c, j) => (h.gap === j ? '<i class="gap">+</i>' : '') + tile(c, j, h.pair?.includes(j) ? ' pr' : '')).join('') + (h.gap === q.s.length ? '<i class="gap">+</i>' : '');
-    el.innerHTML = `<div class="olk ${q.k}"><i>${q.k === 'add' ? '＋' : '－'}</i>${q.k === 'add' ? 'THÊM' : 'BỚT'} 1 chữ</div>` +
-      `<div class="olt${rev ? ' rev' : ''}${fresh ? ' in' : ''}" style="--tw:${tw}px;--base:${base}ms">${row}</div>`;
-  }
-  el.className = 'q one';
-  // về đích vừa mở: màn chuyển lửa + Panda đỏ, một lần mỗi lượt, chỉ khi server còn đang đứng đồng hồ (tải lại trang giữa câu thì không chạy lại)
-  if (q.redFirst && !rev && boostFx.k !== `one${s.game.no}` && Date.now() < (s.startedAt || 0)) {
-    boostFx.k = `one${s.game.no}`;
-    boostFx(q, { title: 'VỀ ĐÍCH', sub: `<b>${q.redN} câu cuối</b> · từ <b>rất dễ nhầm</b> · điểm <em class="two">×${q.mult}</em>` });
-  }
-  $('sub').classList.toggle('vs2', !!(rev && q.sm));
-  $('sub').innerHTML = rev && q.sm ? `<span class="ko">${esc(q.s)}</span> <span class="vs">= ${esc(q.sm)}</span> · <span class="ko">${esc(q.w)}</span> = <b>${esc(q.m)}</b>`
-    : `Nghĩa: <b>${esc(q.m)}</b>`;
-  $('slots').innerHTML = '';
-  $('howto').innerHTML = rev ? `Đáp án: <b class="ans">${esc(q.w)}</b> · ${s.winners} người đúng` : q.red ? `🔥 Từ <b>rất dễ nhầm</b> · điểm <b>×${q.mult}</b> · gõ <b>cả từ</b> (${q.n} chữ cái)` :
-    `${q.k === 'add' ? 'Thêm' : 'Bớt'} <b>1 chữ cái</b> rồi gõ <b>cả từ</b> (${q.n} chữ cái) · sai thì gõ lại`;
-  renderSide(s);
-}
-
-// ---- Ghép chữ ----
-function renderScramble(s) {
-  const rev = s.phase === 'reveal', q = s.q;
-  $('q').textContent = q.m.charAt(0).toUpperCase() + q.m.slice(1);
-  $('q').className = 'q' + (q.m.length > 18 ? ' xlong' : q.m.length > 11 ? ' long' : '');
-  $('sub').innerHTML = rev ? `<span class="ko">${esc(q.w)}</span> <span style="color:var(--green)">/${esc(q.r || '')}/</span>` : 'Xếp các chữ cái cho đúng thứ tự 👇';
-  const t = $('tiles');
-  t.className = 'tiles' + (rev ? ' rev' : '') + (q.tiles.length > 5 ? ' many' : '');
-  const hint = q.hint || [];
-  // công bố: xếp thẻ theo đúng thứ tự. 16/11: thẻ không đánh số nữa, người xem gõ cả từ
-  const order = rev && q.order ? q.order : q.tiles.map((_, i) => i);
-  const html = order.map((i) => {
-    const h = hint.indexOf(i);
-    return `<div class="tile ko${h >= 0 ? ' first' : ''}">${esc(q.tiles[i])}${h >= 0 ? `<i class="hk">${h === 0 ? 'đầu' : 'thứ ' + (h + 1)}</i>` : ''}</div>`;
-  }).join('');
-  if (t.innerHTML !== html) t.innerHTML = html;
-  $('howto').innerHTML = rev ? `Đáp án: <b style="color:var(--green)">${esc(q.w)}</b> · ${s.winners} người ghép đúng` :
-    `Gõ <b>từ tiếng Anh</b> vào bình luận · sai thì gõ lại`;
-  renderSide(s);
-}
-
-// ---- So găng 2 đội ----
-function renderTeams(s) {
-  const [a, b] = s.teams, tot = a.score + b.score;
-  const fa = tot ? Math.max(.12, Math.min(.88, a.score / tot)) : .5;
-  $('tug').innerHTML = `<div class="a" style="flex-grow:${fa}">${a.icon} ${a.score}</div><div class="b" style="flex-grow:${1 - fa}">${b.score} ${b.icon}</div><i class="mid"></i>`;
-  const col = (t) => `<div class="tcol"><h3>${t.icon} Đội ${esc(t.name)}<small>${t.n} thành viên</small></h3><div class="fans">` +
-    (t.top.length ? t.top.slice(0, 4).map((p) => // 4 người đứng đầu mỗi đội: nhiều hơn thì đè câu ETS ở đáy
-     `<div class="fan">${p.avatar ? `<div class="av" style="background-image:url('${esc(p.avatar)}')"></div>` : `<div class="av">${initial(p.name)}</div>`}` +
-      `<span class="nm">${esc(p.name)}${p.gift ? ' 🎁' : ''}</span><span class="pt">${p.score}</span></div>`).join('') : '') +
-    `</div><div class="join">Gõ “<b>${esc(t.name)}</b>” để vào đội</div></div>`;
-  const html = col(a) + col(b);
-  if ($('tcols').innerHTML !== html) $('tcols').innerHTML = html;
-}
-
-// ---- Lớp học ----
-function renderTeach(s, changed) {
-  const L = s.lesson;
-  $('pill').textContent = `📖 ${L.title || 'Từ mới'} · Từ ${L.i + 1}/${L.n}`;
-  $('q').textContent = L.w; $('q').className = 'q ko kw' + kwSize(L.w);
-  $('sub').innerHTML = [L.r ? `/${esc(L.r)}/` : '', L.pos ? `(${esc(L.pos)})` : ''].filter(Boolean).join(' · ');
-  $('lMean').textContent = L.m.charAt(0).toUpperCase() + L.m.slice(1);
-  $('lEx').innerHTML = L.ex ? `“${esc(L.ex)}”<i>${esc(L.exm || '')}</i>` : '';
-  $('lDone').innerHTML = L.done.map((x) => `<span><b class="ko">${esc(x.w)}</b> ${esc(x.m)}</span>`).join('');
-  $('howto').innerHTML = '🗣 Đọc to theo Panda nào! Lát nữa <b>kiểm tra</b> đó 😉';
-  bubble(L.i === 0 ? `Panda dạy <b>${L.n} từ mới</b>, nghe kỹ để lát trả lời nhé!` : `Từ thứ <b>${L.i + 1}</b> nè, cả lớp chú ý!`);
-  if (changed) {
-    beep(523, .1); setTimeout(() => beep(784, .14), 110);
-    say(LINES.teach(s), { interrupt: true });
-  }
-}
-function bubble(html, cls = '', who) {
-  const b = $('tBubble');
-  b.className = 'bubble ' + cls;
-  const h = (who ? avatar(who) : '') + `<span>${html}</span>`;
-  if (b.innerHTML !== h) b.innerHTML = h;
-}
 // Học sinh hình người: tóc/áo/da theo số ghế; có ảnh TikTok thì làm mặt; được gọi tên thì giơ tay
 const SHIRTS = ['#3a8fe0', '#e0703a', '#2fb37a', '#b05ad6', '#d6487a', '#f2b632', '#4fc3c9', '#7b6cf0'];
 const HAIRS = ['#2b1d16', '#4a2c1a', '#1b1b25', '#6b3d22', '#3b2a20', '#8a5a2b'];
 const SKINS = ['#ffd9b8', '#f6c9a0', '#eebf94', '#ffe0c4'];
-function kid(i, x, hand) {
-  const shirt = SHIRTS[i % SHIRTS.length], hair = HAIRS[(i * 7) % HAIRS.length], skin = SKINS[(i * 3) % SKINS.length];
-  const girl = (i * 5) % 3 === 0 || i % 4 === 1;
-  if (!x) return `<svg class="kid" viewBox="0 0 120 130"><rect x="30" y="40" width="60" height="70" rx="12" fill="#6e4521"/><rect x="36" y="46" width="48" height="58" rx="8" fill="#8a5a2b"/></svg>`;
-  const face = x.avatar
-    ? `<clipPath id="f${i}"><circle cx="60" cy="51" r="27"/></clipPath><image href="${esc(x.avatar)}" x="33" y="24" width="54" height="54" clip-path="url(#f${i})" preserveAspectRatio="xMidYMid slice"/>`
-    : `<circle cx="60" cy="51" r="27" fill="${skin}"/>` +
-      (girl ? `<path d="M33 52 Q31 22 60 21 Q89 22 87 52 Q80 34 60 33 Q40 34 33 52Z" fill="${hair}"/>`
-            : `<path d="M34 46 Q34 22 60 22 Q86 22 86 46 Q78 33 64 35 Q50 31 34 46Z" fill="${hair}"/>`) +
-      `<circle cx="50" cy="54" r="3.2" fill="#2b2b2b"/><circle cx="70" cy="54" r="3.2" fill="#2b2b2b"/>` +
-      `<circle cx="44" cy="62" r="4" fill="#ff8fa3" opacity=".55"/><circle cx="76" cy="62" r="4" fill="#ff8fa3" opacity=".55"/>` +
-      `<path d="M53 64 Q60 70 67 64" stroke="#7a3b2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  // 04/11: bỏ thân, chỉ còn khuôn mặt to (mặt nhỏ quá khó nhìn trên điện thoại); viền màu theo chỗ ngồi
-  return `<svg class="kid" viewBox="28 18 64 66"><circle cx="60" cy="51" r="30" fill="${shirt}"/>${face}</svg>`;
-}
-// Xếp chỗ phía màn live (04/11): lớp 24 ghế. Ưu tiên ghế: bạn đang được gọi → top điểm lượt → người vừa hoạt động.
-// Không lọt vào thì "ngồi ngoài hành lang"; lên top là được mời vào lớp. Chỗ đã ngồi giữ nguyên vị trí (không nhảy bàn).
-const known = new Map(); // name -> {name, avatar, at}
-const deskOf = new Map(); // name -> idx bàn
-let hallSet = new Set();
-function seen(name, avatar, bump) {
-  if (!name) return;
-  let k = known.get(name);
-  if (!k) known.set(name, (k = { name, avatar: avatar || '', at: Date.now() }));
-  if (avatar) k.avatar = avatar;
-  if (bump) k.at = Date.now();
-}
-let lastFeedKey = '';
-function arrangeRoom(s) {
-  const srv = new Map((s.seats || []).map((x) => [x.name, x]));
-  for (const x of s.seats || []) seen(x.name, x.avatar, false);
-  const board = (s.board || []).filter((p) => p.score > 0);
-  for (const p of board) seen(p.name, p.avatar, false);
-  const fk = (s.feed || []).map((f) => f.name).join('|');
-  if (fk !== lastFeedKey) { for (const f of (s.feed || []).slice(-6)) seen(f.name, f.avatar, true); lastFeedKey = fk; }
-  if (s.called) seen(s.called.name, s.called.avatar, true);
-  const cut = Date.now() - 6 * 60000;
-  const recent = [...known.values()].filter((k) => k.at > cut || srv.has(k.name)).sort((a, b) => b.at - a.at);
-  const want = [];
-  const add = (n) => { if (n && !want.includes(n) && want.length < 24) want.push(n); };
-  add(s.called?.name);
-  board.forEach((p) => add(p.name));
-  [...deskOf.keys()].filter((n) => srv.has(n) || recent.some((k) => k.name === n)).forEach(add); // đang ngồi thì giữ chỗ
-  recent.forEach((k) => add(k.name));
-  const inSet = new Set(want);
-  const wasHall = hallSet;
-  for (const n of [...deskOf.keys()]) if (!inSet.has(n)) deskOf.delete(n);
-  const taken = new Set(deskOf.values());
-  for (const n of want) if (!deskOf.has(n)) {
-    const i = [...Array(24).keys()].find((j) => !taken.has(j));
-    deskOf.set(n, i); taken.add(i);
-    if (wasHall.has(n) && board.some((p) => p.name === n)) toast(`🎉 ${esc(n)} lên top — được mời vào lớp!`, 'join');
-  }
-  hallSet = new Set(recent.map((k) => k.name).filter((n) => !inSet.has(n)));
-  const seatsOut = [...deskOf].map(([name, idx]) => {
-    const k = known.get(name) || {}, x = srv.get(name) || {};
-    return { name, idx, avatar: x.avatar || k.avatar || '', stars: x.stars || 0, called: s.called?.name === name };
-  });
-  return { seatsOut, hall: [...hallSet] };
-}
-const roomFull = () => deskOf.size >= 24;
+ // name -> {name, avatar, at}
+ // name -> idx bàn
 
-function renderRoom(s) {
-  const { seatsOut: seats, hall } = arrangeRoom(s);
-  const right = new Set(s.right || []), wrong = new Set(s.wrongNames || []);
-  const by = new Map(seats.map((x) => [x.idx, x]));
-  const board = s.board || [];
-  const medal = new Map(board.slice(0, 3).filter((p) => p.score > 0).map((p, i) => [p.name, ['🥇', '🥈', '🥉'][i]]));
-  const rl = board.slice(0, 5).map((p, i) => `<div class="ri"><span class="md">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="nm">${esc(p.name)}${p.x2 ? '<span class="x2">x2</span>' : ''}</span><span class="pt">${p.score}</span></div>`).join('')
-    || '<div class="ri" style="color:var(--muted)">Chưa có ai</div>';
-  if ($('rankL').innerHTML !== rl) $('rankL').innerHTML = rl;
-  const html = Array.from({ length: 24 }, (_, i) => {
-    const x = by.get(i);
-    if (!x) return `<div class="desk empty">${kid(i)}<div class="nm" style="opacity:0">.</div><i class="tb"></i></div>`;
-    const cls = [x.called && s.phase !== 'teach' ? 'called' : '', right.has(x.name) ? 'right' : wrong.has(x.name) ? 'wrong' : ''].join(' ');
-    return `<div class="desk ${cls}">${medal.has(x.name) ? `<span class="mdl">${medal.get(x.name)}</span>` : ''}${x.stars ? `<span class="st">★${x.stars}</span>` : ''}${kid(i, x, x.called && s.phase === 'question')}<div class="nm">${esc(x.name)}</div><i class="tb"></i></div>`;
-  }).join('');
-  if ($('room').innerHTML !== html) $('room').innerHTML = html;
-  const hh = hall.length
-    ? `<span class="hd">🚪 Hành lang · ${hall.length} bạn đang đứng ngoài học</span><span class="hn">${hall.slice(0, 6).map(esc).join(' · ')}${hall.length > 6 ? ' …' : ''}</span><span class="hk">Trả lời đúng, lên top là được vào lớp! ⬆️</span>`
-    : '';
-  $('hall').hidden = !hall.length;
-  if ($('hall').innerHTML !== hh) $('hall').innerHTML = hh;
-  if (s.phase === 'question' || s.phase === 'reveal') {
-    const c = s.called;
-    if (s.phase === 'question') bubble(c ? `Mời bạn <b>${esc(c.name)}</b> trả lời! Cả lớp cũng gõ số nhé` : 'Kiểm tra bài cũ! Gõ số <b>1–4</b> vào bình luận', '', c);
-    else if (c?.result === 'right') bubble(`Giỏi lắm <b style="color:#05301b">${esc(c.name)}</b>! +5 điểm thưởng ⭐`, 'ok', c);
-    else if (c?.result === 'wrong') bubble(`Chưa đúng rồi ${esc(c.name)}, nhớ kỹ từ này nhé!`, 'bad', c);
-    else if (c) bubble(`${esc(c.name)} chưa kịp trả lời rồi 😅`, 'bad', c);
-    else bubble(`Đáp án là số <b>${s.q.answer + 1}</b>!`, 'ok');
-  }
-}
 
 // Cỡ chữ của từ tiếng Anh to giữa màn: từ dài thì nhỏ lại cho vừa 1 dòng
 const kwSize = (w) => (w.length > 11 ? ' xl' : w.length > 8 ? ' long' : '');
-const READ_KIND = { email: '📧', notice: '📢', ad: '🏷️', memo: '📝', text: '💬', schedule: '🗓️' };
 function renderMcq(s) {
   const rev = s.phase === 'reveal';
   const q = $('q'), wq = s.q.wq;
-  if (wq?.t === 'fill') {
-    // Điền từ: câu có chỗ trống (công bố thì điền đáp án vào)
-    const f = s.q.fill, parts = f.s.split('____');
-    q.innerHTML = rev ? `${esc(parts[0])}<b class="fillans ko">${esc(f.a)}</b>${esc(parts[1] ?? '')}` : `${esc(parts[0])}<span class="fillgap"></span>${esc(parts[1] ?? '')}`;
-    q.className = 'q fillq';
-  } else if (wq?.t === 'lm') {
-    // Nghe – nghĩa: ô chữ cái; chữ vừa hiện thêm thì nảy lên (chỉ tính khi bộ chữ đã hiện thay đổi, để vẽ lại không chạy lại animation)
-    const sl = s.q.lm.slots, n = sl.length, key = `${s.game.no}.${s.game.qNo}`, mask = sl.join('|');
-    if (lmView.key !== key) lmView = { key, mask: '', pop: new Set(), html: '' };
-    if (lmView.mask !== mask) { lmView.pop = new Set(sl.map((ch, i) => (ch && !(lmView.mask.split('|')[i]) ? i : -1)).filter((i) => i >= 0)); lmView.mask = mask; }
-    const bw = Math.min(96, Math.floor((956 - 8 * (n - 1)) / n));
-    const html = sl.map((ch, i) => `<span class="lb ${rev ? 'done' : ch ? 'on' : ''}${!rev && lmView.pop.has(i) ? ' pop' : ''} ko">${esc(ch)}</span>`).join('');
-    q.style.setProperty('--bw', bw + 'px');
-    if (lmView.html !== html) { lmView.html = html; q.innerHTML = html; }
-    q.className = 'q lm';
-  } else if (wq?.t === 'read') {
-    // Đọc nhanh: văn bản + câu hỏi trong khung câu hỏi, 4 phương án bên dưới. Công bố: tô đoạn chứa đáp án ngay trong bài.
-    const R = s.q.read, p = R.p || '', k = rev && R.key ? p.indexOf(R.key) : -1;
-    const body = k < 0 ? esc(p) : `${esc(p.slice(0, k))}<mark>${esc(R.key)}</mark>${esc(p.slice(k + R.key.length))}`;
-    const html = `<div class="rdoc"><div class="rdh">${READ_KIND[R.kind] || '📄'} ${esc(R.title)}</div><div class="rdp ko">${body}</div></div><div class="rqq ko">${esc(R.q || '')}</div>`;
-    if (q.innerHTML !== html) q.innerHTML = html;
-    q.className = 'q rq';
-  } else if (wq?.t === 'irr') {
-    // Tìm bất quy tắc (game Động từ bất quy tắc, mode "Tìm từ"): đề cố định; công bố đổi thành bộ ba V1 – V2 – V3 của từ bất quy tắc
-    const sh = rev && s.q.irr?.show, txt = sh ? sh.join(' – ') : '';
-    const html = sh ? esc(txt) : 'Từ nào là động từ<b>bất quy tắc</b>?';
-    q.style.setProperty('--fs', (sh ? (txt.length > 30 ? 44 : txt.length > 22 ? 54 : 68) : 52) + 'px');
-    if (q.innerHTML !== html) q.innerHTML = html;
-    q.className = 'q irrq' + (sh ? ' ko' : '');
-  } else if (s.q.rev) {
+  if (s.q.rev) {
     // Chọn từ tiếng Anh: câu hỏi là NGHĨA tiếng Việt, 4 lựa chọn là từ tiếng Anh
     const m = s.q.mean || s.q.m || '';
     q.textContent = m.charAt(0).toUpperCase() + m.slice(1);
@@ -2009,353 +1228,28 @@ function renderMcq(s) {
   else { q.textContent = '🎧'; q.className = 'q kw'; }
   // Khung Word (wq): đáp án gắn chữ A–D; w2m = từ → nghĩa tiếng Việt, m2w = nghĩa → từ, syn/ant = tìm từ đồng/trái nghĩa (đáp án là từ tiếng Anh)
   const rom = s.q.r ? ` <span class="py">${esc(s.q.r)}</span>` : '';
-  const enOpts = s.q.rev || (wq && !['w2m', 'lm'].includes(wq.t));
+  const enOpts = s.q.rev || (wq && !['w2m'].includes(wq.t));
   const zhOpts = wq && ['m2w', 'zhnghe'].includes(wq.t); // đáp án là chữ Hán
   if (s.q.w && /\p{Script=Han}/u.test(s.q.w) && !s.q.rev) q.className = 'q zh zhbig n' + Math.min(4, [...s.q.w].length);
   $('sub').innerHTML = wq?.t === 'py' ? (rev ? `Nghĩa: <b>${esc(s.q.m || '')}</b>` : 'Phiên âm <b>pinyin</b> đúng là? 👇')
     : wq?.t === 'zhnghe' ? (rev ? `${rom} · <b>${esc(s.q.m || '')}</b>` : '🎧 Nghe và chọn <b>chữ Hán</b> đúng 👇')
     : wq?.t === 'w2m' ? `${rom} · nghĩa là gì? 👇`
     : wq?.t === 'm2w' ? (rev ? `<span class="zh">${esc(s.q.w || '')}</span>${rom}` : 'chữ Hán là từ nào? 👇')
-    : wq?.t === 'irr' ? (rev ? `Nghĩa: <b>${esc(s.q.irr?.m || '')}</b>` : 'Quá khứ <b>không</b> thêm <b>-ed</b> 👇') : wq?.t === 'read' ? (rev ? '📍 Đáp án nằm ở đoạn tô vàng' : '🔎 Tìm chi tiết trong bài · chọn <b>A–D</b> 👇') : wq?.t === 'fill' ? 'Chọn từ điền vào chỗ trống 👇' : wq?.t === 'lm' ? (rev ? `Nghĩa: <b>${esc(s.q.m || '')}</b>` : 'Nghe và chọn nghĩa đúng 👇') : wq && (wq.t === 'syn' || wq.t === 'ant') ? `Tìm từ <b>${wq.t === 'syn' ? 'ĐỒNG NGHĨA' : 'TRÁI NGHĨA'}</b> 👇`
     : s.q.rev ? (rev ? `<span class="ko">${esc(s.q.w)}</span>${rom}` : 'tiếng Anh là từ nào?')
     : s.q.listen && !rev ? 'Nghe và chọn nghĩa đúng' :
     `${s.q.r ? `<span style="color:var(--green)">/${esc(s.q.r)}/</span> · ` : ''}${s.q.pos ? `(${esc(s.q.pos)}) · ` : ''}nghĩa là gì?`;
   const total = rev ? s.q.votes.reduce((a, b) => a + b, 0) || 1 : 0;
-  // Tìm bất quy tắc, lúc công bố: dòng dạng quá khứ dưới mỗi đáp án để so sánh (từ có quy tắc tô đuôi "ed")
-  const irrFm = (i) => {
-    const f = rev && s.q.irr?.forms?.[i];
-    return !f ? '' : f.irr ? `<span class="fm${f.v2.length + f.v3.length > 15 ? ' sm' : ''}">${esc(f.v2)} · ${esc(f.v3)}</span>` : `<span class="fm">${esc(f.v2.slice(0, -2))}<u>ed</u></span>`;
-  };
   const html = s.q.options.map((o, i) => {
     const pct = rev ? Math.round((s.q.votes[i] / total) * 100) : 0;
     return `<div class="opt ${rev && i === s.q.answer ? 'right' : ''}" style="--w:${pct}%"><i class="bar2"></i>` +
-      `<span class="n">${wq ? 'ABCD'[i] : i + 1}</span><span class="t ${o.length > 22 ? 'sm' : ''} ${enOpts ? 'ko' : ''} ${zhOpts ? 'zh' : ''}">${esc(o)}${irrFm(i)}</span>${rev ? `<span class="pct">${pct}%</span>` : ''}</div>`;
+      `<span class="n">${wq ? 'ABCD'[i] : i + 1}</span><span class="t ${o.length > 22 ? 'sm' : ''} ${enOpts ? 'ko' : ''} ${zhOpts ? 'zh' : ''}">${esc(o)}</span>${rev ? `<span class="pct">${pct}%</span>` : ''}</div>`;
   }).join('');
   const op = $('opts');
-  op.className = 'opts' + (rev ? ' rev' : '') + (wq?.t === 'irr' ? ' irr' : '');
+  op.className = 'opts' + (rev ? ' rev' : '');
   if (op.innerHTML !== html) op.innerHTML = html;
   $('howto').innerHTML = rev ? `${s.winners} người chọn đúng` : wq ?
     `Gõ <b>A</b>, <b>B</b>, <b>C</b> hoặc <b>D</b> vào bình luận${s.answered ? ` · ${s.answered} người đã chọn` : ''}` :
     `Gõ số <b>1</b>, <b>2</b>, <b>3</b> hoặc <b>4</b> vào bình luận${s.answered ? ` · ${s.answered} người đã chọn` : ''}`;
-}
-
-let lmView = { key: '', mask: '', pop: new Set(), html: '' };
-// Điền từ / Săn lỗi: khi công bố, ô lời giải thay chỗ bảng điểm
-function renderFillx(s) {
-  const el = $('fillx'), f = s.q.fill, rev = s.phase === 'reveal';
-  let html = '';
-  if (rev && s.q.wq?.t === 'read' && f?.why) {
-    const L = (i) => 'ABCD'[i], top = f.top != null ? f.wrong.find((w) => w.i === f.top) : null;
-    html = `<div class="fx why">✅ <b class="ko">${L(s.q.answer)}. ${esc(f.a)}</b> — ${esc(f.why)}</div>` +
-      (top ? `<div class="fx top">📊 Nhiều bạn chọn <b class="ko">${L(top.i)}. ${esc(top.opt)}</b> (${top.pct}%): ${esc(top.reason)}</div>` : '') +
-      (f.tip ? `<div class="fx tip">💡 ${esc(f.tip)}</div>` : '');
-  } else if (rev && s.q.mode === 'dictate') {
-    const q = s.q;
-    html = `<div class="fx why">🇻🇳 ${esc(q.vi)}</div><div class="fx tip">🔑 Từ vựng mốc 700: <b class="ko">${esc(q.w)}</b></div><div class="fx">🎧 Đã nghe lại câu · ${s.winners} người gõ đúng cả câu</div>`;
-  } else if (rev && s.q.mode === 'errhunt') {
-    const q = s.q;
-    html = `<div class="fx why">${q.loai === 'chinh_ta' ? '✍️ Lỗi chính tả' : '📘 Lỗi ngữ pháp / dùng từ'}: <b class="ko">${esc(q.wrong)} → ${esc(q.right)}</b></div><div class="fx why">${esc(q.why)}</div>` +
-      (q.top ? `<div class="fx top">📊 ${q.top.n} bạn nghi ngờ từ <b class="ko">${esc(q.top.w)}</b> nhưng từ này trong câu đúng rồi.</div>` : '') +
-      (q.tip ? `<div class="fx tip">💡 ${esc(q.tip)}</div>` : '');
-  } else if (rev && f?.why) {
-    const L = (i) => 'ABCD'[i], top = f.top != null ? f.wrong.find((w) => w.i === f.top) : null, others = f.wrong.filter((w) => !top || w.i !== top.i);
-    html = `<div class="fx why">✅ Đáp án <b class="ko">${L(s.q.answer)}. ${esc(f.a)}</b> — ${esc(f.why)}</div>` +
-      (top ? `<div class="fx top">📊 Nhiều bạn chọn <b class="ko">${L(top.i)}. ${esc(top.opt)}</b> (${top.pct}%): ${esc(top.reason)}</div>` : '') +
-      others.map((w) => `<div class="fx oth">• <b class="ko">${L(w.i)}. ${esc(w.opt)}</b>${w.pct ? ` (${w.pct}%)` : ''}: ${esc(w.reason)}</div>`).join('') +
-      (f.tip ? `<div class="fx tip">💡 ${esc(f.tip)}</div>` : '');
-  }
-  if (el.innerHTML !== html) el.innerHTML = html;
-}
-
-// ---- Nghe – chép: ô chữ cái hiện dần cho cả câu; công bố hiện nguyên câu, từ mục tiêu gạch chân ----
-let dictView = { key: '', flat: [], pop: new Set(), html: '' };
-function renderDict(s) {
-  const q = s.q, rev = s.phase === 'reveal', qe = $('q');
-  if (rev) {
-    const stem = (q.w || '').slice(0, Math.max(4, (q.w || '').length - 3)).toLowerCase();
-    qe.innerHTML = q.s.split(' ').map((t) => (stem && t.toLowerCase().startsWith(stem) ? `<b class="fillans ko">${esc(t)}</b>` : esc(t))).join(' ');
-    qe.className = 'q fillq';
-  } else {
-    const flat = q.words.flatMap((w) => w.c), total = flat.length;
-    const key = `${s.game.no}-${s.game.qNo}`;
-    if (dictView.key !== key) dictView = { key, flat: [], pop: new Set(), html: '' };
-    dictView.pop = new Set(flat.map((ch, i) => (ch && !dictView.flat[i] ? i : -1)).filter((i) => i >= 0));
-    dictView.flat = flat;
-    const bw = total <= 48 ? 54 : total <= 62 ? 46 : total <= 76 ? 40 : 35;
-    let k = 0;
-    const html = q.words.map((w) => `<span class="dw">${w.c.map((ch) => { const i = k++; return `<span class="dl${ch ? ' on' : ''}${dictView.pop.has(i) ? ' pop' : ''} ko">${esc(ch)}</span>`; }).join('')}${w.p ? `<span class="dp">${esc(w.p)}</span>` : ''}</span>`).join('');
-    qe.style.setProperty('--bw', bw + 'px');
-    if (dictView.html !== html) { dictView.html = html; qe.innerHTML = html; }
-    qe.className = 'q dq';
-  }
-  $('sub').innerHTML = rev ? 'Câu đầy đủ 👇' : '🎧 Nghe câu tiếng Anh · <b>gõ lại cả câu</b>';
-  const op = $('opts'); // không có khối luật: ô chữ cái đã chiếm chỗ (luật nằm ở màn chờ)
-  op.className = 'opts empty';
-  if (op.innerHTML) op.innerHTML = '';
-  $('howto').innerHTML = rev ? '' : `Gõ <b>cả câu</b> vào bình luận${s.winners ? ` · ${s.winners} người đã đúng` : ''}`;
-}
-
-// ---- Săn lỗi: câu có đúng 1 từ sai ----
-function renderErr(s) {
-  const q = s.q, rev = s.phase === 'reveal', qe = $('q');
-  const tok = rev ? new RegExp(`\\b${q.wrong.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) : null, m = tok ? tok.exec(q.s) : null;
-  qe.innerHTML = m ? `${esc(q.s.slice(0, m.index))}<span class="errold ko">${esc(m[0])}</span><b class="fillans ko">${esc(q.right)}</b>${esc(q.s.slice(m.index + m[0].length))}` : esc(q.s);
-  qe.className = 'q fillq';
-  $('sub').innerHTML = rev ? 'Đã sửa từ sai 👇' : 'Tìm <b>1 từ sai</b> trong câu 👇';
-  const op = $('opts'), body = rev
-    ? `<div class="se-rules"><div>❌ <b class="ko">${esc(q.wrong)}</b> → ✅ <b class="ko">${esc(q.right)}</b></div></div>`
-    : `<div class="se-rules"><div>🔍 Chỉ <b>1 từ sai</b>: chính tả hoặc ngữ pháp</div><div>✍️ Gõ <b>từ sai - từ đúng</b>, vd <b>goning - going</b></div><div>♻️ Gõ sai thì gõ lại được</div></div>`;
-  op.className = 'opts se' + (rev ? ' rev' : '');
-  if (op.innerHTML !== body) op.innerHTML = body;
-  $('howto').innerHTML = rev ? `${s.winners} người sửa đúng` : `Gõ <b>từ sai - từ đúng</b> vào bình luận${s.winners ? ` · ${s.winners} người đã đúng` : ''}`;
-}
-
-// ---- Giải ô chữ: hàng ngang cắt cột dọc cam; hàng giải xong hiện chữ (nảy lên), hàng hết giờ hiện đỏ nhạt ----
-let crossView = { key: '', sig: '', pop: new Set(), html: '' };
-function renderCross(s) {
-  const q = s.q, rev = s.phase === 'reveal', qe = $('q');
-  const left = Math.max(...q.rows.map((r) => r.pos)), right = Math.max(...q.rows.map((r) => r.len - r.pos - 1)), W = left + right + 1;
-  const nr = q.rows.length, cs = Math.min(56, Math.floor((500 - 4 * (nr - 1)) / nr), Math.floor((956 - 4 * (W - 1)) / W));
-  const sig = q.rows.map((r) => r.state + (r.letters ? '1' : '0')).join(','), gkey = `${s.game.no}`;
-  if (crossView.key !== gkey) crossView = { key: gkey, sig: '', pop: new Set(), html: '' };
-  if (crossView.sig !== sig) { const prev = crossView.sig ? crossView.sig.split(',') : []; crossView.pop = new Set(sig.split(',').map((x, i) => (x !== prev[i] && x.endsWith('1') ? i : -1)).filter((i) => i >= 0)); crossView.sig = sig; }
-  const html = q.rows.map((r, i) => {
-    const st = r.state === 'solved' ? 'ok' : r.state === 'missed' ? 'miss' : '';
-    const cells = [...Array(r.len)].map((_, k) => `<div class="cc ${k === r.pos ? 'key' : ''} ${st}${crossView.pop.has(i) ? ' new' : ''} ko" style="--i:${k}">${r.letters ? esc(r.letters[k]) : ''}</div>`).join('');
-    return `<div class="crow2 ${i === q.active ? 'act' : ''}" style="margin-left:${(left - r.pos) * (cs + 4)}px">${cells}</div>`;
-  }).join('');
-  $('cgrid').style.setProperty('--cs', cs + 'px');
-  if (crossView.html !== html) { crossView.html = html; $('cgrid').innerHTML = html; }
-  // đề: hàng đang hỏi (nghĩa tiếng Việt + số chữ cái) / đáp án hàng / vòng từ khoá / kết quả
-  let clue;
-  if (q.done) clue = `<small>🎉 Từ khoá đã được giải</small><b class="ko">${esc(q.key.word.toUpperCase())}</b> · ${esc(q.keyBy)}`;
-  else if (rev && q.result) clue = `<small>Hàng ${q.rows.findIndex((_, i) => i === q.active) + 1 || ''} · đáp án</small><b class="ko">${esc(q.result.answer)}</b>${q.result.by ? ` · 🥇 ${esc(q.result.by)}` : ' · hết giờ, không ai giải'}`;
-  else if (rev && q.key.word) clue = `<small>Từ khoá hàng dọc</small><b class="ko">${esc(q.key.word.toUpperCase())}</b> · không ai đoán ra`;
-  else if (q.stage === 'key') clue = `<small>Vòng từ khoá · ${q.key.len} chữ cái</small>${esc(q.key.vi)}`;
-  else clue = `<small>Hàng ${q.clue.no} · ${q.clue.len} chữ cái</small>${esc(q.clue.vi)}`;
-  qe.innerHTML = clue;
-  qe.className = 'q clue';
-  $('sub').innerHTML = `Đã giải <b>${q.solved}/${q.n}</b> hàng`;
-  const mask = q.key.letters.map((c) => (c ? c.toUpperCase() : '·')).join(' ');
-  $('ckey').innerHTML = `🔑 Từ khoá (${q.key.len} chữ cái): <span class="mask ko">${mask}</span> — ${esc(q.key.vi)}<br>` +
-    (q.key.open ? '🔓 Đã mở: gõ <b>CHỮ HOA</b> để đoán từ khoá (+50)' : `🔒 Mở khi giải hơn nửa số hàng (cần ${q.need} hàng)`);
-  $('howto').innerHTML = rev ? '' : `Gõ <b>chữ thường</b> để giải hàng${q.key.open ? ' · <b>CHỮ HOA</b> để đoán từ khoá' : ''}`;
-}
-
-// ---- Săn từ (luật 26/11/2026): bảng chữ 16×16, từ ngang → và dọc ↓ ----
-// s.q.grid = 16 hàng chữ · s.q.found = từ đã có người tìm [{ w, by, n, pts, m, cells: [[r, c]…] }] · s.q.hint = các ô của từ gợi ý (hoặc null).
-// Công bố (4 giây): s.q.boom = chỉ số các ô nổ (s.q.all = nổ cả bảng), s.q.next = bảng sau khi chữ rơi. Diễn một lần mỗi lượt (huntDrop); xong thì
-// DOM đã là bảng `next`, lượt kế tới nơi không dựng lại. Ô dựng một lần cho mỗi bảng, sau đó chỉ đổi màu từng ô để hiệu ứng không bị cắt ngang.
-const HN = 16, HSTEP = 59, HMID = 28;
-const HPOWER = { rocket: ['🚀', '2 tên lửa!'], bomb: ['💣', 'bom chữ thập!'], checker: ['♟️', 'nổ bàn cờ!'] };
-// Thanh mana: n = số mana đang hiện (lúc công bố có chiêu thì giữ mức cũ tới khi chiêu nổ rồi mới tụt về 0)
-function huntMana(q, n) {
-  const el = $('hmana'), lv = q.manaLv || [10, 20, 30], max = lv[lv.length - 1];
-  if (!el.firstChild) el.innerHTML = `<div class="mt"><i></i>${lv.map((x, k) => `<span class="mk" style="left:${(x / max) * 100}%">${Object.values(HPOWER)[k][0]}${x}</span>`).join('')}</div><em></em>`;
-  el.querySelector('i').style.width = `${Math.min(1, n / max) * 100}%`;
-  el.querySelector('em').textContent = `${n}/${max}`;
-  [...el.querySelectorAll('.mk')].forEach((m, k) => m.classList.toggle('on', n >= lv[k]));
-}
-function huntBuild(grid, cell = () => '') {
-  const g = $('hgrid');
-  g.innerHTML = grid.map((row, r) => [...row].map((ch, c) => `<div ${cell(r, c)}>${esc(ch)}</div>`).join('')).join('');
-  g.dataset.key = grid.join('');
-  g.onanimationend = (e) => { if (!e.target.classList.contains('boom')) e.target.classList.remove('intro', 'pop', 'fall', 'nw'); };
-}
-function renderHunt(s) {
-  const q = s.q, rev = s.phase === 'reveal', g = $('hgrid'), R = renderHunt, turn = `${s.game.no}.${s.game.qNo}`;
-  const m1 = q.pts, fire = !!s.fin;
-  $('howto').innerHTML = `${fire ? '🔥 <b>Về đích</b>' : `Lượt <b>${q.turn}</b>/${q.turns}`} · tìm từ theo hàng <b>ngang →</b> hoặc cột <b>dọc ↓</b> · gõ trước được <b>+${m1}</b>`;
-  const chipsOf = () => { // các từ mới tìm nhất vừa một hàng (ước lượng bề ngang theo số chữ)
-    const out = []; let room = 960;
-    for (let i = q.found.length - 1; i >= 0; i--) {
-      const f = q.found[i]; room -= f.w.length * 17 + [...(f.m || '')].length * 13 + (f.n > 1 ? 40 : 0) + 52;
-      if (room < 0) break;
-      out.push(`<span class="hchip f${i % 8}${R.seen?.has(f.w) ? '' : ' new'}"><b class="ko">${esc(f.w)}${f.n > 1 ? ` ×${f.n}` : ''}</b>${esc(f.m || '')}</span>`);
-    }
-    return out.join('');
-  };
-  const setChips = (h) => { if ($('hchips').dataset.h !== h) { $('hchips').dataset.h = h; $('hchips').innerHTML = h; } };
-  if (rev && q.next) {
-    if (R.pwShown !== turn) setChips(`<span>${q.all ? '💥 Chưa ai tìm được từ nào: <b>đổi bảng mới!</b>' : `💥 <b>${q.found.length} từ</b> nổ, chữ rơi xuống${q.power ? '' : ' cho lượt mới'}`}</span>`);
-    if (R.dropKey === turn) return;
-    R.dropKey = turn;
-    clearTimeout(R.t4);
-    huntMana(q, q.power ? Math.max(R.shown || 0, q.power.need) : q.mana);
-    if (g.dataset.key !== q.grid.join('')) { huntBuild(q.grid, () => 'class="hc"'); q.found.forEach((f, i) => f.cells.forEach(([r, c]) => g.children[r * HN + c].classList.add('f' + (i % 8)))); }
-    return huntDrop(q);
-  }
-  for (const k of ['t1', 't2', 't3', 't5']) clearTimeout(R[k]);
-  $('hwrap').classList.remove('drop');
-  const fresh = g.dataset.key !== q.grid.join('');
-  if (fresh) {
-    // bảng mới hiện ra (lượt đầu, đổi bảng, mở trang giữa chừng): cả bảng nổi lên theo làn sóng chéo từ góc trên trái (--i = hàng + cột).
-    // Đang đổi màn (Panda lướt, các khối bay vào) thì chờ ~2,3 giây cho bảng vào chỗ rồi mới nổi.
-    const base = $('stage').classList.contains('fly') ? 2300 : 0;
-    huntBuild(q.grid, (r, c) => `class="hc intro" style="--i:${r + c};--base:${base}ms"`);
-    R.seen = new Set(q.found.map((f) => f.w)); // mở trang giữa lượt: từ đã tìm tô luôn, không nổi lại
-    $('hfx').innerHTML = '';
-  }
-  if (R.turn !== turn) { R.turn = turn; if (!fresh) R.seen = new Set(); }
-  const cls = new Map(), popAt = new Map(), rays = [];
-  q.found.forEach((f, i) => f.cells.forEach(([r, c]) => cls.set(r * HN + c, 'f' + (i % 8)))); // mỗi từ một màu (đè lên nếu trùng ô)
-  for (const [r, c] of q.hint || []) if (!cls.has(r * HN + c)) cls.set(r * HN + c, 'hh');
-  // Từ vừa được tìm ra: từng chữ nổi to rồi thu lại, đổi sang màu của từ; tên người tìm + điểm bay lên từ giữa từ (chỗ đầu tiên từ đó nằm).
-  for (const f of q.found) {
-    if (R.seen.has(f.w)) continue;
-    f.cells.forEach(([r, c], k) => popAt.set(r * HN + c, (k % f.w.length) * 70));
-    const head = f.cells.slice(0, f.w.length);
-    const x = Math.min(HN * HSTEP - 110, Math.max(110, ((head[0][1] + head[head.length - 1][1]) / 2) * HSTEP + HMID));
-    $('hfx').insertAdjacentHTML('beforeend', `<div class="hpop" style="left:${x}px;top:${Math.max(34, head[0][0] * HSTEP - 4)}px">${esc(f.by)}<b>+${f.pts}</b></div>`);
-    rays.push(...head.slice(0, 6));
-  }
-  // Tia sáng từ các chữ vừa tìm được thu về đầu thanh mana; tia tới nơi (~0,9 giây) thì thanh mới dài ra và loé sáng. Không có từ mới thì cập nhật ngay.
-  if (rays.length && $('hmana').firstChild) {
-    const hw = $('hwrap').getBoundingClientRect(), mt = $('hmana').querySelector('.mt').getBoundingClientRect(), k = hw.width / (HN * HSTEP - 3);
-    const max = q.manaLv[q.manaLv.length - 1], tx = (mt.left - hw.left + mt.width * Math.min(1, q.mana / max)) / k, ty = (mt.top + mt.height / 2 - hw.top) / k;
-    $('hfx').insertAdjacentHTML('beforeend', rays.slice(0, 14).map(([r, c], i) => {
-      const x = c * HSTEP + HMID, y = r * HSTEP + HMID, dx = tx - x, dy = ty - y;
-      return `<div class="hray" style="left:${x}px;top:${y}px;--a:${Math.atan2(dy, dx).toFixed(3)}rad"><i style="--dist:${Math.round(Math.hypot(dx, dy))}px;--d:${280 + i * 55}ms"></i></div>`;
-    }).join(''));
-    clearTimeout(R.t4);
-    R.rayUntil = Date.now() + 860;
-    R.t4 = setTimeout(() => {
-      if (state?.q?.mode !== 'hunt' || state.phase !== 'question') return;
-      huntMana(state.q, state.q.mana);
-      $('hmana').classList.add('gain'); setTimeout(() => $('hmana').classList.remove('gain'), 420);
-      beep(1320, .07, .05);
-    }, 860);
-  } else if (Date.now() >= (R.rayUntil || 0)) huntMana(q, q.mana); // tia đang bay thì chờ nó tới nơi
-  R.shown = q.mana;
-  [...$('hfx').querySelectorAll('.hpop')].slice(0, -8).forEach((n) => n.remove());
-  $('hfx').onanimationend = (e) => (e.target.closest('.hray') || e.target).remove();
-  [...g.children].forEach((el, i) => {
-    const cl = cls.get(i) || '', k = popAt.get(i);
-    if (k != null) {
-      el.style.setProperty('--from', getComputedStyle(el).backgroundColor);
-      el.style.setProperty('--d', k + 'ms');
-      el.classList.remove('pop');
-      void el.offsetWidth;
-      el.className = `hc ${cl} pop`;
-      el.dataset.c = cl;
-    } else if ((el.dataset.c || '') !== cl) {
-      if (el.dataset.c) el.classList.remove(el.dataset.c);
-      if (cl) el.classList.add(cl);
-      el.dataset.c = cl;
-    }
-  });
-  setChips(chipsOf() || `<span>${q.hint ? '💡 Gợi ý: gõ từ đang <b>nhấp nháy</b> trên bảng!' : 'Chưa ai tìm thấy từ nào, thử đi nào!'}</span>`);
-  q.found.forEach((f) => R.seen.add(f.w));
-}
-// Hết lượt (thứ tự người dùng chốt 26/11/2026): (1) các ô của từ đã tìm nổ lần lượt từng từ (không ai tìm được gì: cả bảng nổ theo làn sóng chéo),
-// (2) chữ rơi xuống: dựng bảng kế, mỗi ô rơi từ chỗ cũ của nó (ô mới rơi từ trên mép bảng vào), cột trái rơi trước, (3) nếu đủ mana: chữ rơi XONG
-// mới dùng chiêu (q.power) lên bảng vừa rơi (q.mid): tên lửa 3×3, bom chữ thập kèm rung màn, hoặc bàn cờ với tia sét lan từ ô đen này sang ô đen kia,
-// (4) chữ rơi lần nữa thành q.next. Không chiêu: ~2,3 giây trong 4 giây công bố; có chiêu: ~6 giây trong 6,6 giây (server cộng HUNT_POWER_SEC).
-function huntBoom(cells, at) { // at: chỉ số ô → độ trễ nổ (ms); trả về độ trễ lớn nhất
-  let last = 0;
-  for (const [i, d] of at) {
-    const el = cells[i]; if (!el) continue;
-    last = Math.max(last, d);
-    el.style.setProperty('--d', d + 'ms');
-    el.classList.remove('pop', 'intro', 'hh', 'fall');
-    el.classList.add('boom');
-  }
-  return last;
-}
-function huntFall(next, isBoom) {
-  // quãng rơi của từng ô trên bảng mới: ô cũ rơi bằng số ô nổ bên dưới nó trong cột; ô mới (k ô trên cùng của cột) rơi từ ngoài mép trên
-  const g = $('hgrid'), R = renderHunt, dy = new Array(HN * HN).fill(0), nw = new Array(HN * HN).fill(false);
-  for (let c = 0; c < HN; c++) {
-    let below = 0;
-    for (let r = HN - 1; r >= 0; r--) { if (isBoom(r * HN + c)) below++; else dy[(r + below) * HN + c] = below; }
-    for (let r = 0; r < below; r++) { dy[r * HN + c] = below + 1; nw[r * HN + c] = true; }
-  }
-  $('hfx').innerHTML = '';
-  $('hwrap').classList.add('drop');
-  huntBuild(next, (r, c) => {
-    const i = r * HN + c, d = dy[i];
-    return d ? `class="hc fall${nw[i] ? ' nw' : ''}" style="--dy:${-d * HSTEP}px;--t:${Math.round(300 + d * 36)}ms;--d:${c * 14 + (HN - 1 - r) * 6}ms"` : 'class="hc"';
-  });
-  for (const el of g.children) el.dataset.c = '';
-  beep(520, .08, .06); setTimeout(() => beep(660, .1, .06), 260);
-  clearTimeout(R.t2);
-  R.t2 = setTimeout(() => $('hwrap').classList.remove('drop'), 1500);
-}
-const huntBurst = (cells, [r, c], big) => { const el = cells[r * HN + c]; if (el?.isConnected) { const p = stagePos(el); sparks(p.x, p.y, big ? 16 : 10, big); } };
-function huntDrop(q) {
-  const g = $('hgrid'), R = renderHunt, cells = [...g.children], all = q.all || !q.boom, boom = new Set(q.boom || []), pw = all ? null : q.power;
-  const at = new Map();
-  if (all) for (let i = 0; i < HN * HN; i++) at.set(i, (Math.floor(i / HN) + (i % HN)) * 17);
-  else {
-    let t = 0;
-    const step = Math.min(90, 520 / Math.max(1, q.found.length)); // nhiều từ thì nổ dồn dập hơn: cả loạt gói trong ~0,9 giây trước khi chữ rơi
-    for (const f of q.found) { f.cells.forEach(([r, c], k) => { if (!at.has(r * HN + c)) at.set(r * HN + c, t + (k % f.w.length) * 32); }); t += step; }
-    for (const i of boom) if (!at.has(i)) at.set(i, t);
-  }
-  const last = huntBoom(cells, at);
-  $('hfx').innerHTML = '';
-  beep(220, .18, .1, 'sawtooth'); setTimeout(() => beep(140, .25, .1, 'sawtooth'), 120);
-  // vài chùm pháo hoa ở giữa các từ nổ (tối đa 6 chùm để không dựng quá nhiều phần tử)
-  const centers = all ? [[3, 3], [3, 12], [8, 8], [12, 4], [12, 12]] : q.found.slice(0, 6).map((f) => f.cells[Math.floor(Math.min(f.cells.length, f.w.length) / 2)]);
-  centers.forEach((rc, k) => setTimeout(() => huntBurst(cells, rc, all), k * 90 + 120));
-  for (const k of ['t1', 't2', 't3', 't5']) clearTimeout(R[k]);
-  const T1 = Math.min(1000, last + 480);
-  R.t1 = setTimeout(() => huntFall(pw ? q.mid : q.next, (i) => all || boom.has(i)), T1);
-  if (pw) R.t3 = setTimeout(() => huntPowerFx(q), T1 + 1350); // chữ rơi xong (~1,3 giây) mới dùng chiêu
-}
-// Chiêu mana trên bảng q.mid (đã dựng xong trong #hgrid): tên lửa bay vào rồi nổ 3×3 · bom rơi, màn rung, hai vệt sáng ngang dọc · bàn cờ: ô đen tối lại,
-// tia sét lan từ một ô đen sang các ô đen kề chéo, sét tới đâu ô nổ tới đó. Xong thì chữ rơi lần nữa thành q.next.
-function huntPowerFx(q) {
-  const g = $('hgrid'), R = renderHunt, pw = q.power, cells = [...g.children], zone = new Set(pw.zone || pw.cells), at = new Map();
-  const xy = ([r, c]) => `left:${c * HSTEP + HMID}px;top:${r * HSTEP + HMID}px`;
-  R.pwShown = R.dropKey;
-  $('hchips').dataset.h = ''; $('hchips').innerHTML = `<span>${HPOWER[pw.kind][0]} Đủ <b>${pw.need} mana</b>: <b>${HPOWER[pw.kind][1]}</b></span>`;
-  $('hmana').classList.add('fire'); setTimeout(() => $('hmana').classList.remove('fire'), 1100);
-  huntMana(q, q.mana); // mana tiêu hết
-  $('hwrap').classList.remove('drop');
-  if (pw.kind === 'rocket') {
-    for (const i of zone) at.set(i, 520 + Math.min(...pw.at.map(([a, b]) => Math.abs(a - Math.floor(i / HN)) + Math.abs(b - (i % HN)))) * 45);
-    $('hfx').innerHTML = pw.at.map((rc, k) => `<div class="hrk" style="${xy(rc)};--d:${k * 110}ms">🚀</div>`).join('');
-    pw.at.forEach((rc, k) => setTimeout(() => { huntBurst(cells, rc, true); beep(180, .2, .14, 'sawtooth'); }, 520 + k * 110));
-  } else if (pw.kind === 'bomb') {
-    const [r, c] = pw.at[0], W = HN * HSTEP - 3;
-    for (const i of zone) at.set(i, 480 + Math.max(Math.abs(r - Math.floor(i / HN)), Math.abs(c - (i % HN))) * 28);
-    $('hfx').innerHTML = `<div class="hbm" style="${xy(pw.at[0])}">💣</div>` +
-      `<div class="hbeam" style="left:0;top:${(r - 1) * HSTEP}px;width:${W}px;height:${3 * HSTEP - 3}px;--d:480ms"></div>` +
-      `<div class="hbeam v" style="top:0;left:${(c - 1) * HSTEP}px;height:${W}px;width:${3 * HSTEP - 3}px;--d:480ms"></div>`;
-    // bom chạm bảng (~0,28 giây: lúc quả bom rơi tới chỗ): rung màn một nhịp; bom nổ (0,48 giây): rung mạnh hơn
-    const shake = (cl, ms) => { const st = $('stage'); st.classList.remove('hshake', 'hshake2'); void st.offsetWidth; st.classList.add(cl); setTimeout(() => st.classList.remove(cl), ms); };
-    setTimeout(() => { shake('hshake', 240); beep(90, .12, .14, 'square'); }, 270);
-    setTimeout(() => { shake('hshake2', 620); huntBurst(cells, pw.at[0], true); beep(110, .35, .16, 'sawtooth'); setTimeout(() => beep(80, .3, .14, 'sawtooth'), 150); }, 480);
-  } else {
-    // Bàn cờ: ô đen tối lại, rồi sét lan theo từng lớp từ một ô đen bất kỳ (loang BFS qua 4 ô kề chéo). Mỗi cạnh là một tia sét gãy khúc vẽ bằng SVG.
-    for (const i of zone) cells[i]?.classList.add('ck');
-    const list = [...zone], start = list[Math.floor(Math.random() * list.length)], depth = new Map([[start, 0]]), queue = [start], bolts = [], STEP = 62, T0 = 380;
-    const mid = (i) => [(i % HN) * HSTEP + HMID, Math.floor(i / HN) * HSTEP + HMID];
-    for (let h = 0; h < queue.length; h++) {
-      const i = queue[h], r = Math.floor(i / HN), c = i % HN;
-      for (const [dr, dc] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-        const rr = r + dr, cc = c + dc, j = rr * HN + cc;
-        if (rr < 0 || cc < 0 || rr >= HN || cc >= HN || !zone.has(j) || depth.has(j)) continue;
-        depth.set(j, depth.get(i) + 1); queue.push(j);
-        const [x1, y1] = mid(i), [x2, y2] = mid(j), jit = () => (Math.random() - .5) * 26;
-        const p1 = [x1 + (x2 - x1) * .35 + jit(), y1 + (y2 - y1) * .35 + jit()], p2 = [x1 + (x2 - x1) * .7 + jit(), y1 + (y2 - y1) * .7 + jit()];
-        bolts.push(`<polyline points="${x1},${y1} ${p1.map(Math.round)} ${p2.map(Math.round)} ${x2},${y2}" style="--d:${T0 + depth.get(i) * STEP}ms"/>`);
-      }
-    }
-    for (const i of zone) at.set(i, T0 + (depth.get(i) ?? 0) * STEP + 70);
-    const W = HN * HSTEP - 3;
-    $('hfx').innerHTML = `<svg class="hbolt" viewBox="0 0 ${W} ${W}" width="${W}" height="${W}"><g class="glow">${bolts.join('')}</g><g class="core">${bolts.join('')}</g></svg>`;
-    const deep = Math.max(...depth.values());
-    for (let k = 0; k <= deep; k += 3) setTimeout(() => beep(900 + Math.random() * 700, .05, .06, 'square'), T0 + k * STEP); // tiếng sét lách tách
-    setTimeout(() => beep(160, .3, .14, 'sawtooth'), T0);
-    [[3, 4], [8, 9], [12, 3], [12, 12]].forEach((rc, k) => setTimeout(() => huntBurst(cells, rc, true), T0 + 300 + k * 160));
-  }
-  let late = Math.max(0, ...at.values());
-  for (const i of pw.cells) if (!at.has(i)) at.set(i, late); // ô nổ thêm ngoài vùng chiêu (hiếm): nổ cùng nhịp cuối
-  late = huntBoom(cells, at);
-  const hit = new Set(pw.cells);
-  R.t5 = setTimeout(() => huntFall(q.next, (i) => hit.has(i)), late + 480);
 }
 
 // Ván cuối Thế chữ "tăng tốc": lớp lửa phủ màn ~3,4 giây, gấu Hanzii (img/panda-chao.png) nhảy qua màn.
@@ -2395,95 +1289,6 @@ function boostFx(q, o) {
     e.appendChild(x);
   }
 })();
-// Thế chữ: quà đổi quyền (perk), dùng quyền đổi 2 chữ (used), quà đổi từ (swap), hệ thống tự ra từ mới sau q.swapAt từ (auto)
-function chainFx(m) {
-  const n = `<b>${esc(m.name || '')}</b>`;
-  if (m.kind === 'perk') {
-    const parts = [];
-    if (m.got.includes('x2')) parts.push('thắng ván được <b>×2</b> điểm');
-    if (m.got.includes('extra')) parts.push(`có <b>${m.extra}</b> lần đổi <b>2 chữ</b>`);
-    if (parts.length) toast(`🌹 ${n} ${parts.join(' · ')}`, 'perk');
-  } else if (m.kind === 'used') toast(`🌹 ${n} vừa đổi <b>2 chữ</b>${m.extra ? ` · còn ${m.extra} lần` : ''}`, 'perk');
-  else if (m.kind === 'swap') { toast(`🌹 ${n} đổi sang <b>từ mới</b> và đang giữ từ`, 'perk'); say([kb('chain_qua_doi_tu', { ten: spokenName(m.name) })]); }
-  else if (m.kind === 'auto') { toast(`🔄 Chuỗi đủ <b>${m.len - 1}</b> từ · hệ thống ra <b>từ mới</b>`, 'perk'); say([kb('chain_tu_moi')]); }
-}
-
-// ---- Thế chữ (luật 13/11): mọi người chơi chung, ai thế được từ thì giữ từ (hiện hình dưới từ), hết giờ không ai thế thì người giữ thắng ván ----
-let chainPrev = { word: '', match: 0 }, chainAnim = null, chainHolder = '';
-// Từ hiện tại thành các ô chữ. Từ mới xuất hiện: nếu khác từ trước đúng 1 chữ cái thì ô đó bay vào (chữ cũ rơi ra),
-// còn từ đầu ván thì các ô lần lượt hiện ra. Cùng một từ thì trả về đúng chuỗi cũ để DOM không bị thay (animation không chạy lại).
-function chainTiles(q) {
-  const word = q.cur, last = q.chain[q.chain.length - 1];
-  if (word !== chainPrev.word || q.match !== chainPrev.match) {
-    // người chơi thế từ: đổi 1–2 chữ → các ô đó lật; từ do hệ thống hoặc quà đưa vào (sys) thì cả hàng hiện lại như đầu ván
-    const old = {};
-    if (chainPrev.word.length === word.length && q.match === chainPrev.match && last?.by && !last.sys)
-      for (let i = 0; i < word.length; i++) if (word[i] !== chainPrev.word[i]) old[i] = chainPrev.word[i];
-    const n = Object.keys(old).length, swap = n >= 1 && n <= 2;
-    chainAnim = { old: swap ? old : {}, start: !swap, chipNew: swap };
-    chainPrev = { word, match: q.match };
-  }
-  const a = chainAnim;
-  return [...word].map((ch, i) => `<span class="cl ${i === q.lock ? 'lock ' : ''}${a.start ? 'in' : i in a.old ? 'swap' : ''}" style="--i:${i}"${i in a.old ? ` data-old="${esc(a.old[i])}"` : ''}>${esc(ch)}${i === q.lock ? '<i class="lk">🔒</i>' : ''}</span>`).join('');
-}
-function renderChain(s) {
-  const q = s.q, rev = s.phase === 'reveal', st = q.stats;
-  let big, sub, body, how, tiles = null;
-  const chips = (list) => {
-    const newChip = !rev && chainAnim?.chipNew; chainAnim && (chainAnim.chipNew = false); // chip mới chỉ "nảy" ở lần vẽ đầu tiên của từ đó
-    return list.map((c, i) => `<span class="cchip ${c.by ? '' : 'start'}${c.sys ? ' sys' : ''}${i === list.length - 1 && !rev ? ' cur' : ''}${i === list.length - 1 && newChip ? ' new' : ''} ko">${esc(c.w)}</span>`).join('');
-  };
-  const nCh = q.max > 1 ? '1 hoặc <em class="two">2 chữ cái</em>' : '1 chữ cái'; // ván tăng tốc: "2 chữ cái" là điểm mới → thẻ vàng nhấp nháy
-  // dải ưu đãi quà (số xu = số hoa hồng). Quyền đổi 2 chữ chỉ có ở ván 4 chữ; ván 5 chữ ai cũng đổi 2 chữ được.
-  const gifts = q.gift ? `<div class="cgift"><span>🌹 <b>${q.gift.x2}</b> thắng <b>×2</b> điểm</span>${q.max > 1 ? '' : `<span>🌹 <b>${q.gift.extra}</b> đổi <b>2 chữ</b></span>`}<span>🌹 <b>${q.gift.swap}</b> ra <b>từ mới</b> và giữ từ</span></div>` : '';
-  // ván tăng tốc vừa mở: màn chuyển lửa + Panda đỏ (một lần mỗi ván; tải lại trang giữa ván thì không chạy lại)
-  if (q.final && !rev && q.chainLen <= 1 && boostFx.k !== `${s.game?.no}.${q.match}` && Date.now() < (s.startedAt || 0)) { boostFx.k = `${s.game?.no}.${q.match}`; boostFx(q); }
-  if (!rev) {
-    tiles = chainTiles(q);
-    // thẻ người giữ từ: nảy lên khi đổi người (so khoá ván + số từ để cùng một người giữ lại lần nữa vẫn nảy)
-    const hk = q.holder ? `${q.match}.${q.chainLen}` : '';
-    const isNew = hk && hk !== chainHolder;
-    chainHolder = hk;
-    sub = q.holder ? `<span class="holder${isNew ? ' new' : ''}">${avatar(q.holder)}<span><b>${esc(q.holder.name)}</b> đang giữ từ</span>${q.holder.x2 ? '<i class="hx2">×2</i>' : ''}</span>`
-      : `<span class="holder none"><span>Đổi <b>${nCh}</b>${q.lock >= 0 ? ' · chữ 🔒 giữ nguyên' : ' để giành từ này'}</span></span>`;
-    body = `<div class="cchips">${chips(q.chain)}</div><div class="clog">${q.log.map((l) => `<span class="${l.ok ? 'ok' : 'bad'}">${esc(l.name)}: ${esc(l.w)} ${l.ok ? '✓' : '✗ ' + esc(l.why)}</span>`).join('')}</div>`;
-    how = (q.holder ? `Đổi <b>${nCh}</b> trong <b>${q.sec} giây</b> để giành · không ai thế được thì <b>${esc(q.holder.name)}</b> thắng <b>+${q.pts}</b>`
-      : `Chuỗi <b>${q.chainLen}</b> từ · kỷ lục <b>${q.record.len}</b> · gõ từ mới trong <b>${q.sec} giây</b>`) + gifts;
-  } else {
-    chainHolder = '';
-    big = st.winner ? '🏆 Thắng ván!' : 'Chưa ai thế được từ';
-    sub = st.winner ? `<span class="holder win new">${avatar(st.winner)}<span><b>${esc(st.winner.name)}</b> +${st.pts} điểm</span>${st.x2 ? '<i class="hx2">×2</i>' : ''}</span>` : `<span class="holder none">Ván này không có người thắng</span>`;
-    body = `<div class="cchips">${chips(q.chain)}</div>`;
-    how = `Ván ${q.match}/${q.matches} · chuỗi <b>${st.len}</b> từ${st.isNew ? ' · 🎉 <b>KỶ LỤC MỚI</b>' : ` · kỷ lục ${st.record}`}${q.match === q.matches - 1 ? ' · ván cuối <b>🔥 tăng tốc</b> sau ít giây' : q.match < q.matches ? ' · ván mới sau ít giây' : ''}`;
-  }
-  const qe = $('q');
-  if (tiles != null) { qe.className = 'q cw' + (q.cur.length > 4 ? ' w5' : ''); if (qe.innerHTML !== tiles) qe.innerHTML = tiles; }
-  else { qe.className = 'q ko kw' + kwSize(big.replace(/<[^>]*>/g, '')); if (qe.innerHTML !== big) qe.innerHTML = big; }
-  // thẻ người giữ từ: chỉ thay DOM khi nội dung đổi (bỏ lớp "new" khi so) để hiệu ứng nảy không chạy lại mỗi lần server gửi trạng thái
-  const se = $('sub'), subKey = sub.replace(' new">', '">');
-  if (se.dataset.k !== subKey || !se.querySelector('.holder')) { se.dataset.k = subKey; se.innerHTML = sub; } // game khác đã ghi đè #sub thì vẽ lại
-  const op = $('opts');
-  op.className = 'opts se' + (rev ? ' rev' : '');
-  if (op.innerHTML !== body) op.innerHTML = body;
-  $('howto').innerHTML = how;
-  renderSide(s);
-}
-
-// ---- Start or End: tìm 5 từ bắt đầu / kết thúc bằng chữ cho trước ----
-function renderStartEnd(s) {
-  const rev = s.phase === 'reveal', q = s.q, start = q.k === 'start';
-  const fix = `<b class="fix">${esc(q.s)}</b>`, gap = '<i class="gap">_ _ _ _</i>';
-  $('q').innerHTML = start ? fix + gap : gap + fix;
-  $('q').className = 'q ko kw se' + (q.s.length > 3 ? ' long' : '');
-  $('sub').innerHTML = `Tìm <b>${q.n} từ tiếng Anh</b> ${start ? 'bắt đầu bằng' : 'kết thúc bằng'} <b>“${esc(q.s)}”</b>`;
-  const html = rev
-    ? `<div class="se-ex"><h4>💡 Ví dụ đáp án</h4><div class="chips">${q.examples.map((w) => `<span class="chip ko">${esc(w)}</span>`).join('')}</div></div>`
-    : `<div class="se-rules"><div>✅ Phải là <b>từ tiếng Anh có nghĩa</b></div><div>🚫 Không dùng <b>tên người, địa danh</b></div><div>☝️ <b>${q.n} từ khác nhau</b> trong <b>một</b> bình luận</div></div>`;
-  const op = $('opts');
-  op.className = 'opts se' + (rev ? ' rev' : '');
-  if (op.innerHTML !== html) op.innerHTML = html;
-  $('howto').innerHTML = rev ? `${s.winners} người trả lời đúng` : `Gõ <b>${q.n} từ</b> cách nhau bằng <b>dấu cách</b> hoặc <b>dấu phẩy</b>`;
-}
 
 // ---- Word = đua máy bay (người dùng chốt 20/11/2026) ----
 // Server gửi s.race = { no, total, final, more, planes: [{ name, avatar, score, x2?, bot?, ok?, fast? }] } (đã xếp theo điểm, tối đa 20 chiếc).
@@ -2684,11 +1489,6 @@ function frame() {
     } else {
       $('pSoon').textContent = `Lượt ${state.podium.no + 1} sắp bắt đầu…`;
     }
-  }
-  if (state && state.phase === 'teach') {
-    const total = state.endsAt - state.startedAt, left = Math.max(0, state.endsAt - now);
-    $('bar').style.transform = `scaleX(${left / total})`;
-    $('secs').textContent = state.paused ? '⏸' : '📖'; $('secs').className = 'secs';
   }
   if (state && (state.phase === 'question' || state.phase === 'reveal')) {
     const total = state.endsAt - state.startedAt;
@@ -3031,28 +1831,11 @@ const SEG_INTRO = {
   zhnghe: ['Giờ luyện nghe!', 300, 'Panda đọc một từ tiếng Trung, mọi người chọn chữ Hán đúng bằng cách gõ A, B, C hoặc D nhé!'],
   class: ['Đến giờ học rồi cả lớp ơi!', 300, `Panda dạy từ vựng ${SAY_TOEIC} mới, lát kiểm tra và gọi tên từng bạn nhé!`],
   quiz: ['Giờ giải trí! Đố nhanh nào!', 300, 'Gõ số một đến bốn, ai nhanh nhất được nhiều điểm nhất!'],
-  scramble: ['Tiếp theo là trò ghép chữ!', 300, 'Các chữ cái bị xáo trộn, mọi người ghép lại rồi gõ từ tiếng Anh vào bình luận nhé!'],
   reverse: ['Giờ học: chọn từ tiếng Anh!', 300, 'Panda đọc nghĩa tiếng Việt, mọi người gõ số một đến bốn chọn đúng từ tiếng Anh nha!'],
   listen: ['Giờ luyện tai nè!', 300, 'Panda chỉ đọc, không hiện chữ. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
   team: ['So găng hai đội bắt đầu!', 300, 'Gõ tên đội vào bình luận để chọn phe. Trả lời đúng và tặng quà để kéo điểm cho đội mình!'],
   type: ['Thử thách nghe và gõ chính tả!', 300, 'Nghe Panda đọc, nhìn nghĩa rồi gõ từ tiếng Anh vào bình luận, có gợi ý chữ cái mở dần nhé!'],
   word: ['Bắt đầu phần đố nhanh!', 300, 'Mỗi câu có bốn đáp án, gõ A, B, C hoặc D vào bình luận nhé.', 250, 'Đúng càng nhanh, máy bay của bạn bay càng xa!'],
-  hunt: ['Đến giờ săn từ!', 300, 'Màn hình có một bảng chữ cái lớn. Tìm từ tiếng Anh theo hàng ngang, đọc từ trái sang phải, hoặc theo cột dọc, đọc từ trên xuống, rồi gõ vào bình luận.', 250, 'Ai gõ trước thì được hai điểm cho từ đó.', 250, 'Hết ba mươi giây các từ đã tìm sẽ nổ, chữ rơi xuống thành bảng mới.', 250, 'Mỗi từ nạp một mana, đủ mười, hai mươi hoặc ba mươi mana là có tên lửa, bom, hoặc nổ nửa bảng. Lượt cuối là về đích, điểm nhân đôi!'],
-  speedread: ['Đến giờ đọc nhanh!', 300, 'Mỗi bài có một văn bản ngắn và một câu hỏi. Tìm chi tiết trong bài rồi gõ A, B, C hoặc D. Ai đúng nhanh nhất được mười điểm!'],
-  dictate: ['Đến giờ nghe chép!', 300, 'Nghe câu tiếng Anh rồi gõ lại cả câu vào bình luận. Cứ hai giây màn hình hiện thêm một chữ cái. Ai đúng nhanh nhất được nhiều điểm nhất!'],
-  errhunt: ['Đến giờ săn lỗi!', 300, 'Mỗi câu có đúng một từ sai. Gõ từ sai, dấu gạch, rồi từ đúng. Ví dụ goning gạch going. Ai nhanh nhất được nhiều điểm nhất!'],
-  crossword: ['Đến giờ giải ô chữ!', 300, 'Gõ chữ thường để giải từng hàng. Giải được hơn nửa số hàng thì gõ chữ hoa để đoán từ khoá hàng dọc, được thưởng năm mươi điểm!'],
-  fillin: ['Đến giờ điền từ!', 300, 'Mỗi câu thiếu một từ, gõ A, B, C hoặc D để chọn. Sau mỗi câu Panda sẽ giải thích vì sao đúng và vì sao mọi người hay nhầm!'],
-  listenmean: ['Đến giờ nghe và chọn nghĩa!', 300, 'Panda chỉ đọc một lần, chữ cái sẽ hiện dần. Nghe thật kỹ rồi chọn nghĩa đúng nha!'],
-  chain: ['Đến giờ Thế chữ!', 300, 'Mọi người cùng chơi nhé. Đổi một chữ cái để ra từ mới, ai nhanh tay thì giữ từ.', 250, 'Chữ nào có ổ khoá thì phải giữ nguyên.', 250, 'Hết mười hai giây không ai thế được thì người giữ từ thắng, cộng mười điểm!', 250, 'Ván cuối là ván tăng tốc: từ năm chữ cái, được đổi tới hai chữ.'],
-  emoji: ['Đến giờ đoán emoji!', 300, 'Mỗi câu có vài emoji, mọi người đoán xem đó là từ tiếng Anh nào rồi gõ vào bình luận. Chữ cái gợi ý sẽ mở dần, ai đúng nhanh nhất được nhiều điểm nhất!'],
-  flag: ['Đến giờ đoán quốc kỳ!', 300, 'Màn hình hiện quốc kỳ của một nước, mọi người gõ tên nước đó bằng tiếng Anh vào bình luận nhé. Gõ tiếng Việt là không tính đâu nha.', 250, 'Sau mười giây mà chưa ai đoán ra thì Panda cho bốn đáp án gợi ý. Ai đúng nhanh nhất được nhiều điểm nhất!'],
-  startend: ['Thử thách Start or End!', 300, 'Gõ năm từ tiếng Anh bắt đầu hoặc kết thúc bằng chữ cho trước, cách nhau bằng dấu cách. Ai nhanh nhất được nhiều điểm nhất!'],
-  irrfill: ['Đến giờ chia động từ bất quy tắc!', 300, 'Màn hình có bảng ba cột: nguyên mẫu, quá khứ và phân từ hai. Một ô đang bị khuyết, mọi người gõ từ còn thiếu vào bình luận nhé. Chữ cái gợi ý sẽ mở dần, ai đúng nhanh nhất được nhiều điểm nhất!'],
-  haitu: ['Đến giờ Hái từ!', 300, 'Mỗi bảng là một chủ đề, có mười sáu ảnh kèm tên tiếng Việt. Biết hình nào thì gõ tên tiếng Anh của hình đó vào bình luận. Ai gõ đúng trước thì từ rụng và được hai điểm. Hết bảng, ai hái nhiều nhất được thưởng năm điểm!'],
-  bricky: ['Đến giờ Bricky!', 300, 'Màn hình cho bốn hoặc năm chữ cái. Mọi người ghép thành các từ tiếng Anh, từ ba chữ cái trở lên, rồi gõ vào bình luận. Mỗi từ đúng được một điểm, từ ngoài bảng vẫn tính. Ai điền đủ bảng đầu tiên được thưởng mười điểm!', 250, 'Bảng cuối khó hơn: sáu chữ cái, nhiều từ hơn, và mọi điểm nhân đôi!'],
-  oneletter: ['Đến giờ thêm bớt một chữ!', 300, 'Màn hình hiện một chữ viết sai kèm nghĩa tiếng Việt. Gặp lệnh thêm thì thêm một chữ cái, gặp lệnh bớt thì bớt một chữ cái, để thành từ có nghĩa, rồi gõ cả từ vào bình luận nhé. Ai đúng nhanh nhất được nhiều điểm nhất!', 250, 'Ba câu cuối là chặng về đích: toàn từ rất dễ nhầm, điểm nhân đôi!'],
-  irrfind: ['Đến giờ tìm động từ bất quy tắc!', 300, 'Mỗi câu có bốn động từ, chỉ một từ là bất quy tắc, tức là quá khứ không thêm đuôi e đê. Gõ A, B, C hoặc D để chọn, ai nhanh nhất được nhiều điểm nhất!'],
 };
 const LINES = {
   intro: (s) => s.program && s.next && SEG_INTRO[s.next.id] ? [...chaoPhien(s), ...segIntro(s.next.id)] : pickOne('intro', [
@@ -3061,111 +1844,24 @@ const LINES = {
     ['Mọi người chuẩn bị nha!', 300, `Lượt này có ${s.cfg.questions} câu, mỗi câu ${s.cfg.roundSec} giây.`, 300, 'Hết lượt sẽ vinh danh ba bạn cao điểm nhất!'],
   ]),
   question: (s) => {
-    const m = s.q.m, g = s.game;
+    const g = s.game;
     const lead = g.qNo === 1 ? [kb('cau_dau', { n: g.no }), 300] : g.qNo === g.total ? [kb('cau_cuoi'), 300] : [];
-    if (s.q.mode === 'dictate') { // phát câu, nghỉ 5 giây, phát tiếp... (4 lần trong 40 giây); lời dẫn chỉ ở câu đầu để không mất giờ
-      const a = () => ({ audio: s.q.audio, long: true });
-      return [...(g.qNo === 1 ? ['Nghe kỹ và gõ lại cả câu nhé!', 200] : []), a(), 5000, a(), 5000, a(), 5000, a()];
-    }
-    if (s.q.mode === 'errhunt') return [...lead, kb('hoi_errhunt'), ...nhac(g, 'nhac_errhunt')];
-    if (s.q.mode === 'cross') return s.q.stage === 'key' ? ['Vòng từ khoá! Gõ chữ hoa để đoán từ khoá hàng dọc nhé!'] : [`Hàng số ${s.q.clue.no}.`, 200, s.q.clue.vi, 250, `${s.q.clue.len} chữ cái.`];
-    if (s.q.mode === 'hunt') return g.qNo === 1 ? [kb('cau_dau', { n: g.no }), 300, kb('nhac_hunt')] : g.qNo === g.total ? [] : [kb('hoi_hunt', { n: g.qNo }), ...(g.qNo % 3 === 0 ? [250, kb('nhac_hunt')] : [])]; // lượt cuối: câu mở chặng về đích đã đọc ở render()
-    if (s.q.mode === 'chain') return s.q.chainLen > 1 ? [] : s.q.final ? [1600, kb('tang_toc')] : [`Ván ${s.q.match}!`, 200, kb('hoi_chain')];
-    if (s.q.mode === 'startend') return [...lead, kb('hoi_startend'), ...nhac(g, 'nhac_startend')];
     if (s.q.mode === 'mcq') {
-      if (s.q.wq) {
-        const t = s.q.wq.t;
-        if (t === 'read') return [...lead, kb('hoi_read')];
-        if (t === 'lm') return [{ audio: s.q.audio }]; // phát đúng 1 lần, không lời dẫn để người xem không bị chậm
-        if (t === 'irr') return [...lead, kb('hoi_irrfind'), ...nhac(g, 'nhac_abcd')];
-        if (t === 'fill') return [...lead, kb('hoi_fill'), ...nhac(g, 'nhac_abcd')];
-        if (t === 'zhnghe') return [...lead, { audio: s.q.audio }, 900, { audio: s.q.audio }]; // phát 2 lần
-        if (t === 'py') return [...lead, 'Từ này phiên âm thế nào?', ...nhac(g, 'nhac_abcd')]; // không phát âm: đáp án nằm ở cách đọc
-        if (t === 'm2w') return [...lead, `${s.q.mean}.`, 300, kb('hoi_m2w'), ...nhac(g, 'nhac_abcd')];
-        if (t === 'w2m') return [...lead, kb('hoi_w2m'), 200, { audio: s.q.audio }, ...nhac(g, 'nhac_abcd')];
-        return [...lead, 'Từ', 150, { audio: s.q.audio }, 250, t === 'syn' ? 'đồng nghĩa với từ nào?' : 'trái nghĩa với từ nào?', ...nhac(g, 'nhac_abcd')];
-      }
-      if (s.q.rev) return [...lead, `${s.q.mean}.`, 300, pickOne('qrv', ['Tiếng Anh là từ nào?', 'Từ nào đúng nhỉ? Chọn số một đến bốn!', 'Gõ số từ đúng vào bình luận nha!'])];
-      if (s.q.listen) return [...lead, pickOne('ql', ['Câu nghe nè, nghe kỹ nhé!', 'Lắng nghe nào!']), 200, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, 'Từ này nghĩa là gì?'];
-      return [...lead, ...pickOne('qm', [
-        ['Câu tiếp theo nè!', 200, { audio: s.q.audio }, 300, 'nghĩa là gì nhỉ?'],
-        [`Câu ${g.qNo}.`, 200, { audio: s.q.audio }, 300, 'Chọn số một, hai, ba hay bốn?'],
-        ['Từ này nghĩa là gì?', 200, { audio: s.q.audio }],
-        ['Ai biết không?', 200, { audio: s.q.audio }, 300, 'Gõ số vào bình luận nha!'],
-      ])];
+      const t = s.q.wq.t;
+      if (t === 'zhnghe') return [...lead, { audio: s.q.audio }, 900, { audio: s.q.audio }]; // phát 2 lần
+      if (t === 'py') return [...lead, 'Từ này phiên âm thế nào?', ...nhac(g, 'nhac_abcd')]; // không phát âm: đáp án nằm ở cách đọc
+      if (t === 'm2w') return [...lead, `${s.q.mean}.`, 300, kb('hoi_m2w'), ...nhac(g, 'nhac_abcd')];
+      if (t === 'w2m') return [...lead, kb('hoi_w2m'), 200, { audio: s.q.audio }, ...nhac(g, 'nhac_abcd')];
+      return [...lead, 'Từ', 150, { audio: s.q.audio }, 250, t === 'syn' ? 'đồng nghĩa với từ nào?' : 'trái nghĩa với từ nào?', ...nhac(g, 'nhac_abcd')];
     }
-    if (s.q.mode === 'zhtype') return s.q.kind === 'pinyin' ? [...lead, `Nghĩa là ${s.q.m}. Đọc thế nào nhỉ?`]
+    return s.q.kind === 'pinyin' ? [...lead, `Nghĩa là ${s.q.m}. Đọc thế nào nhỉ?`]
       : s.q.kind === 'hanzi' ? [...lead, `${s.q.m}.`, 250, { audio: s.q.audio }, 300, 'Viết chữ Hán thế nào?']
       : [...lead, { audio: s.q.audio }, 300, 'Từ này nghĩa là gì?'];
-    if (s.q.mode === 'emoji') return [...lead, kb('hoi_emoji'), ...nhac(g, 'nhac_emoji')];
-    if (s.q.mode === 'flag') return [...lead, kb('hoi_flag'), ...nhac(g, 'nhac_flag')];
-    if (s.q.mode === 'irrfill') return [...lead, kb('hoi_irrfill'), ...nhac(g, 'nhac_irrfill')];
-    // Thêm bớt 1 chữ: đọc lệnh + nghĩa (người chỉ nghe vẫn biết đang đố gì); câu đỏ đầu tiên trễ 1,6 giây cho khớp màn chuyển
-    if (s.q.mode === 'oneletter') return [...(s.q.redFirst ? [1600, kb('mot_chu_do'), 250] : s.q.red ? [] : lead), kb(s.q.k === 'add' ? 'hoi_mot_chu_them' : 'hoi_mot_chu_bot'), 200, `Nghĩa là ${m}.`, ...(s.q.red ? [] : nhac(g, 'nhac_mot_chu'))];
-    if (s.q.mode === 'haitu') return [...lead, kb('hoi_haitu', { chu_de: s.q.topic }), ...nhac(g, 'nhac_haitu')];
-    if (s.q.mode === 'bricky') return s.q.final ? [1600, kb('bricky_cuoi')] : [...lead, kb('hoi_bricky'), ...nhac(g, 'nhac_bricky')]; // bảng cuối: trễ 1,6 giây cho khớp màn chuyển
-    if (s.q.mode === 'scramble') return [...lead, kb('hoi_scramble_nghia', { m }), 250, kb('hoi_scramble')];
-    // Nghe & gõ chính tả: đọc nghĩa rồi phát âm từ tiếng Anh 2 lần
-    return [...lead, ...pickOne('q', [
-      ['Câu tiếp theo nè!', 300, `${m}.`, 250, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, 'Gõ từ này vào bình luận nha!'],
-      ['Nghe kỹ nhé!', 250, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, `nghĩa là ${m}. Viết thế nào nhỉ?`],
-      [`Câu ${g.qNo}.`, 250, `${m}.`, 250, { audio: s.q.audio }, 500, { audio: s.q.audio }],
-    ])];
-  },
-  teach: (s) => {
-    const L = s.lesson;
-    const lead = L.i === 0 ? [pickOne('tl', [`Panda dạy ${L.n} từ mới nha, nghe kỹ để lát trả lời đúng nhé!`, `Học từ mới nào cả lớp! Có ${L.n} từ, chú ý nghe nhé!`]), 250] : [];
-    return [...lead, pickOne('tw', ['Từ này là', 'Từ tiếp theo', 'Nghe nè']), 150, { audio: L.audio }, 250,
-      `nghĩa là ${L.m}.`, 300, pickOne('tr', ['Cả lớp đọc theo Panda!', 'Đọc theo nào!', 'Nhắc lại nhé!']), 150, { audio: L.audio }, 700, { audio: L.audio }];
-  },
-  classQuestion: (s) => {
-    const c = s.called;
-    return [...(c ? [pickOne('cq', [`Mời bạn ${spokenName(c.name)} trả lời!`, `Bạn ${spokenName(c.name)} ơi, câu này dành cho bạn!`, `Panda gọi bạn ${spokenName(c.name)} nhé!`])] : ['Kiểm tra bài cũ nè!']),
-      200, { audio: s.q.audio }, 250, 'nghĩa là gì?', 200, pickOne('cq2', ['Cả lớp cũng gõ số nhé!', 'Ai biết gõ số vào bình luận nha!'])];
-  },
-  classReveal: (s) => {
-    const c = s.called, n = c && spokenName(c.name);
-    const line = !c ? [] : c.result === 'right' ? [pickOne('cr', [`Giỏi lắm ${n}! Cộng năm điểm thưởng!`, `Chính xác! ${n} học bài kỹ ghê!`])]
-      : c.result === 'wrong' ? [`Chưa đúng rồi ${n}, nhớ kỹ từ này nhé!`] : [`${n} chưa kịp trả lời rồi.`];
-    return [`Đáp án là số ${s.q.answer + 1}, ${s.q.m}!`, ...line, ...fx.callout(s, c?.name).slice(0, 1)];
   },
   firstCorrect: (name) => [kb('dung_dau', { ten: name })],
-  reveal: (s) => s.q.mode === 'dictate' ? [{ audio: s.q.audio, long: true }, 350, s.q.vi]
-    : s.q.mode === 'errhunt' ? ['Từ đúng là', 150, { audio: `api/say?w=${encodeURIComponent(s.q.right)}` }, 250, s.q.why]
-    : s.q.mode === 'cross' ? (s.q.done ? ['Từ khoá là', 150, { audio: `api/say?w=${encodeURIComponent(s.q.key.word)}` }, 250, `${s.q.keyBy} giải được từ khoá, cộng năm mươi điểm!`]
-      : s.q.result ? [s.q.result.by ? 'Đáp án là' : 'Hết giờ! Đáp án là', 150, { audio: `api/say?w=${encodeURIComponent(s.q.result.answer)}` }, ...(s.q.result.by ? [200, `${s.q.result.by} giải đúng đầu tiên!`] : [])]
-      : s.q.key.word ? ['Từ khoá là', 150, { audio: `api/say?w=${encodeURIComponent(s.q.key.word)}` }] : [])
-    : s.q.mode === 'chain' ? [s.q.stats.winner ? kb(s.q.stats.x2 ? 'chain_thang_x2' : 'chain_thang', { ten: spokenName(s.q.stats.winner.name) }) : kb('chain_hoa'), ...(s.q.stats.len > 2 ? [200, `Chuỗi ${s.q.stats.len} từ!`] : []), ...(s.q.stats.isNew ? [200, 'Kỷ lục mới luôn!'] : [])]
-    : s.q.mode === 'hunt' ? (s.q.power && !s.q.all ? [1500, kb(`hunt_${s.q.power.kind}`)] : [kb(s.q.all ? 'hunt_doi_bang' : 'het_gio_hunt')]) // có chiêu: chờ từ nổ + chữ rơi rồi mới hô
-    : s.q.mode === 'haitu' ? [...(s.q.bonus ? [kb('haitu_top', { ten: spokenName(s.q.bonus.name), n: s.q.bonus.n }), 250] : []), ...(s.q.tiles.some((t) => !t.by) ? [kb('het_gio_haitu')] : [])] // từng từ: haituTicker đọc khi thẻ tới giữa màn
-    : s.q.mode === 'bricky' ? [kb('het_gio_bricky'), 150, { audio: s.q.say }, ...(s.q.top?.m ? [200, `nghĩa là ${s.q.top.m}.`] : [])]
-    : s.q.mode === 'startend' ? [kb('het_gio_startend'), 200, ...(s.q.examples || []).slice(0, 3).flatMap((w) => [250, { audio: `api/say?w=${encodeURIComponent(w)}` }])]
-    : s.q.wq?.t === 'fill' ? (() => {
-      const f = s.q.fill, top = f.top != null ? f.wrong.find((w) => w.i === f.top) : null;
-      return [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 150, { audio: s.q.ansAudio }, 250, f.why, ...(top ? [250, `Nhiều bạn chọn ${'ABCD'[top.i]}. ${top.reason}`] : [])];
-    })()
-    : s.q.wq?.t === 'read' ? (() => {
-      const f = s.q.fill, top = f?.top != null ? f.wrong.find((w) => w.i === f.top) : null;
-      return [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 250, ...(f?.why ? [f.why] : []), ...(top ? [250, `Nhiều bạn chọn ${'ABCD'[top.i]}. ${top.reason}`] : [])];
-    })()
-    : s.q.wq?.t === 'lm' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 150, { audio: s.q.audio }, 200, `nghĩa là ${s.q.m}.`]
-    // Động từ bất quy tắc: đọc đáp án rồi đọc cả bộ V1, V2, V3 (từ ba dạng giống nhau server chỉ gửi 1 audio)
-    : s.q.wq?.t === 'irr' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', ...(s.q.irr?.say || []).flatMap((a) => [200, { audio: a }])]
-    : s.q.mode === 'irrfill' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, 250, ...(s.q.say || []).flatMap((a) => [200, { audio: a }])]
-    : s.q.wq ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + (s.q.wq.t === 'w2m' ? `, ${s.q.m}` : '') + '!', ...(s.q.wq.t === 'w2m' ? [] : [150, { audio: s.q.ansAudio }]), ...fx.callout(s)]
-    : s.q.mode === 'zhtype' ? ['Đáp án là', 150, { audio: s.q.audio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
-    : s.q.wq?.t === 'zhnghe' || s.q.wq?.t === 'py' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 150, { audio: s.q.ansAudio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
-    : s.q.mode === 'emoji' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, 200, `nghĩa là ${s.q.m}.`]
-    : s.q.mode === 'flag' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, ...(s.q.m && s.q.m !== s.q.w ? [200, `tiếng Việt là ${s.q.m.replace(/\s*\(.*\)/, '')}.`] : [])]
-    // Thêm bớt 1 chữ: cặp từ dễ nhầm thì đọc cả từ trên màn để so sánh
-    : s.q.mode === 'oneletter' ? [kb('dap_an_emoji'), 150, { audio: s.q.audio }, ...(s.q.sm ? [250, kb('mot_chu_nham'), 150, { audio: s.q.say }, 150, `là ${s.q.sm}.`] : [])]
-    : s.q.mode === 'scramble' ? ['Đáp án là', 150, { audio: s.q.audio }]
-    : s.q.rev ? [`Đáp án là số ${s.q.answer + 1}!`, 150, { audio: s.q.audio }, ...fx.callout(s)]
-    : s.q.mode === 'mcq'
-    ? [`${pickOne('rvm', ['Đáp án là', 'Đáp án đúng là', 'Chính là'])} số ${s.q.answer + 1}, ${s.q.m}!`, ...fx.callout(s)]
-    : [pickOne('rv', ['Đáp án là...', 'Đáp án đúng là...', 'Đáp án nè!']), 150, { audio: s.q.audio }],
+  reveal: (s) => s.q.wq ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + (s.q.wq.t === 'w2m' ? `, ${s.q.m}` : '') + '!', ...(s.q.wq.t === 'w2m' ? [] : [150, { audio: s.q.ansAudio }]), ...fx.callout(s)]
+    : ['Đáp án là', 150, { audio: s.q.audio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)],
   podium: (p) => [
-    ...(p.teams ? [p.teamWin != null ? `Đội ${p.teams[p.teamWin].name} chiến thắng! Cả đội được cộng mười điểm!` : 'Hai đội hoà nhau!', 300] : []),
     ...(p.top[0] ? [kmh(kb('vo_dich', { ten: spokenName(p.top[0].name), n: p.no, d: p.top[0].score }), p.seg?.id === 'word')] : [kb('buc_trong')]),
     300, kb('luot_sau'), ...promo(),
   ],
@@ -3387,25 +2083,18 @@ function connect() {
       state.feed = m.feed; renderFeed(m.feed);
     } else if (m.type === 'correct') {
       beep(m.rank === 1 ? 1180 : 880, .1, .12);
-      if (m.rank === 1 && !m.bot && !m.called) say(m.bricky ? [kb(m.final ? 'bricky_du_cuoi' : 'bricky_du', { ten: spokenName(m.name) })] : LINES.firstCorrect(spokenName(m.name)));
+      if (m.rank === 1 && !m.bot) say(LINES.firstCorrect(spokenName(m.name)));
       fx.onCorrect(m);
       celebrate(m);
-    } else if (m.type === 'teamJoin') {
-      toast(`${m.icon} ${esc(m.name)} vào đội ${esc(m.tname)}`, 'join');
     } else if (m.type === 'gift') {
       thankQueue.push(m); if (!thanking) nextThanks();
-    } else if (m.type === 'chainFx') {
-      chainFx(m);
     } else if (m.type === 'reload') {
       location.reload();
     } else if (m.type === 'ai') {
       aiQueue.push(m); if (!aiShowing) nextAi();
     } else if (m.type === 'join') {
       fx.onJoin(m.name);
-      if (document.querySelector('.wrap.room')) {
-        seen(m.name, m.avatar, true);
-        toast(roomFull() && !deskOf.has(m.name) ? `🚪 ${esc(m.name)} đang ngồi ngoài hành lang học` : `👋 ${esc(m.name)} vào lớp`, 'join');
-      } else toast(`👋 ${esc(m.name)} vừa vào`, 'join');
+      toast(`👋 ${esc(m.name)} vừa vào`, 'join');
     }
   };
 }
@@ -3430,7 +2119,6 @@ async function galleryInit() {
   document.querySelectorAll('#podiumScr .a b').forEach((b) => { if (b.dataset.n) b.textContent = b.dataset.n; });
 }
 if (GALLERY) galleryInit(); else connect();
-
 
 </script>
 <script src="emoji-icons.js"></script>

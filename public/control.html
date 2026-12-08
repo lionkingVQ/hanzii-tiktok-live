@@ -7,14 +7,16 @@
 <title>Điều khiển · Đố từ HSK</title>
 <!-- font tải không chặn: mạng chậm thì trang vẫn chạy ngay, không kẹt "đang nối…" -->
 <link rel="stylesheet" href="fonts/nunito.css">
+<link rel="stylesheet" href="hanzii-tokens.css">
 <link rel="stylesheet" href="hanzii-icons.css">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f2f2f2; --panel: #ffffff; --panel2: #e3ecf6; --line: #e5e5e5; --text: #1f1f1f; --muted: #6e6e6e;
-    --orange: #ffb347; --green: #527bbe; --pink: #ff9fbd; --yellow: #ffd34d; --cyan: #7ad3f0; --red: #c53030;
+    /* bảng màu Hanzii (hanzii-tokens.css): navy là màu chính, đỏ thương hiệu làm điểm nhấn, xanh trời phụ */
+    --bg: var(--hz-surface-2); --panel: #ffffff; --panel2: var(--hz-surface); --line: #d7e1ef; --text: var(--hz-navy-900); --muted: #6b7694;
+    --orange: var(--hz-navy-900); --green: var(--hz-navy-500); --pink: var(--hz-brand); --yellow: var(--hz-sky); --cyan: var(--hz-sky); --red: #cd3535;
     /* bản đậm của các màu nhấn, dùng cho chữ trên nền sáng */
-    --orange-t: #b45f00; --green-t: #2c416d; --pink-t: #b8164f; --yellow-t: #8a6100; --cyan-t: #0b6d8f;
+    --orange-t: var(--hz-brand); --green-t: var(--hz-navy-900); --pink-t: var(--hz-brand); --yellow-t: var(--hz-brand); --cyan-t: var(--hz-navy-700);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font: 600 14px/1.4 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', system-ui, sans-serif; min-height: 100vh; }
@@ -25,8 +27,8 @@
   header h1 b { color: var(--orange-t); }
   .chip { padding: 5px 11px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
   .chip.ok { background: rgba(44,65,109,.13); color: var(--green-t); }
-  .chip.bad { background: rgba(197,48,48,.11); color: var(--red); }
-  .chip.warn { background: rgba(138,97,0,.13); color: var(--yellow-t); }
+  .chip.bad { background: rgba(205,53,53,.11); color: var(--red); }
+  .chip.warn { background: rgba(186,33,39,.10); color: var(--yellow-t); }
   .chip.click { cursor: pointer; text-decoration: underline dotted; }
   a.chip.stats { color: var(--green-t); text-decoration: none; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 16px; max-width: 1280px; margin: 0 auto; }
@@ -40,20 +42,20 @@
   /* hiện trạng */
   .now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
   .phase { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; background: var(--panel2); }
-  .phase.question { background: var(--orange); color: #111; } .phase.reveal { background: var(--green); color: #052; }
-  .phase.podium { background: var(--yellow); color: #111; } .phase.break { background: var(--cyan); color: #022; } .phase.outro { background: var(--pink); }
+  .phase.question { background: var(--orange); color: #fff; } .phase.reveal { background: var(--green); color: #fff; }
+  .phase.podium { background: var(--yellow); color: var(--hz-navy-900); } .phase.break { background: var(--hz-surface); color: var(--hz-navy-700); } .phase.outro { background: var(--pink); color: #fff; }
   .where { margin-left: 8px; color: var(--muted); font-weight: 700; }
   .mean { margin-top: 10px; font-size: 26px; font-weight: 800; }
   .ans { margin-top: 4px; font-size: 34px; font-weight: 900; color: var(--green-t); }
   .ans small { font: 700 17px 'Nunito'; color: var(--muted); margin-left: 8px; }
   .meta { margin-top: 6px; color: var(--muted); font-size: 13px; }
   .clock { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; position: relative;
-           background: conic-gradient(var(--orange) var(--p, 0%), var(--panel2) 0); }
+           background: conic-gradient(var(--hz-navy-900) var(--p, 0%), var(--panel2) 0); }
   .clock::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--panel); }
   .clock b { position: relative; font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; }
   .clock.paused b { color: var(--yellow-t); font-size: 28px; }
   .progress { margin-top: 14px; height: 8px; border-radius: 99px; background: var(--panel2); overflow: hidden; }
-  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--pink)); width: 0; transition: width .3s; }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--hz-navy-900), var(--hz-sky)); width: 0; transition: width .3s; }
 
   /* nút */
   .btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
@@ -61,9 +63,9 @@
            border-radius: 11px; padding: 11px 12px; cursor: pointer; text-align: center; }
   button:hover:not(:disabled) { border-color: var(--muted); }
   button:disabled { opacity: .35; cursor: not-allowed; }
-  button.primary { background: var(--orange); color: #111; border-color: var(--orange); }
-  button.go { background: var(--green); color: #052; border-color: var(--green); }
-  button.danger { background: transparent; color: var(--red); border-color: rgba(197,48,48,.45); }
+  button.primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+  button.go { background: var(--green); color: #fff; border-color: var(--green); }
+  button.danger { background: transparent; color: var(--red); border-color: rgba(205,53,53,.45); }
   .kbd { display: block; font-size: 11px; opacity: .6; font-weight: 600; margin-top: 2px; }
 
   .restart { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
@@ -88,10 +90,10 @@
   .row { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(31,31,31,.07); }
   .row .rk { width: 22px; color: var(--muted); font-weight: 800; text-align: right; }
   .row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .pt { font-weight: 800; color: var(--orange-t); font-variant-numeric: tabular-nums; }
+  .row .pt { font-weight: 800; color: var(--hz-navy-900); font-variant-numeric: tabular-nums; }
   .row .sm { color: var(--muted); font-size: 12px; }
   .empty { color: var(--muted); padding: 6px 0; }
-  .x2 { font-size: 10px; background: var(--pink); border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
+  .x2 { font-size: 10px; background: var(--hz-brand); color: #fff; border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
 
   /* bình luận */
   #feed { max-height: 330px; overflow-y: auto; display: flex; flex-direction: column-reverse; }
@@ -142,8 +144,8 @@
       </div>
       <div class="progress"><i id="prog"></i></div>
       <div class="btns">
-        <button id="bPause">⏸ Tạm dừng<span class="kbd">Space</span></button>
-        <button id="bNext" class="primary">⏭ Tiếp<span class="kbd">N</span></button>
+        <button id="bPause"><span class="lbl">⏸ Tạm dừng</span><span class="kbd">Space</span></button>
+        <button id="bNext" class="primary"><span class="lbl">⏭ Tiếp</span><span class="kbd">N</span></button>
         <button id="bReplace">🔄 Đổi từ khác<span class="kbd">R</span></button>
         <button id="bExtend">➕ Thêm 10 giây<span class="kbd">E</span></button>
         <button id="bEnd">🏁 Kết thúc lượt → vinh danh</button>
@@ -172,11 +174,7 @@
         <label class="f">🎨 Giao diện kênh (đổi ngay trên màn live)
           <select id="fSkin"></select>
           <span style="color:var(--muted);font-size:12px;font-weight:500;line-height:1.4">Lưu riêng cho kênh này (mỗi kênh một server); server tự bật lại vẫn giữ.</span></label>
-        <label class="f">🏫 Thể loại live (đổi từ lượt sau)
-          <select id="fStyle"><option value="program">🔄 Chương trình xoay vòng (học ↔ giải trí)</option><option value="quiz">Đố từ liên tục</option><option value="class">Lớp học: cô giảng → kiểm tra, gọi tên</option></select></label>
         <div id="segInfo" style="font-size:13px;opacity:.85;margin:2px 0 8px;line-height:1.5"></div>
-        <label class="f">🎮 Kiểu chơi (đổi từ câu sau)
-          <select id="fMode"><option value="mcq">Trắc nghiệm: gõ số 1–4 (dễ)</option><option value="type">Nghe &amp; gõ từ tiếng Anh (khó)</option></select></label>
         <label class="f">🎵 Nhạc nền: <span class="rangeval" id="vMusic"></span>
           <input type="range" id="fMusic" min="0" max="100" step="5"></label>
         <label class="f switch"><input type="checkbox" id="fVoice"> 🗣 Giọng đọc câu hỏi &amp; lời dẫn</label>
@@ -238,7 +236,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const key = new URLSearchParams(location.search).get('key') || '';
 if (key) $('cStats').href = `stats?key=${encodeURIComponent(key)}`;
-const PHASE = { teach: 'Cô đang giảng', break: 'Nghỉ giữa lượt', question: 'Đang hỏi', reveal: 'Đáp án', podium: 'Vinh danh', outro: 'Cảm ơn cuối phiên' };
+const PHASE = { break: 'Nghỉ giữa lượt', question: 'Đang hỏi', reveal: 'Đáp án', podium: 'Vinh danh', outro: 'Cảm ơn cuối phiên' };
 const LEVEL = { easy: 'dễ', mid: 'vừa', hard: 'khó', all: 'tất cả' };
 let S = null, skew = 0, ws = null, cfgDirty = false, gotControl = false;
 
@@ -265,39 +263,25 @@ function board(list, el, game) {
 function render() {
   const s = S;
   const ph = s.phase || 'break';
-  $('phase').textContent = (PHASE[ph] || ph) + (s.seg && s.cfg?.style === 'program' ? ` · ${s.seg.icon} ${s.seg.name}` : '');
-  if ($('segInfo')) $('segInfo').innerHTML = s.cfg?.style === 'program' && s.next
-    ? `Khung tiếp theo: <b>${s.next.icon} ${s.next.name}</b> · thứ tự: ${(s.program || []).join(' → ')} <button onclick="send('config',{cfg:{skipSeg:true}})">⏭ Bỏ qua khung này</button>`
-    + (s.teams ? `<br>🥊 ${s.teams.map((t) => `${t.icon} ${t.name}: <b>${t.score}</b> (${t.n} người)`).join(' · ')}` : '') : '';
+  $('phase').textContent = (PHASE[ph] || ph) + (s.seg ? ` · ${s.seg.icon} ${s.seg.name}` : '');
+  if ($('segInfo')) $('segInfo').innerHTML = s.next
+    ? `Khung tiếp theo: <b>${s.next.icon} ${s.next.name}</b> · thứ tự: ${(s.program || []).join(' → ')} <button onclick="send('config',{cfg:{skipSeg:true}})">⏭ Bỏ qua khung này</button>` : '';
   $('phase').className = 'phase ' + ph;
   const g = s.game;
-  const inGame = ph === 'question' || ph === 'reveal' || ph === 'teach';
+  const inGame = ph === 'question' || ph === 'reveal';
   $('where').textContent = inGame ? `Lượt ${g.no} · Câu ${g.qNo}/${g.total}` : ph === 'break' ? `Chờ lượt ${s.gameNo + 1}` : ph === 'podium' ? `Hết lượt ${s.podium?.no}` : '';
   $('prog').style.width = inGame ? (g.qNo / g.total) * 100 + '%' : ph === 'podium' ? '100%' : '0';
 
-  if (ph === 'teach' && s.lesson) {
-    const L = s.lesson;
-    $('mean').innerHTML = `📖 <span class="ko">${esc(L.w)}</span> = ${esc(L.m)}`;
-    $('ans').innerHTML = `Từ ${L.i + 1}/${L.n}<small>${esc(L.title || '')}</small>`;
-    $('meta').textContent = 'Giảng xong nhóm này sẽ kiểm tra từng từ (gọi tên học sinh)';
-  } else if (s.answer && s.answer.mode === 'mcq') {
+  if (s.answer && s.answer.mode === 'mcq') {
     const a = s.answer;
-    $('mean').innerHTML = a.readQ ? esc(a.readQ) : a.fillS ? esc(a.fillS) : `<span class="ko">${esc(a.w)}</span> <small style="color:var(--muted);font-size:16px">${a.r ? `/${esc(a.r)}/` : ''}${a.listen ? ' · 🎧 câu nghe' : ''}</small>`;
-    $('ans').innerHTML = `Đáp án: ${a.wq ? 'ABCD'[a.answerIdx] : 'số ' + (a.answerIdx + 1)}<small>${esc(a.options[a.answerIdx])}</small>`;
-    $('meta').textContent = (a.called ? `🙋 Gọi: ${a.called.name}${a.called.bot ? ' 🤖' : ''}${a.called.result ? ` → ${a.called.result === 'right' ? 'đúng' : a.called.result === 'wrong' ? 'sai' : 'không trả lời'}` : ''} · ` : '') + a.options.map((o, i) => `${i + 1}. ${o} (${a.votes[i]})`).join(' · ') + ` · ${a.answered} người đã chọn`;
+    $('mean').innerHTML = `<span class="ko">${esc(a.w)}</span> <small style="color:var(--muted);font-size:16px">${a.r ? `/${esc(a.r)}/` : ''}${a.listen ? ' · 🎧 câu nghe' : ''}</small>`;
+    $('ans').innerHTML = `Đáp án: ${'ABCD'[a.answerIdx]}<small>${esc(a.options[a.answerIdx])}</small>`;
+    $('meta').textContent = a.options.map((o, i) => `${'ABCD'[i]}. ${o} (${a.votes[i]})`).join(' · ') + ` · ${a.answered} người đã chọn`;
   } else if (s.answer) {
     const A = s.answer;
-    $('mean').textContent = A.mode === 'dictate' ? A.dictS : A.mode === 'errhunt' ? A.errS : A.mode === 'cross' ? (A.cross.stage === 'key' ? `🔑 Vòng từ khoá (${A.cross.key.length} chữ cái)` : `Hàng ${A.cross.idx + 1}/${A.cross.n}`) : A.m;
-    $('ans').innerHTML = A.mode === 'dictate' ? 'Nghe – chép' : A.mode === 'errhunt' ? `${esc(A.m.replace(' → ', ' - '))}` : A.mode === 'cross' ? esc(A.cross.stage === 'key' ? A.cross.key.toUpperCase() : A.m) : `${esc(A.w)}${A.r ? `<small>/${esc(A.r)}/</small>` : ''}`;
-    $('meta').textContent = A.mode === 'dictate' ? `🎙️ Nghe – chép · ${A.winners} người đã gõ đúng cả câu · cứ 2 giây hiện thêm 1 chữ cái` : A.mode === 'errhunt' ? `🔍 Săn lỗi · ${A.winners} người đã gõ đúng cặp từ sai - từ đúng`
-      : A.mode === 'cross' ? `🔠 Giải ô chữ · đã giải ${A.cross.solved}/${A.cross.n} hàng · ${A.cross.open ? '🔓 đã mở từ khoá (CHỮ HOA)' : '🔒 chưa mở từ khoá'} · từ khoá: ${A.cross.key.toUpperCase()} · ${A.winners} người đúng`
-      : s.answer.mode === 'chain' ? `🔗 Thế chữ · ${{ turn: 'đang chơi', over: 'hết ván' }[s.answer.chain.stage] || ''} · chuỗi ${s.answer.chain.len} từ · người giữ từ: ${s.answer.chain.holder || 'chưa có'} · ${s.answer.chain.players} người đã gõ từ`
-      : s.answer.mode === 'oneletter' ? `✂️ ${s.answer.one.red ? '🔥 VỀ ĐÍCH (điểm ×2) · ' : ''}${s.answer.one.k === 'add' ? 'THÊM' : 'BỚT'} 1 chữ · trên màn: ${s.answer.one.s} · ${s.answer.winners} người đúng`
-      : s.answer.mode === 'haitu' ? `🍎 Hái từ · chủ đề ${s.answer.w} · ${s.answer.winners} người đã hái · gõ thử: ${s.answer.demo}`
-      : s.answer.mode === 'bricky' ? `🧱 Bricky · ${s.answer.winners} người đã điền đủ bảng · gõ thử: ${s.answer.demo}`
-      : s.answer.mode === 'hunt' ? `🔎 Săn từ · ${s.answer.winners} người đã tìm được từ trong lượt này · vài từ đang có trên bảng: ${s.answer.demo}`
-      : s.answer.mode === 'startend' ? `🎯 Start or End · ${s.answer.winners} người đã gõ đủ 5 từ đúng · đáp án mẫu: ${s.answer.demo}`
-      : `${s.answer.course || ''} · ${s.answer.winners} người đúng · gợi ý mức ${s.answer.hint}/2`;
+    $('mean').textContent = A.m;
+    $('ans').innerHTML = `${esc(A.w)}${A.r ? `<small>/${esc(A.r)}/</small>` : ''}`;
+    $('meta').textContent = `${A.course || ''} · ${A.winners} người đúng · gợi ý mức ${A.hint}/2`;
   } else if (ph === 'podium' && s.podium) {
     $('mean').textContent = s.podium.top.length ? `🥇 ${s.podium.top.map((p) => `${p.name} (${p.score})`).join(' · ')}` : 'Lượt này chưa ai ghi điểm';
     $('ans').textContent = '';
@@ -314,12 +298,12 @@ function render() {
   // nút theo pha
   const live = ph !== 'outro';
   $('bPause').disabled = !live;
-  $('bPause').firstChild.textContent = s.paused ? '▶ Tiếp tục ' : '⏸ Tạm dừng ';
+  $('bPause').querySelector('.lbl').textContent = s.paused ? '▶ Tiếp tục ' : '⏸ Tạm dừng ';
   $('bPause').className = s.paused ? 'go' : '';
   $('bNext').disabled = !live;
-  $('bNext').firstChild.textContent = { question: '⏭ Công bố đáp án ', reveal: g && g.qNo >= g.total ? '🏆 Sang vinh danh ' : '⏭ Câu tiếp ', podium: '⏭ Sang màn chờ ', teach: '⏭ Từ tiếp / kiểm tra ', break: '▶ Bắt đầu lượt ' }[ph] || '⏭ Tiếp ';
+  $('bNext').querySelector('.lbl').textContent = { question: '⏭ Công bố đáp án ', reveal: g && g.qNo >= g.total ? '🏆 Sang vinh danh ' : '⏭ Câu tiếp ', podium: '⏭ Sang màn chờ ', teach: '⏭ Từ tiếp / kiểm tra ', break: '▶ Bắt đầu lượt ' }[ph] || '⏭ Tiếp ';
   $('bReplace').disabled = ph !== 'question';
-  $('tAnswer').title = s.answer?.mode === 'mcq' ? 'Gửi số đáp án đúng' : 'Gửi đáp án đúng';
+  $('tAnswer').title = s.answer?.mode === 'mcq' ? 'Gửi chữ cái đáp án đúng' : 'Gửi đáp án đúng';
   $('bExtend').disabled = !live || ph === 'reveal' && false;
   $('bEnd').disabled = !inGame;
   $('bStart').disabled = !(ph === 'break' || ph === 'podium');
@@ -375,8 +359,6 @@ function fillCfg(c) {
   $('fLevel').value = c.level; $('fAuto').checked = c.autoNext;
   if (document.activeElement !== $('fMusic')) { $('fMusic').value = Math.round(c.music * 100); $('vMusic').textContent = c.music ? Math.round(c.music * 100) + '%' : 'tắt'; }
   $('fVoice').checked = c.voice;
-  if (document.activeElement !== $('fMode')) $('fMode').value = c.mode;
-  if (document.activeElement !== $('fStyle')) $('fStyle').value = c.style || 'quiz';
   if (document.activeElement !== $('fBots')) { $('fBots').value = c.bots; $('vBots').textContent = c.bots ? `${c.bots} (tự giảm khi đông người thật · không lên vinh danh/bảng vàng · 🤖 chỉ hiện ở đây)` : 'tắt'; }
   const a = S.ai;
   $('fAi').checked = a.enabled; $('fAi').disabled = !a.ready;
@@ -399,8 +381,6 @@ document.querySelectorAll('.cfg input, .cfg select, #fAuto').forEach((el) => el.
 $('fMusic').oninput = () => { const v = +$('fMusic').value; $('vMusic').textContent = v ? v + '%' : 'tắt'; send('config', { cfg: { music: v / 100 } }); };
 $('fVoice').onchange = () => send('config', { cfg: { voice: $('fVoice').checked } });
 $('fBots').oninput = () => { $('vBots').textContent = +$('fBots').value || 'tắt'; send('config', { cfg: { bots: +$('fBots').value } }); };
-$('fStyle').onchange = () => { send('config', { cfg: { style: $('fStyle').value } }); toast({ class: 'Lớp học bắt đầu từ lượt sau', quiz: 'Đố từ liên tục từ lượt sau', program: 'Chương trình xoay vòng từ lượt sau' }[$('fStyle').value]); };
-$('fMode').onchange = () => { send('config', { cfg: { mode: $('fMode').value } }); toast('Đổi kiểu chơi từ câu sau'); };
 $('fAi').onchange = () => send('config', { cfg: { ai: $('fAi').checked } });
 $('fSkin').onchange = () => { send('skin', { skin: $('fSkin').value }); toast(`Giao diện: ${$('fSkin').selectedOptions[0].textContent}`); $('fSkin').blur(); };
 $('bApply').onclick = () => { send('config', { cfg: readCfg() }); cfgDirty = false; toast('Đã lưu cài đặt'); };
@@ -449,7 +429,7 @@ $('tText').onkeydown = (e) => {
   if (e.key !== 'Enter' || !e.target.value.trim()) return;
   send('chat', { name: $('tName').value, text: e.target.value }); e.target.value = '';
 };
-$('tAnswer').onclick = () => S?.answer && send('chat', { name: $('tName').value, text: S.answer.mode === 'mcq' ? String(S.answer.answerIdx + 1) : S.answer.demo || S.answer.w });
+$('tAnswer').onclick = () => S?.answer && send('chat', { name: $('tName').value, text: S.answer.mode === 'mcq' ? 'ABCD'[S.answer.answerIdx] : S.answer.demo || S.answer.w });
 fetch('gifts').then((r) => r.json()).then((list) => {
   $('tGift').innerHTML = list.map((g) => `<option value="${g.diamonds}">${esc(g.name)} · ${g.diamonds} xu</option>`).join('') +
     '<option value="100">Quà vừa · 100 xu</option><option value="1000">Quà to · 1000 xu</option>';
