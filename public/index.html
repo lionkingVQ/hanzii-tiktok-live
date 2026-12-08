@@ -69,8 +69,8 @@
   .appcard .qr img { width: 150px; height: 150px; display: block; }
   .wrap { position: relative; padding: 250px 56px 0; display: flex; flex-direction: column; align-items: center; }
   .bb { width: 100%; display: flex; flex-direction: column; align-items: center; }
-  #lessonbox, #teacher, #room, #rank { display: none; }
-  .wrap.room #rank { display: block; }
+  #rank { display: none; }
+  
   #rank { position: absolute; top: 298px; right: 30px; width: 214px; z-index: 5; background: rgba(8,22,16,.72); border: 2px solid rgba(255,255,255,.22); border-radius: 20px; padding: 10px 14px 8px; }
   #rank h3 { font-size: 21px; font-weight: 900; color: #ffd34d; margin-bottom: 4px; white-space: nowrap; }
   #rank .ri { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; height: 29px; color: #fff; }
@@ -78,70 +78,69 @@
   #rank .ri .nm { flex: 1; min-width: 0; }
   #rank .ri .pt { color: var(--orange2); font-variant-numeric: tabular-nums; }
   #rank .ri .x2 { font-size: 13px; padding: 1px 4px; }
-  .desk .mdl { position: absolute; top: -4px; left: 0; font-size: 34px; z-index: 3; }
+  
 
   /* ===== LỚP HỌC: bảng đen + Panda Hanzii + bàn học sinh ===== */
-  .wrap.room { padding-top: 222px; }
-  .wrap.room .panels, .wrap.room .footer, .wrap.room .prev { display: none; }
-  .wrap.room .bb { position: relative; background: radial-gradient(120% 90% at 30% 20%, #2f6b52, #1d4636 70%); border: 16px solid #8a5a2b;
-    border-radius: 30px; padding: 24px 30px 26px; box-shadow: 0 14px 0 #5e3b1a, inset 0 0 60px rgba(0,0,0,.35); }
-  .wrap.room .bb::after { content: ''; position: absolute; left: 40px; right: 40px; bottom: -16px; height: 14px; background: #a87445; border-radius: 6px; }
-  .wrap.room .pill { margin-top: 0; background: #f4f1e6; color: #1d4636; }
-  .wrap.room .q { color: #fdfbf3; text-shadow: 0 0 2px rgba(255,255,255,.4); }
-  .wrap.room .sub { color: #ffe9a8; }
-  .wrap.room .timer { margin-top: 22px; }
-  .wrap.room .opts { margin-top: 22px; }
-  .wrap.room .opt { min-height: 104px; }
-  .wrap.room .howto { margin-top: 18px; color: #e6efe9; font-size: 32px; }
-  .wrap.room.teach .opts { display: none; }
-  .wrap.room.teach #lessonbox { display: block; }
-  #lessonbox { margin-top: 18px; text-align: center; }
-  #lessonbox .mean { font-size: 68px; font-weight: 900; color: #fff; line-height: 1.1; }
-  #lessonbox .mean::before { content: '= '; color: #ffe9a8; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* câu ví dụ — gọn 2 dòng để lớp học không tràn xuống vùng khung bình luận TikTok */
-  #lessonbox .ex { margin-top: 8px; font-size: 27px; font-weight: 700; color: #e6efe9; line-height: 1.25; }
-  #lessonbox .ex:empty { display: none; }
-  #lessonbox .ex i { display: block; font-style: normal; font-size: 23px; color: #ffe9a8; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wrap.room .q.kw { font-size: 116px; } .wrap.room .q.kw.long { font-size: 92px; } .wrap.room .q.kw.xl { font-size: 70px; }
-  .wrap.room .desk { height: 146px; } .wrap.room .desk .kid { width: 114px; height: 118px; }
-  #lessonbox .done { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  #lessonbox .done span { font-size: 28px; font-weight: 800; color: #1d4636; background: #e9f3ec; border-radius: 14px; padding: 6px 16px; }
-  .wrap.room #teacher { display: flex; }
-  #teacher { margin-top: 30px; width: 100%; align-items: center; gap: 22px; }
-  #teacher img { width: 120px; height: 120px; border-radius: 30px; flex: none; box-shadow: 0 8px 0 rgba(0,0,0,.3); background: #fff; object-fit: contain; }
-  #teacher .bubble { position: relative; flex: 1; background: #fff; color: #1f1f1f; border-radius: 30px; padding: 22px 30px; font-size: 38px; font-weight: 900; line-height: 1.2; min-height: 100px; display: flex; align-items: center; gap: 18px; }
-  #teacher .bubble::before { content: ''; position: absolute; left: -22px; top: 40px; border: 14px solid transparent; border-right: 14px solid #fff; border-left: 0; }
-  #teacher .av, .desk .av { border-radius: 50%; background: #42578b center/cover; display: grid; place-items: center; font-weight: 900; color: #fff; }
-  .desk:nth-child(5n+1) .av:not([style]) { background-color: #e0703a; } .desk:nth-child(5n+2) .av:not([style]) { background-color: #3a8fe0; }
-  .desk:nth-child(5n+3) .av:not([style]) { background-color: #b05ad6; } .desk:nth-child(5n+4) .av:not([style]) { background-color: #2fb37a; }
-  .desk:nth-child(5n) .av:not([style]) { background-color: #d6487a; }
-  #teacher .bubble .av { width: 76px; height: 76px; font-size: 36px; flex: none; }
-  #teacher .bubble b { color: var(--orange); }
-  #teacher .bubble.ok { background: var(--green); color: #05301b; } #teacher .bubble.ok::before { border-right-color: var(--green); }
-  #teacher .bubble.bad { background: #ffd9e3; } #teacher .bubble.bad::before { border-right-color: #ffd9e3; }
-  .wrap.room #room { display: grid; }
-  #room { margin-top: 26px; width: 100%; grid-template-columns: repeat(6, 1fr); gap: 14px 14px; }
-  .desk { position: relative; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .desk .tb { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: #b07a46; border-radius: 12px 12px 6px 6px; box-shadow: 0 6px 0 #6e4521; z-index: 2; }
-  .desk .kid { position: absolute; left: 50%; bottom: 30px; width: 124px; height: 128px; transform: translateX(-50%); z-index: 1; transform-origin: 50% 100%; }
-  .desk .nm { position: relative; z-index: 3; flex: none; max-width: 100%; font-size: 20px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.6); padding: 0 6px 12px; text-align: center; }
-  .desk .st { position: absolute; top: 0; right: 0; font-size: 20px; font-weight: 900; color: #ffd34d; z-index: 3; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
-  .desk.empty .kid { opacity: .5; }
-  .desk.called::before { content: '✋'; position: absolute; top: -4px; right: 2px; font-size: 40px; z-index: 4; animation: wave .6s ease-in-out infinite alternate; }
+  
+  
+  
+    
+   
+  
+  
+  
+  
+  
+  
+  
+  
+   
+   
+  
+  
+  
+   
+   
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @keyframes wave { to { transform: rotate(18deg) } }
-  .desk.called .kid { animation: bob 1s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,170,60,.9)); }
-  .desk.right .kid { filter: drop-shadow(0 0 9px rgba(62,224,143,.95)); }
-  .desk.right::after { content: '✓'; position: absolute; top: 2px; left: 4px; font-size: 32px; font-weight: 900; color: var(--green); z-index: 3; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
-  .desk.wrong .kid { filter: grayscale(.7) brightness(.8); }
-  .desk .mdl { position: absolute; top: -6px; left: 0; font-size: 34px; z-index: 3; }
+  
+  
+  
+  
+  
   #hall { display: none; }
-  .wrap.room #hall:not([hidden]) { display: flex; }
+  
   #hall { margin-top: 14px; width: 100%; flex-direction: column; align-items: center; gap: 4px; padding: 12px 18px; border-radius: 20px;
     background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 40px, rgba(255,255,255,.02) 40px 80px), rgba(60,40,20,.55);
     border: 2px dashed rgba(255,211,77,.5); text-align: center; }
-  #hall .hd { font-size: 26px; font-weight: 900; color: #ffd34d; }
+  
   #hall .hn { font-size: 22px; font-weight: 800; color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #hall .hk { font-size: 20px; font-weight: 800; color: #bfbfbf; }
+  
   @keyframes bob { 50% { transform: translateX(-50%) translateY(-10px) } }
 
   .prev {
@@ -511,28 +510,28 @@
   .tiles.many { gap: 16px; } 
 
   /* So găng 2 đội */
-  #teamBox { display: none; margin-top: 26px; width: 100%; }
-  .wrap.team #teamBox { display: block; }
+  
+  
   .wrap.team .panels { display: none; }
-  .tug { position: relative; height: 70px; border-radius: 999px; overflow: hidden; display: flex; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
-  .tug .a { background: #ff4d6d; transition: flex-grow .6s ease-out; display: flex; align-items: center; padding-left: 24px; font-size: 36px; font-weight: 900; }
-  .tug .b { background: #3d7bff; transition: flex-grow .6s ease-out; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; font-size: 36px; font-weight: 900; }
-  .tug .mid { position: absolute; left: 50%; top: -6px; bottom: -6px; width: 6px; background: #fff; transform: translateX(-50%); }
-  .tcols { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .tcol { border-radius: 26px; padding: 16px 18px; min-height: 360px; background: rgba(0,0,0,.25); }
-  .tcol h3 { font-size: 40px; font-weight: 900; text-align: center; }
-  .tcol h3 small { display: block; font-size: 22px; font-weight: 800; color: var(--muted); }
-  .tcol .fans { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .tcol .fan { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; }
-  .tcol .fan .av { width: 54px; height: 54px; border-radius: 50%; flex: none; background: #42578b center/cover; display: grid; place-items: center; font-size: 24px; font-weight: 900; border: 3px solid #fff; }
-  .tcol .fan .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tcol .fan .pt { color: #ffd34d; }
-  .tcol .join { margin-top: 10px; text-align: center; font-size: 24px; font-weight: 800; color: #fff; opacity: .85; }
-  .teamwin { margin-top: 26px; width: 100%; border-radius: 30px; padding: 20px 24px; background: rgba(0,0,0,.3); text-align: center; }
-  .teamwin .t { font-size: 52px; font-weight: 900; color: #ffd34d; }
-  .teamwin .sc { font-size: 32px; font-weight: 800; margin-top: 4px; }
-  .teamwin .faces { margin-top: 14px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .teamwin .faces .av { width: 84px; height: 84px; border-radius: 50%; border: 4px solid #ffd34d; background: #42578b center/cover; display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Màn nghỉ giữa lượt + màn vinh danh: phủ khung, dưới thẻ cảm ơn quà */
   .scr { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center;
@@ -660,7 +659,6 @@
     <div class="tag" id="pTag">Kết thúc lượt 1</div>
     <h1 class="ptitle"><span class="g">Vinh danh</span><span class="in" aria-hidden="true">Vinh danh</span><span class="sh" aria-hidden="true">Vinh danh</span></h1>
     <div class="pfan" id="pPodium"></div>
-    <div class="teamwin" id="pTeam" hidden></div>
     <div class="awards" id="pAwards"></div>
     <div class="appcard">
       <img class="ic" src="img/hanzii-mark.webp" alt="Hanzii">
@@ -693,14 +691,9 @@
     <div class="slots" id="slots"></div>
     <div class="tiles" id="tiles"></div>
     <div class="opts" id="opts"></div>
-    <div id="lessonbox"><div class="mean" id="lMean"></div><div class="ex" id="lEx"></div><div class="done" id="lDone"></div></div>
     <div class="howto" id="howto"></div>
     </div>
-    <div id="teacher"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="bubble" id="tBubble"></div></div>
-    <div id="room"></div>
     <div id="hall" hidden></div>
-    <div id="rank"><h3>🏆 Xếp hạng</h3><div id="rankL"></div></div>
-    <div id="teamBox"><div class="tug" id="tug"></div><div class="tcols" id="tcols"></div></div>
     <div id="strip"><div id="stripTrack"></div><i class="sfin"></i></div>
     <div class="panels">
       <div class="panel">
@@ -966,9 +959,7 @@ function renderOutro(s) {
 const initial = (n) => esc([...String(n || '?')][0].toUpperCase());
 const avatar = (p) => p.avatar ? `<div class="av" style="background-image:url('${esc(encodeURI(String(p.avatar)).replace(/'/g, '%27'))}')"></div>` : `<div class="av">${initial(p.name)}</div>`;
 
-const isClass = (s) => (s.seg ? s.seg.id === 'class' : s.cfg.style === 'class');
 const SEG_RULES = {
-  quiz: null, class: null,
   // ---- Bản Hanzii ----
   zhpinyin: [`🔤 Hiện <b>chữ Hán</b> kèm nghĩa · gõ <b>pinyin</b> vào bình luận`, `✅ Không cần dấu thanh: <b>xuexi</b> = <b>xué xí</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được · chữ cái gợi ý mở dần`],
   zhhanzi: [`✍️ Cho <b>nghĩa + pinyin</b> · gõ <b>chữ Hán</b> vào bình luận`, `⌨️ Bật <b>bàn phím tiếng Trung</b> · nhanh nhất <b>+10</b>`, `🔁 Gõ sai thì <b>gõ lại</b> được`],
@@ -991,10 +982,10 @@ function ruleRow(x) {
   return `<div><i class="ri${ic ? ' ri-' + ic : ''}">${ic ? '' : m[1]}</i><span>${x.slice(m[0].length)}</span></div>`;
 }
 function renderBreak(s) {
-  const cls = isClass(s), nx = s.next || s.seg;
+  const nx = s.next || s.seg;
   const prog = !!s.program;
-  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : cls ? `Lớp học <span>${esc(s.topic || 'HSK')}</span>` : `Đố từ vựng <span>${esc(s.topic || 'HSK')}</span>`;
-  $('bTag').textContent = (cls ? `Buổi học ${s.nextGame}` : `Lượt ${s.nextGame}`) + (s.topic ? ` · Chủ đề ${s.topic}` : '');
+  $('breakScr').querySelector('h1').innerHTML = prog && nx ? `<i class="ic">${nx.icon}</i> <span>${esc(nx.name)}</span>` : `Đố từ vựng <span>${esc(s.topic || 'HSK')}</span>`;
+  $('bTag').textContent = `Lượt ${s.nextGame}` + (s.topic ? ` · Chủ đề ${s.topic}` : '');
   $('bKind').textContent = prog && nx ? (nx.kind === 'học' ? '📚 Giờ học' : '🎉 Giờ giải trí') : '';
   $('bLineup').innerHTML = prog ? s.program.map((x) => `<span class="${x.id === nx.id ? 'now' : ''}">${x.icon} ${esc(x.name)}</span>`).join('') : '';
   if (prog && SEG_RULES[nx.id]) {
@@ -1003,28 +994,9 @@ function renderBreak(s) {
     $('bRules').innerHTML = [`⏱ <b>${nx.total || s.cfg.questions}</b> ${don} - ${nx.sec || s.cfg.roundSec}s/${don}`, ...SEG_RULES[nx.id],
       ...(nx.fin ? [`🔥 <b>Về đích</b>: ${nx.fin.unit.toLowerCase()} cuối, điểm <b>×${nx.fin.mult}</b>`] : []),
       `❤️ Thả tim · chia sẻ · theo dõi cũng được <b>cộng điểm</b>`, // bản Hanzii: điểm tương tác (server.js onEngage)
-      ...(nx.id === 'team' ? [] : [`🏆 <b>Top 3</b> người điểm cao nhất sẽ được vinh danh`])]
+      `🏆 <b>Top 3</b> người điểm cao nhất sẽ được vinh danh`]
       .map(ruleRow).join('');
-  } else if (cls) {
-    $('bRules').innerHTML = [
-      `🙋 <b>Bình luận</b> để vào lớp — có chỗ ngồi riêng`,
-      `📖 Panda Hanzii dạy <b>3 từ mới</b> → kiểm tra ngay`,
-      `💬 Gõ số <b>1–4</b> chọn nghĩa · đúng nhanh <b>+10</b>`,
-      `⭐ Được Panda <b>gọi tên</b> mà đúng: <b>+5</b>`,
-      `🏆 Hết buổi: <b>vinh danh Top 3</b> học sinh giỏi`,
-    ].map(ruleRow).join('');
-  } else $('bRules').innerHTML = [
-    `⏱ <b>${s.cfg.questions} câu</b> · mỗi câu <b>${s.cfg.roundSec} giây</b>`,
-    ...(s.cfg.mode === 'mcq' ? [
-      `💬 Gõ số <b>1, 2, 3 hoặc 4</b> vào bình luận — đúng nhanh nhất <b>+10</b>`,
-      `☝️ Mỗi người chỉ tính <b>lần chọn đầu tiên</b>`,
-    ] : [
-      `💬 Nghe đọc, gõ <b>từ tiếng Anh</b> vào bình luận — nhanh nhất <b>+10</b>`,
-      `🔤 Gợi ý chữ cái mở dần · phải đúng chính tả`,
-    ]),
-    `🎁 Tặng quà: <b>+điểm & x2</b> cho 3 câu tới`,
-    `🏆 Hết lượt: <b>vinh danh Top 3</b> lên màn hình`,
-  ].map(ruleRow).join('');
+  }
   $('bGold').style.display = s.board.length ? '' : 'none';
   $('bBoard').innerHTML = s.board.map((p, i) =>
     `<div class="row"><span class="rk">${i + 1}</span><span class="nm">${esc(p.name)}${p.wins ? `<span class="wins">🏆×${p.wins}</span>` : ''}</span><span class="pt">${p.score}</span></div>`).join('');
@@ -1058,19 +1030,9 @@ function countUp(el, to, delay, dur = 800) {
 function renderPodium(s, entering) {
   const p = s.podium, scr = $('podiumScr');
   $('pTag').textContent = p.seg && s.program ? `Kết thúc ${p.seg.icon} ${p.seg.name}` : `Kết thúc lượt ${p.no}`;
-  const key = JSON.stringify([p.no, p.top, p.fastest, p.gifters, p.stats, p.teams, p.teamWin]);
+  const key = JSON.stringify([p.no, p.top, p.fastest, p.gifters, p.stats]);
   if (scr.dataset.k !== key) {
     scr.dataset.k = key;
-    const pt = $('pTeam');
-    pt.hidden = !p.teams;
-    scr.classList.toggle('team', !!p.teams);
-    if (p.teams) {
-      const w = p.teamWin != null ? p.teams[p.teamWin] : null;
-      pt.innerHTML = w
-        ? `<div class="t">${w.icon} Đội ${esc(w.name)} thắng!</div><div class="sc">${p.teams[0].icon} ${p.teams[0].score} — ${p.teams[1].score} ${p.teams[1].icon} · cả đội +10 điểm bảng vàng</div>` +
-          `<div class="faces">${w.top.slice(0, 6).map(avatar).join('')}</div>`
-        : `<div class="t">🤝 Hai đội hoà!</div><div class="sc">${p.teams[0].icon} ${p.teams[0].score} — ${p.teams[1].score} ${p.teams[1].icon}</div>`;
-    }
     // ba thẻ: hạng 2 bên trái, hạng 3 bên phải, quán quân ở giữa nằm trên cùng. Thiếu người thì bỏ thẻ đó
     const unit = 'ĐÚNG';
         const card = (i) => { const x = p.top[i]; return !x ? '' : `<div class="pstep s${i + 1}"><div class="pplane" style="--c:${planeColor(x.name)}"><span class="sv">${PLANE_SVG}</span></div>` +
@@ -1157,23 +1119,16 @@ function render() {
   $('podiumScr').classList.toggle('on', s.phase === 'podium');
   if (s.phase === 'break') { if (changed && s.endsAt != null) say(LINES.intro(s), { interrupt: true }); return renderBreak(s); }
   if (s.phase === 'podium') return renderPodium(s, changed);
-  const room = isClass(s);
-  document.querySelector('.wrap').classList.toggle('room', room);
-  document.querySelector('.wrap').classList.toggle('team', !!s.teams);
-  if (s.teams) renderTeams(s);
-  document.querySelector('.wrap').classList.toggle('teach', s.phase === 'teach');
-  if (room) renderRoom(s);
-  if (s.phase === 'teach') return renderTeach(s, changed);
   if (changed) {
     if (s.phase === 'question') {
       beep(660, .12); setTimeout(() => beep(990, .18), 120); seenFeed = 0;
-      const ln0 = room ? LINES.classQuestion(s) : LINES.question(s);
+      const ln0 = LINES.question(s);
       // về đích dùng chung: trễ 1,6 giây cho khớp màn chuyển, đọc câu mở chặng rồi mới đọc câu hỏi như thường
       const ln = s.fin?.first ? [1600, kb('ve_dich', { x: s.fin.unit === 'Từ khoá' ? 'vòng từ khoá' : `${s.fin.unit.toLowerCase()} cuối` }), 300, ...ln0] : ln0;
       if (ln.length) say(ln, { interrupt: true });
     }
     if (s.phase === 'reveal') {
-      say(room && s.q.mode === 'mcq' ? LINES.classReveal(s) : LINES.reveal(s), { interrupt: true });
+      say(LINES.reveal(s), { interrupt: true });
       setTimeout(() => { const r = document.querySelector('.opts.rev .opt.right'); if (r && r.offsetParent) { const p = stagePos(r); sparks(p.x, p.y, 20, true); beep(988, .12, .12); setTimeout(() => beep(1318, .2, .12), 120); } }, 80);
     }
   }
@@ -1181,7 +1136,7 @@ function render() {
   $('prev').innerHTML = s.prev
     ? `Câu trước: <b class="ko">${esc(s.prev.w)}</b> = ${esc(s.prev.m)} · ${s.prev.n} người đúng`
     : 'Gõ đáp án vào bình luận để ghi điểm!';
-  $('pill').textContent = room ? `✏️ Kiểm tra · Câu ${s.game.qNo}/${s.game.total}` : s.program && s.seg ? `${s.seg.icon} ${s.seg.name} · Câu ${s.game.qNo}/${s.game.total}` : `Lượt ${s.game.no} · Câu ${s.game.qNo}/${s.game.total}`;
+  $('pill').textContent = s.program && s.seg ? `${s.seg.icon} ${s.seg.name} · Câu ${s.game.qNo}/${s.game.total}` : `Lượt ${s.game.no} · Câu ${s.game.qNo}/${s.game.total}`;
   if (s.race?.final) $('pill').textContent = `🔥 VỀ ĐÍCH · Câu ${s.game.qNo}/${s.game.total}`;
   if (s.fin) {
     const fu = s.fin.unit === 'Từ khoá' ? 'Vòng từ khoá' : `${s.fin.unit} cuối`;
@@ -1235,138 +1190,14 @@ function renderZh(s) {
 
  // ảnh làm nền ô (bản thử 20/11); ?o=anh = kiểu cũ (ảnh nằm trong ô)
 
-// ---- So găng 2 đội ----
-function renderTeams(s) {
-  const [a, b] = s.teams, tot = a.score + b.score;
-  const fa = tot ? Math.max(.12, Math.min(.88, a.score / tot)) : .5;
-  $('tug').innerHTML = `<div class="a" style="flex-grow:${fa}">${a.icon} ${a.score}</div><div class="b" style="flex-grow:${1 - fa}">${b.score} ${b.icon}</div><i class="mid"></i>`;
-  const col = (t) => `<div class="tcol"><h3>${t.icon} Đội ${esc(t.name)}<small>${t.n} thành viên</small></h3><div class="fans">` +
-    (t.top.length ? t.top.slice(0, 4).map((p) => // 4 người đứng đầu mỗi đội: nhiều hơn thì đè câu ETS ở đáy
-     `<div class="fan">${p.avatar ? `<div class="av" style="background-image:url('${esc(p.avatar)}')"></div>` : `<div class="av">${initial(p.name)}</div>`}` +
-      `<span class="nm">${esc(p.name)}${p.gift ? ' 🎁' : ''}</span><span class="pt">${p.score}</span></div>`).join('') : '') +
-    `</div><div class="join">Gõ “<b>${esc(t.name)}</b>” để vào đội</div></div>`;
-  const html = col(a) + col(b);
-  if ($('tcols').innerHTML !== html) $('tcols').innerHTML = html;
-}
 
-// ---- Lớp học ----
-function renderTeach(s, changed) {
-  const L = s.lesson;
-  $('pill').textContent = `📖 ${L.title || 'Từ mới'} · Từ ${L.i + 1}/${L.n}`;
-  $('q').textContent = L.w; $('q').className = 'q ko kw' + kwSize(L.w);
-  $('sub').innerHTML = [L.r ? `/${esc(L.r)}/` : '', L.pos ? `(${esc(L.pos)})` : ''].filter(Boolean).join(' · ');
-  $('lMean').textContent = L.m.charAt(0).toUpperCase() + L.m.slice(1);
-  $('lEx').innerHTML = L.ex ? `“${esc(L.ex)}”<i>${esc(L.exm || '')}</i>` : '';
-  $('lDone').innerHTML = L.done.map((x) => `<span><b class="ko">${esc(x.w)}</b> ${esc(x.m)}</span>`).join('');
-  $('howto').innerHTML = '🗣 Đọc to theo Panda nào! Lát nữa <b>kiểm tra</b> đó 😉';
-  bubble(L.i === 0 ? `Panda dạy <b>${L.n} từ mới</b>, nghe kỹ để lát trả lời nhé!` : `Từ thứ <b>${L.i + 1}</b> nè, cả lớp chú ý!`);
-  if (changed) {
-    beep(523, .1); setTimeout(() => beep(784, .14), 110);
-    say(LINES.teach(s), { interrupt: true });
-  }
-}
-function bubble(html, cls = '', who) {
-  const b = $('tBubble');
-  b.className = 'bubble ' + cls;
-  const h = (who ? avatar(who) : '') + `<span>${html}</span>`;
-  if (b.innerHTML !== h) b.innerHTML = h;
-}
 // Học sinh hình người: tóc/áo/da theo số ghế; có ảnh TikTok thì làm mặt; được gọi tên thì giơ tay
 const SHIRTS = ['#3a8fe0', '#e0703a', '#2fb37a', '#b05ad6', '#d6487a', '#f2b632', '#4fc3c9', '#7b6cf0'];
 const HAIRS = ['#2b1d16', '#4a2c1a', '#1b1b25', '#6b3d22', '#3b2a20', '#8a5a2b'];
 const SKINS = ['#ffd9b8', '#f6c9a0', '#eebf94', '#ffe0c4'];
-function kid(i, x, hand) {
-  const shirt = SHIRTS[i % SHIRTS.length], hair = HAIRS[(i * 7) % HAIRS.length], skin = SKINS[(i * 3) % SKINS.length];
-  const girl = (i * 5) % 3 === 0 || i % 4 === 1;
-  if (!x) return `<svg class="kid" viewBox="0 0 120 130"><rect x="30" y="40" width="60" height="70" rx="12" fill="#6e4521"/><rect x="36" y="46" width="48" height="58" rx="8" fill="#8a5a2b"/></svg>`;
-  const face = x.avatar
-    ? `<clipPath id="f${i}"><circle cx="60" cy="51" r="27"/></clipPath><image href="${esc(x.avatar)}" x="33" y="24" width="54" height="54" clip-path="url(#f${i})" preserveAspectRatio="xMidYMid slice"/>`
-    : `<circle cx="60" cy="51" r="27" fill="${skin}"/>` +
-      (girl ? `<path d="M33 52 Q31 22 60 21 Q89 22 87 52 Q80 34 60 33 Q40 34 33 52Z" fill="${hair}"/>`
-            : `<path d="M34 46 Q34 22 60 22 Q86 22 86 46 Q78 33 64 35 Q50 31 34 46Z" fill="${hair}"/>`) +
-      `<circle cx="50" cy="54" r="3.2" fill="#2b2b2b"/><circle cx="70" cy="54" r="3.2" fill="#2b2b2b"/>` +
-      `<circle cx="44" cy="62" r="4" fill="#ff8fa3" opacity=".55"/><circle cx="76" cy="62" r="4" fill="#ff8fa3" opacity=".55"/>` +
-      `<path d="M53 64 Q60 70 67 64" stroke="#7a3b2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  // 04/11: bỏ thân, chỉ còn khuôn mặt to (mặt nhỏ quá khó nhìn trên điện thoại); viền màu theo chỗ ngồi
-  return `<svg class="kid" viewBox="28 18 64 66"><circle cx="60" cy="51" r="30" fill="${shirt}"/>${face}</svg>`;
-}
-// Xếp chỗ phía màn live (04/11): lớp 24 ghế. Ưu tiên ghế: bạn đang được gọi → top điểm lượt → người vừa hoạt động.
-// Không lọt vào thì "ngồi ngoài hành lang"; lên top là được mời vào lớp. Chỗ đã ngồi giữ nguyên vị trí (không nhảy bàn).
-const known = new Map(); // name -> {name, avatar, at}
-const deskOf = new Map(); // name -> idx bàn
-let hallSet = new Set();
-function seen(name, avatar, bump) {
-  if (!name) return;
-  let k = known.get(name);
-  if (!k) known.set(name, (k = { name, avatar: avatar || '', at: Date.now() }));
-  if (avatar) k.avatar = avatar;
-  if (bump) k.at = Date.now();
-}
-let lastFeedKey = '';
-function arrangeRoom(s) {
-  const srv = new Map((s.seats || []).map((x) => [x.name, x]));
-  for (const x of s.seats || []) seen(x.name, x.avatar, false);
-  const board = (s.board || []).filter((p) => p.score > 0);
-  for (const p of board) seen(p.name, p.avatar, false);
-  const fk = (s.feed || []).map((f) => f.name).join('|');
-  if (fk !== lastFeedKey) { for (const f of (s.feed || []).slice(-6)) seen(f.name, f.avatar, true); lastFeedKey = fk; }
-  if (s.called) seen(s.called.name, s.called.avatar, true);
-  const cut = Date.now() - 6 * 60000;
-  const recent = [...known.values()].filter((k) => k.at > cut || srv.has(k.name)).sort((a, b) => b.at - a.at);
-  const want = [];
-  const add = (n) => { if (n && !want.includes(n) && want.length < 24) want.push(n); };
-  add(s.called?.name);
-  board.forEach((p) => add(p.name));
-  [...deskOf.keys()].filter((n) => srv.has(n) || recent.some((k) => k.name === n)).forEach(add); // đang ngồi thì giữ chỗ
-  recent.forEach((k) => add(k.name));
-  const inSet = new Set(want);
-  const wasHall = hallSet;
-  for (const n of [...deskOf.keys()]) if (!inSet.has(n)) deskOf.delete(n);
-  const taken = new Set(deskOf.values());
-  for (const n of want) if (!deskOf.has(n)) {
-    const i = [...Array(24).keys()].find((j) => !taken.has(j));
-    deskOf.set(n, i); taken.add(i);
-    if (wasHall.has(n) && board.some((p) => p.name === n)) toast(`🎉 ${esc(n)} lên top — được mời vào lớp!`, 'join');
-  }
-  hallSet = new Set(recent.map((k) => k.name).filter((n) => !inSet.has(n)));
-  const seatsOut = [...deskOf].map(([name, idx]) => {
-    const k = known.get(name) || {}, x = srv.get(name) || {};
-    return { name, idx, avatar: x.avatar || k.avatar || '', stars: x.stars || 0, called: s.called?.name === name };
-  });
-  return { seatsOut, hall: [...hallSet] };
-}
-const roomFull = () => deskOf.size >= 24;
+ // name -> {name, avatar, at}
+ // name -> idx bàn
 
-function renderRoom(s) {
-  const { seatsOut: seats, hall } = arrangeRoom(s);
-  const right = new Set(s.right || []), wrong = new Set(s.wrongNames || []);
-  const by = new Map(seats.map((x) => [x.idx, x]));
-  const board = s.board || [];
-  const medal = new Map(board.slice(0, 3).filter((p) => p.score > 0).map((p, i) => [p.name, ['🥇', '🥈', '🥉'][i]]));
-  const rl = board.slice(0, 5).map((p, i) => `<div class="ri"><span class="md">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="nm">${esc(p.name)}${p.x2 ? '<span class="x2">x2</span>' : ''}</span><span class="pt">${p.score}</span></div>`).join('')
-    || '<div class="ri" style="color:var(--muted)">Chưa có ai</div>';
-  if ($('rankL').innerHTML !== rl) $('rankL').innerHTML = rl;
-  const html = Array.from({ length: 24 }, (_, i) => {
-    const x = by.get(i);
-    if (!x) return `<div class="desk empty">${kid(i)}<div class="nm" style="opacity:0">.</div><i class="tb"></i></div>`;
-    const cls = [x.called && s.phase !== 'teach' ? 'called' : '', right.has(x.name) ? 'right' : wrong.has(x.name) ? 'wrong' : ''].join(' ');
-    return `<div class="desk ${cls}">${medal.has(x.name) ? `<span class="mdl">${medal.get(x.name)}</span>` : ''}${x.stars ? `<span class="st">★${x.stars}</span>` : ''}${kid(i, x, x.called && s.phase === 'question')}<div class="nm">${esc(x.name)}</div><i class="tb"></i></div>`;
-  }).join('');
-  if ($('room').innerHTML !== html) $('room').innerHTML = html;
-  const hh = hall.length
-    ? `<span class="hd">🚪 Hành lang · ${hall.length} bạn đang đứng ngoài học</span><span class="hn">${hall.slice(0, 6).map(esc).join(' · ')}${hall.length > 6 ? ' …' : ''}</span><span class="hk">Trả lời đúng, lên top là được vào lớp! ⬆️</span>`
-    : '';
-  $('hall').hidden = !hall.length;
-  if ($('hall').innerHTML !== hh) $('hall').innerHTML = hh;
-  if (s.phase === 'question' || s.phase === 'reveal') {
-    const c = s.called;
-    if (s.phase === 'question') bubble(c ? `Mời bạn <b>${esc(c.name)}</b> trả lời! Cả lớp cũng gõ số nhé` : 'Kiểm tra bài cũ! Gõ số <b>1–4</b> vào bình luận', '', c);
-    else if (c?.result === 'right') bubble(`Giỏi lắm <b style="color:#05301b">${esc(c.name)}</b>! +5 điểm thưởng ⭐`, 'ok', c);
-    else if (c?.result === 'wrong') bubble(`Chưa đúng rồi ${esc(c.name)}, nhớ kỹ từ này nhé!`, 'bad', c);
-    else if (c) bubble(`${esc(c.name)} chưa kịp trả lời rồi 😅`, 'bad', c);
-    else bubble(`Đáp án là số <b>${s.q.answer + 1}</b>!`, 'ok');
-  }
-}
 
 // Cỡ chữ của từ tiếng Anh to giữa màn: từ dài thì nhỏ lại cho vừa 1 dòng
 const kwSize = (w) => (w.length > 11 ? ' xl' : w.length > 8 ? ' long' : '');
@@ -1643,11 +1474,6 @@ function frame() {
     } else {
       $('pSoon').textContent = `Lượt ${state.podium.no + 1} sắp bắt đầu…`;
     }
-  }
-  if (state && state.phase === 'teach') {
-    const total = state.endsAt - state.startedAt, left = Math.max(0, state.endsAt - now);
-    $('bar').style.transform = `scaleX(${left / total})`;
-    $('secs').textContent = state.paused ? '⏸' : '📖'; $('secs').className = 'secs';
   }
   if (state && (state.phase === 'question' || state.phase === 'reveal')) {
     const total = state.endsAt - state.startedAt;
@@ -2003,63 +1829,24 @@ const LINES = {
     ['Mọi người chuẩn bị nha!', 300, `Lượt này có ${s.cfg.questions} câu, mỗi câu ${s.cfg.roundSec} giây.`, 300, 'Hết lượt sẽ vinh danh ba bạn cao điểm nhất!'],
   ]),
   question: (s) => {
-    const m = s.q.m, g = s.game;
+    const g = s.game;
     const lead = g.qNo === 1 ? [kb('cau_dau', { n: g.no }), 300] : g.qNo === g.total ? [kb('cau_cuoi'), 300] : [];
     if (s.q.mode === 'mcq') {
-      if (s.q.wq) {
-        const t = s.q.wq.t;
-        if (t === 'zhnghe') return [...lead, { audio: s.q.audio }, 900, { audio: s.q.audio }]; // phát 2 lần
-        if (t === 'py') return [...lead, 'Từ này phiên âm thế nào?', ...nhac(g, 'nhac_abcd')]; // không phát âm: đáp án nằm ở cách đọc
-        if (t === 'm2w') return [...lead, `${s.q.mean}.`, 300, kb('hoi_m2w'), ...nhac(g, 'nhac_abcd')];
-        if (t === 'w2m') return [...lead, kb('hoi_w2m'), 200, { audio: s.q.audio }, ...nhac(g, 'nhac_abcd')];
-        return [...lead, 'Từ', 150, { audio: s.q.audio }, 250, t === 'syn' ? 'đồng nghĩa với từ nào?' : 'trái nghĩa với từ nào?', ...nhac(g, 'nhac_abcd')];
-      }
-      if (s.q.rev) return [...lead, `${s.q.mean}.`, 300, pickOne('qrv', ['Tiếng Anh là từ nào?', 'Từ nào đúng nhỉ? Chọn số một đến bốn!', 'Gõ số từ đúng vào bình luận nha!'])];
-      if (s.q.listen) return [...lead, pickOne('ql', ['Câu nghe nè, nghe kỹ nhé!', 'Lắng nghe nào!']), 200, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, 'Từ này nghĩa là gì?'];
-      return [...lead, ...pickOne('qm', [
-        ['Câu tiếp theo nè!', 200, { audio: s.q.audio }, 300, 'nghĩa là gì nhỉ?'],
-        [`Câu ${g.qNo}.`, 200, { audio: s.q.audio }, 300, 'Chọn số một, hai, ba hay bốn?'],
-        ['Từ này nghĩa là gì?', 200, { audio: s.q.audio }],
-        ['Ai biết không?', 200, { audio: s.q.audio }, 300, 'Gõ số vào bình luận nha!'],
-      ])];
+      const t = s.q.wq.t;
+      if (t === 'zhnghe') return [...lead, { audio: s.q.audio }, 900, { audio: s.q.audio }]; // phát 2 lần
+      if (t === 'py') return [...lead, 'Từ này phiên âm thế nào?', ...nhac(g, 'nhac_abcd')]; // không phát âm: đáp án nằm ở cách đọc
+      if (t === 'm2w') return [...lead, `${s.q.mean}.`, 300, kb('hoi_m2w'), ...nhac(g, 'nhac_abcd')];
+      if (t === 'w2m') return [...lead, kb('hoi_w2m'), 200, { audio: s.q.audio }, ...nhac(g, 'nhac_abcd')];
+      return [...lead, 'Từ', 150, { audio: s.q.audio }, 250, t === 'syn' ? 'đồng nghĩa với từ nào?' : 'trái nghĩa với từ nào?', ...nhac(g, 'nhac_abcd')];
     }
-    if (s.q.mode === 'zhtype') return s.q.kind === 'pinyin' ? [...lead, `Nghĩa là ${s.q.m}. Đọc thế nào nhỉ?`]
+    return s.q.kind === 'pinyin' ? [...lead, `Nghĩa là ${s.q.m}. Đọc thế nào nhỉ?`]
       : s.q.kind === 'hanzi' ? [...lead, `${s.q.m}.`, 250, { audio: s.q.audio }, 300, 'Viết chữ Hán thế nào?']
       : [...lead, { audio: s.q.audio }, 300, 'Từ này nghĩa là gì?'];
-    // Nghe & gõ chính tả: đọc nghĩa rồi phát âm từ tiếng Anh 2 lần
-    return [...lead, ...pickOne('q', [
-      ['Câu tiếp theo nè!', 300, `${m}.`, 250, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, 'Gõ từ này vào bình luận nha!'],
-      ['Nghe kỹ nhé!', 250, { audio: s.q.audio }, 500, { audio: s.q.audio }, 300, `nghĩa là ${m}. Viết thế nào nhỉ?`],
-      [`Câu ${g.qNo}.`, 250, `${m}.`, 250, { audio: s.q.audio }, 500, { audio: s.q.audio }],
-    ])];
-  },
-  teach: (s) => {
-    const L = s.lesson;
-    const lead = L.i === 0 ? [pickOne('tl', [`Panda dạy ${L.n} từ mới nha, nghe kỹ để lát trả lời đúng nhé!`, `Học từ mới nào cả lớp! Có ${L.n} từ, chú ý nghe nhé!`]), 250] : [];
-    return [...lead, pickOne('tw', ['Từ này là', 'Từ tiếp theo', 'Nghe nè']), 150, { audio: L.audio }, 250,
-      `nghĩa là ${L.m}.`, 300, pickOne('tr', ['Cả lớp đọc theo Panda!', 'Đọc theo nào!', 'Nhắc lại nhé!']), 150, { audio: L.audio }, 700, { audio: L.audio }];
-  },
-  classQuestion: (s) => {
-    const c = s.called;
-    return [...(c ? [pickOne('cq', [`Mời bạn ${spokenName(c.name)} trả lời!`, `Bạn ${spokenName(c.name)} ơi, câu này dành cho bạn!`, `Panda gọi bạn ${spokenName(c.name)} nhé!`])] : ['Kiểm tra bài cũ nè!']),
-      200, { audio: s.q.audio }, 250, 'nghĩa là gì?', 200, pickOne('cq2', ['Cả lớp cũng gõ số nhé!', 'Ai biết gõ số vào bình luận nha!'])];
-  },
-  classReveal: (s) => {
-    const c = s.called, n = c && spokenName(c.name);
-    const line = !c ? [] : c.result === 'right' ? [pickOne('cr', [`Giỏi lắm ${n}! Cộng năm điểm thưởng!`, `Chính xác! ${n} học bài kỹ ghê!`])]
-      : c.result === 'wrong' ? [`Chưa đúng rồi ${n}, nhớ kỹ từ này nhé!`] : [`${n} chưa kịp trả lời rồi.`];
-    return [`Đáp án là số ${s.q.answer + 1}, ${s.q.m}!`, ...line, ...fx.callout(s, c?.name).slice(0, 1)];
   },
   firstCorrect: (name) => [kb('dung_dau', { ten: name })],
   reveal: (s) => s.q.wq ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + (s.q.wq.t === 'w2m' ? `, ${s.q.m}` : '') + '!', ...(s.q.wq.t === 'w2m' ? [] : [150, { audio: s.q.ansAudio }]), ...fx.callout(s)]
-    : s.q.mode === 'zhtype' ? ['Đáp án là', 150, { audio: s.q.audio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
-    : s.q.wq?.t === 'zhnghe' || s.q.wq?.t === 'py' ? [kb('dap_an', { x: 'ABCD'[s.q.answer] }) + '.', 150, { audio: s.q.ansAudio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)]
-    : s.q.rev ? [`Đáp án là số ${s.q.answer + 1}!`, 150, { audio: s.q.audio }, ...fx.callout(s)]
-    : s.q.mode === 'mcq'
-    ? [`${pickOne('rvm', ['Đáp án là', 'Đáp án đúng là', 'Chính là'])} số ${s.q.answer + 1}, ${s.q.m}!`, ...fx.callout(s)]
-    : [pickOne('rv', ['Đáp án là...', 'Đáp án đúng là...', 'Đáp án nè!']), 150, { audio: s.q.audio }],
+    : ['Đáp án là', 150, { audio: s.q.audio }, 250, `nghĩa là ${s.q.m}.`, ...fx.callout(s)],
   podium: (p) => [
-    ...(p.teams ? [p.teamWin != null ? `Đội ${p.teams[p.teamWin].name} chiến thắng! Cả đội được cộng mười điểm!` : 'Hai đội hoà nhau!', 300] : []),
     ...(p.top[0] ? [kmh(kb('vo_dich', { ten: spokenName(p.top[0].name), n: p.no, d: p.top[0].score }), p.seg?.id === 'word')] : [kb('buc_trong')]),
     300, kb('luot_sau'), ...promo(),
   ],
@@ -2281,11 +2068,9 @@ function connect() {
       state.feed = m.feed; renderFeed(m.feed);
     } else if (m.type === 'correct') {
       beep(m.rank === 1 ? 1180 : 880, .1, .12);
-      if (m.rank === 1 && !m.bot && !m.called) say(m.bricky ? [kb(m.final ? 'bricky_du_cuoi' : 'bricky_du', { ten: spokenName(m.name) })] : LINES.firstCorrect(spokenName(m.name)));
+      if (m.rank === 1 && !m.bot) say(LINES.firstCorrect(spokenName(m.name)));
       fx.onCorrect(m);
       celebrate(m);
-    } else if (m.type === 'teamJoin') {
-      toast(`${m.icon} ${esc(m.name)} vào đội ${esc(m.tname)}`, 'join');
     } else if (m.type === 'gift') {
       thankQueue.push(m); if (!thanking) nextThanks();
     } else if (m.type === 'reload') {
@@ -2294,10 +2079,7 @@ function connect() {
       aiQueue.push(m); if (!aiShowing) nextAi();
     } else if (m.type === 'join') {
       fx.onJoin(m.name);
-      if (document.querySelector('.wrap.room')) {
-        seen(m.name, m.avatar, true);
-        toast(roomFull() && !deskOf.has(m.name) ? `🚪 ${esc(m.name)} đang ngồi ngoài hành lang học` : `👋 ${esc(m.name)} vào lớp`, 'join');
-      } else toast(`👋 ${esc(m.name)} vừa vào`, 'join');
+      toast(`👋 ${esc(m.name)} vừa vào`, 'join');
     }
   };
 }

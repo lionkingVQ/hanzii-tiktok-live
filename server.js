@@ -105,28 +105,12 @@ const CFG = {
   music: 0.25, // âm lượng nhạc nền 0..1 (0 = tắt)
   voice: true, // giọng đọc câu hỏi / cảm ơn / lời dẫn
   ai: !arg('no-ai', false), // AI "Panda Hanzii" trả lời bình luận (ai.js)
-  // mcq = trắc nghiệm: hiện từ tiếng Anh (+ đọc), chọn nghĩa 1–4 bằng bình luận; type = nghe + gõ từ tiếng Anh
-  mode: arg('mode') === 'type' ? 'type' : 'mcq',
   // người chơi ảo 🤖 mỗi câu (bots.js), chỉ ở live thật. 12/11/2026 người dùng chốt cần bot để mọi khung chạy được lúc mới mở live
   // → mặc định 6 (tự giảm khi đông người thật, tối thiểu 2). Tên không gắn nhãn trên màn live. Tắt: --bots 0 hoặc kéo thanh trên màn điều khiển.
   bots: clamp(arg('bots', 6), 0, 12, 6),
-  // style: quiz = đố liên tục · class = LỚP HỌC: Panda giảng nhóm từ cùng bài (teach) rồi kiểm tra từng từ, gọi tên học sinh,
-  // người xem bình luận/vào live được xếp chỗ ngồi trong lớp. Bật: --class hoặc đổi trong màn điều khiển (áp dụng từ lượt sau).
-  // program = CHƯƠNG TRÌNH XOAY VÒNG (04/11): mỗi lượt một khung khác nhau (giờ học ↔ giải trí), giữa các khung có vinh danh.
-  style: arg('class', false) ? 'class' : arg('quiz', false) ? 'quiz' : 'program',
-  teachSec: clamp(arg('teach', 12), 5, 30, 12), // giây giảng mỗi từ
-  group: clamp(arg('group', 3), 2, 5, 3), // số từ mỗi nhóm giảng → kiểm tra
 };
 // Các khung của chương trình xoay vòng. kind: 'học' | 'giải trí' (màn chờ báo "Giờ học" / "Giờ giải trí").
 const SEGMENTS = {
-  // sec: 15 = giữ nhịp cũ cho Giờ học và 2 khung nghe. 11/11 thời gian mặc định (--round) giảm 15 → 10 cho Word và các khung trắc nghiệm nhanh,
-  // người dùng không đổi giờ các khung này.
-  class: { icon: '📖', name: 'Giờ học', kind: 'học', rule: 'Panda dạy 3 từ mới rồi kiểm tra, gọi tên từng bạn', sec: 15 },
-  quiz: { icon: '⚡', name: 'Đố nhanh', kind: 'giải trí', rule: 'Gõ số 1–4 chọn nghĩa đúng, nhanh nhất +10' },
-  reverse: { icon: '🔁', name: 'Chọn từ tiếng Anh', kind: 'học', rule: 'Nhìn nghĩa tiếng Việt, gõ số 1–4 chọn đúng từ tiếng Anh' },
-  listen: { icon: '🎧', name: 'Luyện tai', kind: 'học', rule: 'Nghe Panda đọc (không hiện chữ), gõ số 1–4 chọn nghĩa', sec: 15 },
-  team: { icon: '🥊', name: 'So găng 2 đội', kind: 'giải trí', rule: 'Gõ tên đội để vào đội · trả lời đúng & tặng quà kéo điểm cho đội' },
-  type: { icon: '✍️', name: 'Nghe & gõ chính tả', kind: 'học', rule: 'Nghe đọc + nhìn nghĩa, gõ từ tiếng Anh — gợi ý chữ cái mở dần', sec: 15 },
   // Khung `word` và bốn khung tiếng Trung bên dưới tính điểm riêng: nhanh nhất +10, hạng 2 +5, hạng 3 +3, người đúng sau đó +1.
   word: { icon: '🔤', name: 'Đố Nhanh', kind: 'học', rule: 'Đua máy bay: gõ A, B, C hoặc D, trả lời đúng thì máy bay tăng tốc, nhanh nhất +10 km/h; câu cuối về đích', reveal: 10 },
   // ---- Bản Hanzii (tiếng Trung) ----
@@ -148,36 +132,10 @@ function setSegTotals(m) {
 }
 setSegTotals(Object.fromEntries(String(arg('seg-total', '')).split(',').map((x) => x.split('=')).filter(([k, n]) => k && n)));
 let progIdx = 0;
-const segFor = () => (CFG.style === 'program' ? PROGRAM[progIdx % PROGRAM.length] : CFG.style); // khung của lượt KẾ TIẾP
+const segFor = () => PROGRAM[progIdx % PROGRAM.length]; // khung của lượt KẾ TIẾP
 const curSeg = () => (game && phase !== 'break' ? game.seg : segFor());
 // fin: chỉ khi lượt có từ 2 câu / bảng (markFinish cũng vậy), để màn giới thiệu không hứa "về đích" ở lượt 1 câu
 const segPub = (id) => ({ id, ...SEGMENTS[id], ...(FINISH_SEGS.has(id) && ((SEGMENTS[id].total || CFG.questions) > 1) && { fin: { mult: FINISH_MULT, unit: finUnit(id) } }) });
-// So găng: mỗi lượt một cặp đội; gõ tên đội để chọn (không gõ thì tự xếp vào đội ít người hơn khi trả lời đúng/tặng quà)
-const TEAM_PAIRS = [
-  [['🎧', 'Listening', 'listening|listen|nghe'], ['📖', 'Reading', 'reading|read|đọc|doc']],
-  [['☕', 'Cà phê', 'cà phê|ca phe|cafe|coffee'], ['🧋', 'Trà sữa', 'trà sữa|tra sua|milk tea|milktea']],
-  [['🐯', 'Hổ', 'hổ|ho|cọp|tiger'], ['🐻', 'Gấu', 'gấu|gau|bear']],
-  [['🍓', 'Dâu', 'dâu|dau'], ['🍑', 'Đào', 'đào|dao']],
-];
-let teamPairNo = 0;
-function makeTeams() {
-  const pair = TEAM_PAIRS[teamPairNo++ % TEAM_PAIRS.length];
-  return pair.map(([icon, name, re], i) => ({ i, icon, name, re: new RegExp(`^\\s*(?:đội|doi|team|vào|vao)?\\s*(?:${re})\\s*[!.~]*$`, 'i'), score: 0, members: new Map() }));
-}
-function teamOf(user, text) {
-  const T = game?.teams;
-  if (!T) return null;
-  let t = game.teamOf.get(user.uid);
-  const chosen = text ? T.find((x) => x.re.test(text)) : null;
-  if (chosen && t == null) t = chosen.i; // chọn 1 lần, không đổi phe giữa chừng
-  if (t == null) t = T[0].members.size <= T[1].members.size ? 0 : 1;
-  game.teamOf.set(user.uid, t);
-  const m = upsert(T[t].members, user, { score: 0, gift: 0 });
-  if (user.bot) m.bot = true;
-  return { team: T[t], m, chosen: !!chosen };
-}
-const teamPub = (t) => ({ icon: t.icon, name: t.name, score: t.score, n: t.members.size,
-  top: [...t.members.values()].sort((a, b) => b.score - a.score).slice(0, 6).map(({ name, avatar, score, gift }) => ({ name, avatar, score, gift: gift > 0 })) });
 
 let BANK = bankFor(CFG.level);
 if (!BANK.length) throw new Error(`Kho rỗng với --level ${CFG.level}`);
@@ -216,13 +174,12 @@ function pickWordQ() {
   if (!W.bag[t]?.length) W.bag[t] = shuffle(W.byT[t]);
   return W.bag[t].pop();
 }
-// Khung Word / Start or End: nhanh nhất +10, hạng 2 +5, hạng 3 +3, những người đúng sau đó +1. Khung khác: 10, 8, 6, 4… tối thiểu 3.
+// Mọi khung: nhanh nhất +10, hạng 2 +5, hạng 3 +3, những người đúng sau đó +1.
 const RANK_PTS = [10, 5, 3];
-const ptsFor = (seg, rank) => ([...ZH_SEGS, 'word'].includes(seg) ? RANK_PTS[rank] ?? 1 : Math.max(3, 10 - 2 * rank));
+const ptsFor = (rank) => RANK_PTS[rank] ?? 1;
 
 
 // ---------- chuẩn hoá đáp án ----------
-const norm = (s) => String(s || '').toLowerCase().normalize('NFC').replace(/[\s\-'’.,!?~"]/g, '');
 
 
 // ---------- trạng thái ----------
@@ -279,8 +236,6 @@ try {
 } catch {}
 const saveUsed = () => fs.writeFile(USED_FILE, JSON.stringify([...used]), () => {});
 
-// Nghe & gõ chính tả: 1 từ đơn 3–10 chữ (cụm từ có dấu cách khó gõ cho đúng)
-const typeOK = (x) => /^[a-z]{3,10}$/i.test(x.w);
 function pickWord(pred) {
   if (pred) {
     const p = BANK.filter((x) => !used.has(x.w) && pred(x));
@@ -302,62 +257,6 @@ function pickWord(pred) {
   used.add(w.w);
   saveUsed();
   return w;
-}
-
-// ---------- Lớp học ----------
-const SEATS = 24; // 6 cột × 4 hàng
-const seats = new Map(); // uid -> {uid, name, avatar, bot, idx, lastAt, stars}
-function seat(user) {
-  if (CFG.style === 'quiz' || !user?.uid) return null;
-  let st = seats.get(user.uid);
-  if (st) {
-    st.lastAt = Date.now();
-    st.name = user.name;
-    if (user.avatar) st.avatar = user.avatar;
-    return st;
-  }
-  const taken = new Set([...seats.values()].map((x) => x.idx));
-  let idx = [...Array(SEATS).keys()].find((i) => !taken.has(i));
-  if (idx == null) {
-    // lớp đầy: mời bạn ảo trước, rồi người lâu không nói gì ra về nhường chỗ (người thật mới không bao giờ phải đứng)
-    const out = [...seats.values()].sort((a, b) => (b.bot ? 1 : 0) - (a.bot ? 1 : 0) || a.lastAt - b.lastAt)[0];
-    if (!user.bot || out.bot) {
-      seats.delete(out.uid);
-      idx = out.idx;
-    } else return null;
-  }
-  st = { uid: user.uid, name: user.name, avatar: user.avatar || '', bot: !!user.bot, idx, lastAt: Date.now(), stars: 0 };
-  seats.set(user.uid, st);
-  return st;
-}
-const seatList = () => [...seats.values()].map(({ name, avatar, idx, stars, uid }) => ({ name, avatar, idx, stars, called: round?.called?.uid === uid }));
-function pickGroup(n) {
-  const fresh = BANK.filter((x) => !used.has(x.w));
-  if (fresh.length < n) for (const x of BANK) used.delete(x.w);
-  const first = pickWord();
-  // cùng khoá + cùng bài → nhóm từ cùng chủ đề như một bài học thật
-  const mates = BANK.filter((x) => !used.has(x.w) && x.cid === first.cid && x.lesson === first.lesson).sort(() => Math.random() - 0.5);
-  const out = [first];
-  for (const x of mates) {
-    if (out.length >= n) break;
-    used.add(x.w);
-    out.push(x);
-  }
-  while (out.length < n) out.push(pickWord());
-  saveUsed();
-  return out;
-}
-// Gọi tên: ưu tiên người thật vừa hoạt động (3 phút) và lâu chưa được gọi; không có ai thì gọi một bạn ảo đang ngồi.
-const lastCalled = new Map();
-function pickCalled() {
-  const list = [...seats.values()];
-  const real = list.filter((x) => !x.bot && Date.now() - x.lastAt < 180000);
-  const pool = real.length ? real : list.filter((x) => x.bot);
-  if (!pool.length) return null;
-  pool.sort((a, b) => (lastCalled.get(a.uid) || 0) - (lastCalled.get(b.uid) || 0) || Math.random() - 0.5);
-  const c = pool[Math.floor(Math.random() * Math.min(2, pool.length))];
-  lastCalled.set(c.uid, Date.now());
-  return { uid: c.uid, name: c.name, avatar: c.avatar, bot: c.bot };
 }
 
 function upsert(map, user, extra) {
@@ -395,14 +294,6 @@ const now = () => pausedAt || Date.now();
 function hintLevel() {
   const t = (now() - timer.startedAt) / (timer.endsAt - timer.startedAt);
   return t >= 0.7 ? 2 : t >= 0.35 ? 1 : 0;
-}
-
-function slots(level) {
-  return [...round.word.w].map((ch, i) => {
-    if (phase === 'reveal') return { ch, kind: 'full' };
-    if ((level >= 1 && i === 0) || (level >= 2 && i === round.openIdx)) return { ch, kind: 'cho' };
-    return { ch: '', kind: 'empty' };
-  });
 }
 
 // Phát âm tiếng Anh: server lấy từ dịch vụ đọc của Migii (audio.eupgroup.net, cùng dịch vụ app dùng) rồi lưu cache
@@ -445,25 +336,18 @@ function publicState() {
     now: Date.now(),
     game: gameInfo(),
     nextGame: gameNo + 1,
-    cfg: { questions: CFG.questions, roundSec: CFG.roundSec, music: CFG.music, voice: CFG.voice, neu: tts.enabled, neuVoice: tts.VOICE, mode: CFG.mode, style: CFG.style, teachSec: CFG.teachSec, ...(MUTE && { mute: true }) },
+    cfg: { questions: CFG.questions, roundSec: CFG.roundSec, music: CFG.music, voice: CFG.voice, neu: tts.enabled, neuVoice: tts.VOICE, ...(MUTE && { mute: true }) },
     seg: segPub(curSeg()),
     next: segPub(segFor()),
-    program: CFG.style === 'program' ? PROGRAM.map((k) => ({ id: k, icon: SEGMENTS[k].icon, name: SEGMENTS[k].name })) : null,
+    program: PROGRAM.map((k) => ({ id: k, icon: SEGMENTS[k].icon, name: SEGMENTS[k].name })),
     players: phase === 'break' ? scores.size : game?.players.size || 0,
     viewers,
     live: tiktok.mode === 'sim' ? 'sim' : tiktok.connected ? 'live' : 'off',
   };
-  if (curSeg() === 'class') s.seats = seatList();
-  if (game?.teams && phase !== 'break') s.teams = game.teams.map(teamPub);
   if (phase === 'break') {
     s.board = dayBoard(3);
-  } else if (phase === 'teach') {
-    const L = game.lesson;
-    const x = L.words[L.i];
-    s.lesson = { title: `${x.course} · ${x.lesson}`, course: x.course, i: L.i, n: L.words.length, w: x.w, r: x.r, m: x.m, pos: x.pos, ex: x.ex, exm: x.exm,
-      audio: audioUrl(x.w), done: L.words.slice(0, L.i).map((y) => ({ w: y.w, m: y.m })) };
-    s.board = gameBoard();
   } else if (phase === 'podium') {
+    s.podium = podium;  } else if (phase === 'podium') {
     s.podium = podium;
   } else {
     const rev = phase === 'reveal';
@@ -490,8 +374,6 @@ function publicState() {
       };
       s.winners = round.winners.length;
       s.answered = round.answered.size;
-      if (round.called) s.called = { name: round.called.name, avatar: round.called.avatar, result: rev ? round.called.result || 'none' : null };
-      if (round.right) s.right = rev ? round.right : null; // tên người đúng (lớp học: tô xanh bàn)
       if (rev) s.wrongNames = round.feed.filter((f) => f.choice && !f.ok).map((f) => f.name);
       if (game.seg === 'word') s.race = raceState(rev);
       s.prev = prev;
@@ -510,17 +392,7 @@ function publicState() {
       s.feed = round.feed.slice(-12);
       return s;
     }
-    s.q = {
-      mode: 'type',
-      m: round.word.m,
-      pos: round.word.pos,
-      course: round.word.course,
-      slots: slots(hintLevel()),
-      r: rev ? round.word.r : null,
-      w: rev ? round.word.w : null,
-      audio: audioUrl(round.word.w), // nghe & gõ: phát âm ngay từ đầu câu
-    };
-    s.winners = round.winners.length;
+        s.winners = round.winners.length;
     s.prev = prev;
     s.board = gameBoard();
     s.feed = round.feed.slice(-12);
@@ -542,16 +414,14 @@ function controlState() {
     game: gameInfo(),
     gameNo,
     answer: round && (phase === 'question' || phase === 'reveal')
-      ? { ...round.word, winners: round.winners.length, hint: phase === 'question' && round.mode === 'type' ? hintLevel() : 2,
-          mode: round.mode, options: round.options, answerIdx: round.answerIdx, votes: round.votes, listen: round.listen, answered: round.answered.size, called: round.called,
+      ? { ...round.word, winners: round.winners.length, hint: phase === 'question' && round.mode === 'zhtype' ? hintLevel() : 2,
+          mode: round.mode, options: round.options, answerIdx: round.answerIdx, votes: round.votes, listen: round.listen, answered: round.answered.size,
           wq: round.wq, demo: round.demo }
       : null,
-    lesson: phase === 'teach' && game?.lesson ? (({ words, i }) => ({ i, n: words.length, w: words[i].w, m: words[i].m, title: words[i].lesson }))(game.lesson) : null,
     cfg: CFG,
     seg: segPub(curSeg()),
     next: segPub(segFor()),
     program: PROGRAM,
-    teams: game?.teams ? game.teams.map(teamPub) : null,
     bankSize: BANK.length,
     bankLeft: BANK.filter((x) => !used.has(x.w)).length,
     tts: { enabled: tts.enabled, voice: tts.VOICE },
@@ -600,7 +470,7 @@ function setPhase(p, sec) {
 const FINISH_SEGS = new Set([...ZH_SEGS]);
 const FINISH_MULT = 2, FINISH_GRACE = 4;
 function markFinish() {
-  if (!round || !game || round.fin !== undefined || !FINISH_SEGS.has(game.seg) || CFG.style !== 'program') return;
+  if (!round || !game || round.fin !== undefined || !FINISH_SEGS.has(game.seg)) return;
   round.fin = game.total > 1 && game.qNo >= game.total;
   if (!round.fin) return;
   round.mult = FINISH_MULT;
@@ -626,81 +496,13 @@ function startGame() {
   BANK = bankFor(CFG.level);
   gameNo++;
   const seg = segFor();
-  if (CFG.style === 'program') progIdx++;
+  progIdx++;
   game = { no: gameNo, seg, total: SEGMENTS[seg]?.total || CFG.questions, qNo: 0, players: new Map(), gifters: new Map(), correct: 0, startedAt: Date.now() };
-  if (seg === 'team') {
-    game.teams = makeTeams();
-    game.teamOf = new Map();
-  }
   podium = null;
   prev = null;
   console.log(`▶ Lượt ${gameNo}: ${game.total} câu · ${SEGMENTS[seg]?.sec || CFG.roundSec}s/câu · mức ${CFG.level} · ${SEGMENTS[seg]?.icon || ''} ${SEGMENTS[seg]?.name || seg}`);
   stats.rec('game', { s: seg, n: game.total });
-  if (seg === 'class') {
-    game.style = 'class';
-    if (!SIM && CFG.bots > 0) {
-      const names = bots.names().sort(() => Math.random() - 0.5).slice(0, CFG.bots);
-      for (const n of names) seat({ uid: `bot:${n}`, name: n, avatar: '', bot: true });
-    }
-    return startTeach();
-  }
   startQuestion();
-}
-
-// Lớp học: giảng một nhóm từ (mỗi từ teachSec giây) rồi kiểm tra lần lượt các từ vừa học.
-function startTeach() {
-  const n = Math.min(CFG.group, game.total - game.qNo);
-  if (n <= 0) return endGame();
-  game.lesson = { words: pickGroup(n), i: 0 };
-  round = null;
-  setPhase('teach', CFG.teachSec);
-  push();
-}
-
-// Tỉ lệ câu 🎧 nghe (giấu chữ). User bỏ 04/11 → 0; bật lại: --listen 0.3
-const LISTEN_RATE = Math.min(1, Math.max(0, Number(arg('listen', 0)) || 0));
-
-// 4 lựa chọn nghĩa: 1 đúng + 3 nhiễu (ưu tiên cùng từ loại + cùng mức, nghĩa khác hẳn, độ dài gần giống)
-const nkey = (m) => String(m).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
-function makeOptions(word) {
-  const seen = new Set([nkey(word.m)]);
-  const pool = BANK.filter((x) => x.w !== word.w && !seen.has(nkey(x.m)));
-  const same = pool.filter((x) => x.cid === word.cid && Math.abs(x.m.length - word.m.length) <= 10);
-  const samePos = word.pos ? same.filter((x) => x.pos === word.pos) : [];
-  const out = [];
-  for (const src of [samePos, same, pool]) {
-    for (let i = 0; i < 60 && out.length < 3; i++) {
-      const x = src[Math.floor(Math.random() * src.length)];
-      if (!x || seen.has(nkey(x.m))) continue;
-      seen.add(nkey(x.m));
-      out.push(x.m);
-    }
-  }
-  const options = [word.m, ...out].map((m) => m.charAt(0).toUpperCase() + m.slice(1));
-  for (let i = options.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [options[i], options[j]] = [options[j], options[i]];
-  }
-  return { options, answerIdx: options.findIndex((m) => nkey(m) === nkey(word.m)) };
-}
-
-// Chọn từ tiếng Anh: hiện nghĩa, 4 lựa chọn là 4 từ tiếng Anh (1 đúng + 3 nhiễu cùng từ loại/mức, nghĩa khác, độ dài gần giống)
-function makeOptionsRev(word) {
-  const seenW = new Set([word.w]), seenM = new Set([nkey(word.m)]);
-  const pool = BANK.filter((x) => x.w !== word.w && !seenM.has(nkey(x.m)));
-  const same = pool.filter((x) => x.cid === word.cid && Math.abs(x.w.length - word.w.length) <= 3);
-  const samePos = word.pos ? same.filter((x) => x.pos === word.pos) : [];
-  const out = [];
-  for (const src of [samePos, same, pool]) {
-    for (let i = 0; i < 60 && out.length < 3; i++) {
-      const x = src[Math.floor(Math.random() * src.length)];
-      if (!x || seenW.has(x.w) || seenM.has(nkey(x.m))) continue;
-      seenW.add(x.w); seenM.add(nkey(x.m));
-      out.push(x.w);
-    }
-  }
-  const options = [word.w, ...out].sort(() => Math.random() - 0.5);
-  return { options, answerIdx: options.indexOf(word.w) };
 }
 
 // Khung Word: câu làm sẵn, trả lời A–D. round.mode vẫn là 'mcq' nên chấm điểm, mô phỏng, bot dùng lại phần trắc nghiệm có sẵn.
@@ -776,46 +578,10 @@ function zhSlots(rev) {
   return rev ? open(words, 99) : open(words, lv >= 2 ? 2 : lv);
 }
 
-function startQuestion(replace = false) {
-  if (game.seg === 'zhpinyin' || game.seg === 'zhhanzi' || game.seg === 'zhnghia') return startZhQuestion();
+function startQuestion() {
   if (game.seg === 'zhnghe') return startZhNgheQuestion();
   if (game.seg === 'word') return startWordQuestion();
-  const cls = game.style === 'class';
-  const seg = game.seg;
-  const word = cls && !replace && game.quiz?.length ? game.quiz.shift() : seg === 'type' || (CFG.style !== 'program' && CFG.mode === 'type') ? pickWord(typeOK) : pickWord();
-  if (!replace) {
-    game.qNo++;
-    questionsTotal++;
-  }
-  const sec = SEGMENTS[seg]?.sec || CFG.roundSec;
-  round = { word, sec, openIdx: 1 + Math.floor(Math.random() * Math.max(1, [...word.w].length - 1)), winners: [], realWinners: 0, answered: new Set(), feed: [], lastHint: 0,
-    mode: { listen: 'mcq', team: 'mcq', type: 'type', class: 'mcq', reverse: 'mcq', quiz: CFG.style === 'program' ? 'mcq' : CFG.mode }[seg] || CFG.mode };
-  if (round.mode === 'mcq') {
-    Object.assign(round, seg === 'reverse' ? makeOptionsRev(word) : makeOptions(word));
-    round.rev = seg === 'reverse';
-    round.votes = [0, 0, 0, 0];
-    round.listen = seg === 'listen' || (seg === 'quiz' && Math.random() < LISTEN_RATE); // 🎧 nghe chọn nghĩa: giấu chữ, chỉ phát âm
-  }
-  if (cls) {
-    round.mode = 'mcq';
-    if (!round.options) {
-      Object.assign(round, makeOptions(word));
-      round.votes = [0, 0, 0, 0];
-      round.listen = false;
-    }
-    round.right = [];
-    round.called = pickCalled();
-    // bạn ảo được gọi tên thì luôn giơ tay trả lời (70% đúng) — lớp học không bị im
-    if (round.called?.bot) {
-      const c = round.called, r = round;
-      const k = Math.random() < 0.7 ? r.answerIdx : [0, 1, 2, 3].filter((i) => i !== r.answerIdx)[Math.floor(Math.random() * 3)];
-      setTimeout(() => round === r && phase === 'question' && onChat({ uid: c.uid, name: c.name, avatar: '', bot: true }, String(k + 1)), (4 + Math.random() * 5) * 1000);
-    }
-  }
-  setPhase('question', sec);
-  push();
-  sim?.onQuestion(round);
-  botsAsk(round);
+  return startZhQuestion(); // zhpinyin / zhhanzi / zhnghia
 }
 
 function reveal() {
@@ -826,7 +592,6 @@ function reveal() {
 }
 
 function endGame() {
-  if (phase === 'teach') round = null;
   if (phase === 'question') prev = { w: round.word.w, m: round.word.m, n: round.winners.length };
   // Bot thắng thì vẫn lên bục (người dùng chốt 08/12/2026): người xem vừa thấy bot dẫn bảng điểm, bục bỏ qua thì trông như gian lận.
   // Bot cũng vào bảng vàng ngày (08/12/2026), chỉ không được "nhanh nhất" (first chỉ đếm người thật).
@@ -844,14 +609,6 @@ function endGame() {
     last: prev,
     seg: segPub(game.seg),
   };
-  if (game.teams) {
-    const [a, b] = game.teams;
-    const win = a.score === b.score ? null : a.score > b.score ? a : b;
-    podium.teams = game.teams.map(teamPub);
-    podium.teamWin = win ? win.i : null;
-    // cả đội thắng (người thật) +10 điểm bảng vàng ngày
-    if (win) for (const m of win.members.values()) if (!m.bot) dayPlayer(m).score += 10;
-  }
   saveScores();
   round = null;
   console.log(`🏆 Hết lượt ${game.no}: ${top.map((p) => `${p.name} ${p.score}`).join(' · ') || 'không ai ghi điểm'}`);
@@ -863,19 +620,9 @@ function endGame() {
 // Chuyển sang pha kế tiếp (hết giờ, hoặc người dẫn bấm "Tiếp").
 function advance() {
   if (phase === 'break') return startGame();
-  if (phase === 'teach') {
-    const L = game.lesson;
-    if (++L.i < L.words.length) {
-      setPhase('teach', CFG.teachSec);
-      return push();
-    }
-    game.quiz = [...L.words].sort(() => Math.random() - 0.5); // kiểm tra theo thứ tự xáo
-    return startQuestion();
-  }
   if (phase === 'question') return reveal();
   if (phase === 'reveal') {
     if (game.qNo >= game.total) return endGame();
-    if (game.style === 'class') return game.quiz?.length ? startQuestion() : startTeach();
     return startQuestion();
   }
   if (phase === 'podium') return startBreak();
@@ -903,13 +650,6 @@ function tick() {
       push();
     }
   }
-  if (phase === 'question' && round.mode === 'type') {
-    const lv = hintLevel();
-    if (lv !== round.lastHint) {
-      round.lastHint = lv;
-      push();
-    }
-  }
 }
 
 // ---------- xử lý sự kiện từ live ----------
@@ -925,20 +665,11 @@ function onChat(user, text) {
   binhLuan.ghi(user, text);
   if (outro) return;
   if (!user.bot) realSeen.set(user.uid, questionsTotal);
-  seat(user);
   const msg = String(text).slice(0, 80);
   // text = chữ hiện lên màn (ô Câu trả lời): từ / cụm cấm thành ***** (dict.che, người dùng chốt 04/12/2026). Chấm điểm vẫn dùng msg gốc.
   const item = { name: user.name, avatar: user.avatar, text: dict.che(msg), ...(user.bot && { bot: true }) };
-  // So găng: gõ tên đội để vào đội (cả lúc đang hỏi lẫn công bố)
-  if (game?.teams && !game.teamOf.has(user.uid) && ['question', 'reveal'].includes(phase) && game.teams.some((t) => t.re.test(msg))) {
-    const r = teamOf(user, msg);
-    logFeed({ ...item, text: `→ vào đội ${r.team.icon} ${r.team.name}` });
-    broadcast({ type: 'teamJoin', name: user.name, avatar: user.avatar, team: r.team.i, icon: r.team.icon, tname: r.team.name });
-    push();
-    return;
-  }
   if (phase === 'question' && round && !round.answered.has(user.uid)) {
-    let byHangul = false, byRomaja = false;
+    let byHangul = false;
     if (round.mode === 'mcq') {
       // "2", "số 2", "chọn 3", "đáp án 1", "B" … — mỗi người chỉ tính LẦN CHỌN ĐẦU (gõ cả 4 số không ăn gian được)
       const mm = msg.trim().replace(/([1-4])\uFE0F?\u20E3/g, '$1').match(/^(?:số|so|chọn|chon|đáp án|dap an|câu|cau)?\s*([1-4]|[abcd])\s*[.!~ạa nhé]*$/i);
@@ -949,7 +680,6 @@ function onChat(user, text) {
         if (idx === round.answerIdx) byHangul = true;
         else {
           item.choice = idx + 1;
-          if (round.called?.uid === user.uid) round.called.result = 'wrong';
           logFeed(item);
           round.feed.push(item);
           if (round.feed.length > 40) round.feed.splice(0, round.feed.length - 40);
@@ -957,7 +687,7 @@ function onChat(user, text) {
           return;
         }
       }
-    } else if (round.mode === 'zhtype') {
+    } else {
       // Khung gõ tiếng Trung (zh.js): đúng thì KHÔNG hiện chữ lên màn (không để người sau chép); 'try' = đoán sai rõ ràng (hiện ✗, gõ lại được)
       const c = zh.check(round.zh.kind, msg, round.zh.x);
       if (c === 'ok') {
@@ -971,11 +701,8 @@ function onChat(user, text) {
         broadcast({ type: 'feed', feed: round.feed.slice(-12) });
         return;
       }
-    } else {
-      // Nghe & gõ: phải đúng chính tả (không phân biệt hoa thường, bỏ dấu cách/dấu câu). byRomaja (½ điểm) không dùng ở bản tiếng Anh.
-      byHangul = norm(msg) === norm(round.word.w);
     }
-    if (byHangul || byRomaja) {
+    if (byHangul) {
       if (round.mode === 'mcq') item.choice = round.answerIdx + 1;
       else round.answered.add(user.uid);
       const gp = gamePlayer(user);
@@ -984,31 +711,15 @@ function onChat(user, text) {
       const dp = dayPlayer(user);
       const rank = user.bot ? round.winners.length : round.realWinners++;
       // Đúng nhanh nhất +10, rồi 8, 6, 4… tối thiểu 3 (khung Word/Start or End: 10, 5, 3, rồi +1); gõ romaja được một nửa.
-      let pts = ptsFor(game.seg, rank);
+      let pts = ptsFor(rank);
       if (round.mult > 1) pts *= round.mult; // chặng về đích: Thêm bớt 1 chữ và các khung dùng chung markFinish()
-      if (byRomaja) pts = Math.ceil(pts / 2);
       const b = boosts.get(user.uid) || 0;
       if (b > 0) {
         pts *= 2;
         boosts.set(user.uid, b - 1);
       }
-      // lớp học: bạn được cô gọi tên mà trả lời đúng → +5
-      if (round.called?.uid === user.uid) {
-        round.called.result = 'right';
-        pts += 5;
-        item.called = true;
-      }
-      if (round.right) round.right.push(user.name);
-      const st = seats.get(user.uid);
-      if (st) st.stars++;
       gp.score += pts;
       gp.correct++;
-      const tm = teamOf(user);
-      if (tm) {
-        tm.team.score += pts;
-        tm.m.score += pts;
-        item.team = tm.team.i;
-      }
       if (rank === 0 && !user.bot) { gp.first++; round.fastUid = user.uid; }
       dp.score += pts;
       dp.correct++;
@@ -1017,7 +728,7 @@ function onChat(user, text) {
         correctTotal++;
       }
       round.winners.push(user.uid);
-      Object.assign(item, { ok: true, pts, rank: rank + 1, romaja: byRomaja, bot: !!user.bot });
+      Object.assign(item, { ok: true, pts, rank: rank + 1, bot: !!user.bot });
       round.feed.push(item);
       logFeed(item);
       broadcast({ type: 'correct', ...item });
@@ -1025,7 +736,6 @@ function onChat(user, text) {
       return;
     }
   }
-  // Đoán quốc kỳ: người ĐÃ đúng gõ lại tên nước (tiếng Anh hay tiếng Việt) thì không hiện chữ, kẻo người sau chép
   // Bình luận sai/tán gẫu: chỉ hiện mờ trong feed; AI chọn câu đáng đáp.
   logFeed(item);
   if (!user.bot) ai.hear(user, msg);
@@ -1047,23 +757,13 @@ function onGift(user, giftName, diamonds, count) {
   const inGame = game && (phase === 'question' || phase === 'reveal');
   if (inGame) gamePlayer(user).score += bonus;
   boosts.set(user.uid, (boosts.get(user.uid) || 0) + GIFT_BOOST);
-  // So găng: quà kéo điểm cho đội (trần 100/lần — quà to vẫn không quyết định một mình)
-  let teamBonus = 0, tm = null;
-  if (inGame && game.teams) {
-    tm = teamOf(user);
-    teamBonus = Math.min(100, 10 + total * 2);
-    tm.team.score += teamBonus;
-    tm.m.score += teamBonus;
-    tm.m.gift += total;
-  }
   for (const map of inGame ? [sessionGifters, game.gifters] : [sessionGifters]) {
     const g = upsert(map, user, { diamonds: 0, count: 0 });
     g.diamonds += total;
     g.count += count;
   }
   logFeed({ name: user.name, gift: giftName, count, diamonds: total });
-  broadcast({ type: 'gift', name: user.name, avatar: user.avatar, gift: giftName, count, diamonds: total, bonus, boost: GIFT_BOOST,
-    ...(tm && { team: tm.team.i, teamIcon: tm.team.icon, teamName: tm.team.name, teamBonus }) });
+  broadcast({ type: 'gift', name: user.name, avatar: user.avatar, gift: giftName, count, diamonds: total, bonus, boost: GIFT_BOOST });
   push();
 }
 
@@ -1106,7 +806,6 @@ function onEngage(user, kind, n = 1) {
 
 function onJoin(user) {
   stats.user('join', user);
-  if (seat(user)) push();
   broadcast({ type: 'join', name: user.name });
 }
 
@@ -1133,11 +832,7 @@ function applyConfig(c = {}) {
   if (c.voice != null) CFG.voice = !!c.voice;
   if (c.ai != null) CFG.ai = !!c.ai;
   if (c.bots != null) CFG.bots = clamp(c.bots, 0, 12, CFG.bots);
-  if (c.mode === 'mcq' || c.mode === 'type') CFG.mode = c.mode; // áp dụng từ câu sau
-  if (['quiz', 'class', 'program'].includes(c.style)) CFG.style = c.style; // áp dụng từ lượt sau
-  if (c.skipSeg && CFG.style === 'program') progIdx++; // bỏ qua khung kế tiếp (màn điều khiển)
-  if (c.teachSec != null) CFG.teachSec = clamp(c.teachSec, 5, 30, CFG.teachSec);
-  if (c.group != null) CFG.group = clamp(c.group, 2, 5, CFG.group);
+  if (c.skipSeg) progIdx++; // bỏ qua khung kế tiếp (màn điều khiển)
   // Lượt đang chạy: chỉ được tăng/giảm tổng câu nhưng không thấp hơn câu hiện tại.
   if (game && (phase === 'question' || phase === 'reveal') && c.applyNow) game.total = Math.max(game.qNo, CFG.questions);
   // Đang nghỉ: bật/tắt tự chuyển lượt có hiệu lực ngay.
@@ -1162,7 +857,7 @@ function command(m) {
     return advance();
   } else if (c === 'replace') {
     if (phase !== 'question') return;
-    return startQuestion(true);
+    return startQuestion();
   } else if (c === 'extend') {
     if (timer.endsAt != null) timer.endsAt += 10000;
     else if (phase === 'break' && !holdBreak) timer.endsAt = now() + 10000;
@@ -1192,7 +887,6 @@ function command(m) {
       boosts.clear();
       sessionGifters.clear();
     }
-    seats.clear();
     sim?.cancel(); // huỷ câu trả lời ảo còn chờ
     bots.cancel();
     game = null;
@@ -1435,20 +1129,15 @@ const ai = require('./ai').create({
     let summary = 'đang nghỉ giữa lượt, sắp vào lượt mới';
     if (phase === 'question' && round.wq)
       summary = `đang đố câu ${game.qNo}/${game.total} khung Word (${{ w2m: 'cho từ chọn nghĩa', m2w: 'cho nghĩa chọn từ', syn: 'tìm từ đồng nghĩa', ant: 'tìm từ trái nghĩa', read: 'đọc nhanh một văn bản ngắn rồi trả lời một chi tiết', fill: 'điền từ còn thiếu trong câu', lm: 'nghe audio rồi chọn nghĩa tiếng Việt', irr: 'khung Tìm bất quy tắc: tìm động từ bất quy tắc trong bốn động từ tiếng Anh' }[round.wq.t]}): người xem gõ A, B, C hoặc D (đáp án BÍ MẬT, không được nói chữ cái hay từ đúng)`;
-    else if (phase === 'question' && round.mode === 'mcq')
-      summary = round.rev
-        ? `đang đố câu ${game.qNo}/${game.total}: nghĩa "${round.word.m}" là từ tiếng Anh nào, người xem gõ số 1–4 (đáp án BÍ MẬT, không được nói từ tiếng Anh đúng hay số đúng)`
-        : `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: từ ${round.listen ? '(nghe, giấu chữ)' : `"${round.word.w}"`} nghĩa là gì, người xem gõ số 1–4 chọn trong: ${round.options.map((o, i) => `${i + 1}. ${o}`).join('; ')} (đáp án đúng là BÍ MẬT, không được nói số hay nghĩa đúng)`;
     else if (phase === 'question') summary = `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: "${round.word.m}" tiếng Trung là gì, người xem gõ chữ Hán hoặc pinyin (đáp án BÍ MẬT, không được đánh vần hay gợi ý chữ cái)`;
     else if (phase === 'reveal') summary = `vừa công bố đáp án: "${round.word.m}" = ${round.word.w} (${round.word.r})`;
-    else if (phase === 'teach') summary = `đang là LỚP HỌC: Panda đang giảng từ "${game.lesson.words[game.lesson.i].w}" = ${game.lesson.words[game.lesson.i].m} (${game.lesson.words[0].course}, ${game.lesson.words[0].lesson}), lát nữa kiểm tra trắc nghiệm`;
     else if (phase === 'podium') summary = `vừa hết lượt ${podium?.no}, đang vinh danh: ${podium?.top.map((p) => p.name).join(', ') || 'không ai'}`;
     return {
       enabled: CFG.ai && !outro,
       summary,
       board: b,
       // mcq thường: đáp án là nghĩa; mcq ngược / gõ / ghép chữ: đáp án là từ tiếng Anh
-      secret: phase === 'question' && round ? (round.secret ? { w: round.secret } : round.mode === 'mcq' && !round.rev ? { w: round.word.m } : { w: round.word.w }) : null,
+      secret: phase === 'question' && round ? (round.secret ? { w: round.secret } : { w: round.word.w }) : null,
     };
   },
   onReply(r) {

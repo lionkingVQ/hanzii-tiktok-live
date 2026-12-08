@@ -51,20 +51,19 @@ const later = (sec, fn) => timers.push(setTimeout(fn, (sec + finG) * 1000));
           if (Math.random() < 0.15) continue;
           const right = Math.random() < u.skill + 0.3;
           const k = right ? round.answerIdx : pick([0, 1, 2, 3].filter((i) => i !== round.answerIdx));
-          later(rand(2, roundSec - 1), () => onChat(u, String(k + 1)));
+          later(rand(2, roundSec - 1), () => onChat(u, 'ABCD'[k]));
           if (Math.random() < 0.1) later(rand(1, roundSec), () => onChat(u, pick(CHATTER)));
         }
         return;
       }
-      const g = round.grace || 0; // câu về đích đầu tiên: đồng hồ đứng g giây cho màn chuyển
       for (const u of crowd) {
         // Người giỏi trả lời sớm; người khác chờ gợi ý (35% / 70% thời gian).
         if (Math.random() < u.skill) {
           const at = Math.random() < 0.5 ? rand(3, roundSec * 0.4) : rand(roundSec * 0.35, roundSec * 0.95);
-          later(g + at, () => onChat(u, w));
+          later(at, () => onChat(u, w));
         } else if (Math.random() < 0.5) {
           // người chưa giỏi gõ sai (hiện ✗ chưa đúng)
-          later(g + rand(2, roundSec * 0.9), () => onChat(u, zhDecoy(round, pick(bank()))));
+          later(rand(2, roundSec * 0.9), () => onChat(u, zhDecoy(round, pick(bank()))));
         }
         if (Math.random() < 0.12) later(rand(1, roundSec), () => onChat(u, pick(CHATTER)));
       }

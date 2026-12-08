@@ -174,11 +174,7 @@
         <label class="f">🎨 Giao diện kênh (đổi ngay trên màn live)
           <select id="fSkin"></select>
           <span style="color:var(--muted);font-size:12px;font-weight:500;line-height:1.4">Lưu riêng cho kênh này (mỗi kênh một server); server tự bật lại vẫn giữ.</span></label>
-        <label class="f">🏫 Thể loại live (đổi từ lượt sau)
-          <select id="fStyle"><option value="program">🔄 Chương trình xoay vòng (học ↔ giải trí)</option><option value="quiz">Đố từ liên tục</option><option value="class">Lớp học: cô giảng → kiểm tra, gọi tên</option></select></label>
         <div id="segInfo" style="font-size:13px;opacity:.85;margin:2px 0 8px;line-height:1.5"></div>
-        <label class="f">🎮 Kiểu chơi (đổi từ câu sau)
-          <select id="fMode"><option value="mcq">Trắc nghiệm: gõ số 1–4 (dễ)</option><option value="type">Nghe &amp; gõ từ tiếng Anh (khó)</option></select></label>
         <label class="f">🎵 Nhạc nền: <span class="rangeval" id="vMusic"></span>
           <input type="range" id="fMusic" min="0" max="100" step="5"></label>
         <label class="f switch"><input type="checkbox" id="fVoice"> 🗣 Giọng đọc câu hỏi &amp; lời dẫn</label>
@@ -240,7 +236,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const key = new URLSearchParams(location.search).get('key') || '';
 if (key) $('cStats').href = `stats?key=${encodeURIComponent(key)}`;
-const PHASE = { teach: 'Cô đang giảng', break: 'Nghỉ giữa lượt', question: 'Đang hỏi', reveal: 'Đáp án', podium: 'Vinh danh', outro: 'Cảm ơn cuối phiên' };
+const PHASE = { break: 'Nghỉ giữa lượt', question: 'Đang hỏi', reveal: 'Đáp án', podium: 'Vinh danh', outro: 'Cảm ơn cuối phiên' };
 const LEVEL = { easy: 'dễ', mid: 'vừa', hard: 'khó', all: 'tất cả' };
 let S = null, skew = 0, ws = null, cfgDirty = false, gotControl = false;
 
@@ -267,26 +263,20 @@ function board(list, el, game) {
 function render() {
   const s = S;
   const ph = s.phase || 'break';
-  $('phase').textContent = (PHASE[ph] || ph) + (s.seg && s.cfg?.style === 'program' ? ` · ${s.seg.icon} ${s.seg.name}` : '');
-  if ($('segInfo')) $('segInfo').innerHTML = s.cfg?.style === 'program' && s.next
-    ? `Khung tiếp theo: <b>${s.next.icon} ${s.next.name}</b> · thứ tự: ${(s.program || []).join(' → ')} <button onclick="send('config',{cfg:{skipSeg:true}})">⏭ Bỏ qua khung này</button>`
-    + (s.teams ? `<br>🥊 ${s.teams.map((t) => `${t.icon} ${t.name}: <b>${t.score}</b> (${t.n} người)`).join(' · ')}` : '') : '';
+  $('phase').textContent = (PHASE[ph] || ph) + (s.seg ? ` · ${s.seg.icon} ${s.seg.name}` : '');
+  if ($('segInfo')) $('segInfo').innerHTML = s.next
+    ? `Khung tiếp theo: <b>${s.next.icon} ${s.next.name}</b> · thứ tự: ${(s.program || []).join(' → ')} <button onclick="send('config',{cfg:{skipSeg:true}})">⏭ Bỏ qua khung này</button>` : '';
   $('phase').className = 'phase ' + ph;
   const g = s.game;
-  const inGame = ph === 'question' || ph === 'reveal' || ph === 'teach';
+  const inGame = ph === 'question' || ph === 'reveal';
   $('where').textContent = inGame ? `Lượt ${g.no} · Câu ${g.qNo}/${g.total}` : ph === 'break' ? `Chờ lượt ${s.gameNo + 1}` : ph === 'podium' ? `Hết lượt ${s.podium?.no}` : '';
   $('prog').style.width = inGame ? (g.qNo / g.total) * 100 + '%' : ph === 'podium' ? '100%' : '0';
 
-  if (ph === 'teach' && s.lesson) {
-    const L = s.lesson;
-    $('mean').innerHTML = `📖 <span class="ko">${esc(L.w)}</span> = ${esc(L.m)}`;
-    $('ans').innerHTML = `Từ ${L.i + 1}/${L.n}<small>${esc(L.title || '')}</small>`;
-    $('meta').textContent = 'Giảng xong nhóm này sẽ kiểm tra từng từ (gọi tên học sinh)';
-  } else if (s.answer && s.answer.mode === 'mcq') {
+  if (s.answer && s.answer.mode === 'mcq') {
     const a = s.answer;
     $('mean').innerHTML = `<span class="ko">${esc(a.w)}</span> <small style="color:var(--muted);font-size:16px">${a.r ? `/${esc(a.r)}/` : ''}${a.listen ? ' · 🎧 câu nghe' : ''}</small>`;
-    $('ans').innerHTML = `Đáp án: ${a.wq ? 'ABCD'[a.answerIdx] : 'số ' + (a.answerIdx + 1)}<small>${esc(a.options[a.answerIdx])}</small>`;
-    $('meta').textContent = (a.called ? `🙋 Gọi: ${a.called.name}${a.called.bot ? ' 🤖' : ''}${a.called.result ? ` → ${a.called.result === 'right' ? 'đúng' : a.called.result === 'wrong' ? 'sai' : 'không trả lời'}` : ''} · ` : '') + a.options.map((o, i) => `${i + 1}. ${o} (${a.votes[i]})`).join(' · ') + ` · ${a.answered} người đã chọn`;
+    $('ans').innerHTML = `Đáp án: ${'ABCD'[a.answerIdx]}<small>${esc(a.options[a.answerIdx])}</small>`;
+    $('meta').textContent = a.options.map((o, i) => `${'ABCD'[i]}. ${o} (${a.votes[i]})`).join(' · ') + ` · ${a.answered} người đã chọn`;
   } else if (s.answer) {
     const A = s.answer;
     $('mean').textContent = A.m;
@@ -313,7 +303,7 @@ function render() {
   $('bNext').disabled = !live;
   $('bNext').querySelector('.lbl').textContent = { question: '⏭ Công bố đáp án ', reveal: g && g.qNo >= g.total ? '🏆 Sang vinh danh ' : '⏭ Câu tiếp ', podium: '⏭ Sang màn chờ ', teach: '⏭ Từ tiếp / kiểm tra ', break: '▶ Bắt đầu lượt ' }[ph] || '⏭ Tiếp ';
   $('bReplace').disabled = ph !== 'question';
-  $('tAnswer').title = s.answer?.mode === 'mcq' ? 'Gửi số đáp án đúng' : 'Gửi đáp án đúng';
+  $('tAnswer').title = s.answer?.mode === 'mcq' ? 'Gửi chữ cái đáp án đúng' : 'Gửi đáp án đúng';
   $('bExtend').disabled = !live || ph === 'reveal' && false;
   $('bEnd').disabled = !inGame;
   $('bStart').disabled = !(ph === 'break' || ph === 'podium');
@@ -369,8 +359,6 @@ function fillCfg(c) {
   $('fLevel').value = c.level; $('fAuto').checked = c.autoNext;
   if (document.activeElement !== $('fMusic')) { $('fMusic').value = Math.round(c.music * 100); $('vMusic').textContent = c.music ? Math.round(c.music * 100) + '%' : 'tắt'; }
   $('fVoice').checked = c.voice;
-  if (document.activeElement !== $('fMode')) $('fMode').value = c.mode;
-  if (document.activeElement !== $('fStyle')) $('fStyle').value = c.style || 'quiz';
   if (document.activeElement !== $('fBots')) { $('fBots').value = c.bots; $('vBots').textContent = c.bots ? `${c.bots} (tự giảm khi đông người thật · không lên vinh danh/bảng vàng · 🤖 chỉ hiện ở đây)` : 'tắt'; }
   const a = S.ai;
   $('fAi').checked = a.enabled; $('fAi').disabled = !a.ready;
@@ -393,8 +381,6 @@ document.querySelectorAll('.cfg input, .cfg select, #fAuto').forEach((el) => el.
 $('fMusic').oninput = () => { const v = +$('fMusic').value; $('vMusic').textContent = v ? v + '%' : 'tắt'; send('config', { cfg: { music: v / 100 } }); };
 $('fVoice').onchange = () => send('config', { cfg: { voice: $('fVoice').checked } });
 $('fBots').oninput = () => { $('vBots').textContent = +$('fBots').value || 'tắt'; send('config', { cfg: { bots: +$('fBots').value } }); };
-$('fStyle').onchange = () => { send('config', { cfg: { style: $('fStyle').value } }); toast({ class: 'Lớp học bắt đầu từ lượt sau', quiz: 'Đố từ liên tục từ lượt sau', program: 'Chương trình xoay vòng từ lượt sau' }[$('fStyle').value]); };
-$('fMode').onchange = () => { send('config', { cfg: { mode: $('fMode').value } }); toast('Đổi kiểu chơi từ câu sau'); };
 $('fAi').onchange = () => send('config', { cfg: { ai: $('fAi').checked } });
 $('fSkin').onchange = () => { send('skin', { skin: $('fSkin').value }); toast(`Giao diện: ${$('fSkin').selectedOptions[0].textContent}`); $('fSkin').blur(); };
 $('bApply').onclick = () => { send('config', { cfg: readCfg() }); cfgDirty = false; toast('Đã lưu cài đặt'); };
@@ -443,7 +429,7 @@ $('tText').onkeydown = (e) => {
   if (e.key !== 'Enter' || !e.target.value.trim()) return;
   send('chat', { name: $('tName').value, text: e.target.value }); e.target.value = '';
 };
-$('tAnswer').onclick = () => S?.answer && send('chat', { name: $('tName').value, text: S.answer.mode === 'mcq' ? String(S.answer.answerIdx + 1) : S.answer.demo || S.answer.w });
+$('tAnswer').onclick = () => S?.answer && send('chat', { name: $('tName').value, text: S.answer.mode === 'mcq' ? 'ABCD'[S.answer.answerIdx] : S.answer.demo || S.answer.w });
 fetch('gifts').then((r) => r.json()).then((list) => {
   $('tGift').innerHTML = list.map((g) => `<option value="${g.diamonds}">${esc(g.name)} · ${g.diamonds} xu</option>`).join('') +
     '<option value="100">Quà vừa · 100 xu</option><option value="1000">Quà to · 1000 xu</option>';

@@ -46,7 +46,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Điểm tương tác (`onEngage` trong `server.js`, người dùng chốt 06/12/2026): LIKE / SHARE / FOLLOW của TikTok cộng điểm có trần (`ENGAGE`),
   vào cả điểm ngày và điểm lượt, hiện trong ô Câu trả lời (`f.engage`). Khán giả ảo (`sim.js`) cũng thả tim / chia sẻ / theo dõi.
 - Đã xoá (08/12/2026) mọi khung riêng của Migii: Bricky, Săn từ, Thế chữ, Đoán quốc kỳ, Hái từ, Nghe chép… cùng file dữ liệu, `gateway.js`, các `build_*.js` tiếng Anh, bot/sim/màn live/CSS của chúng. Cần xem lại thì `git show <commit đầu>:<file>`.
-  Còn giữ khung chung của engine (`class`, `quiz`, `reverse`, `listen`, `team`, `type`) nhưng kênh Hanzii không bật. `en_audio.js` và `dict.js` giữ lại vì `/api/say` đọc chữ không phải Hán và bộ che từ tục dùng `dict.che`.
+  Các khung chung của engine (`class` Lớp học, `quiz`, `reverse`, `listen`, `team` So găng, `type`) cũng đã xoá cùng chỗ ngồi, đội, chế độ `style` / `mode` và các ô chỉnh tương ứng ở `control.html`: server chỉ còn chương trình xoay vòng (`--program-order`), gồm `word`, `zhpinyin`, `zhhanzi`, `zhnghia`, `zhnghe`. `en_audio.js` và `dict.js` giữ lại vì `/api/say` đọc chữ không phải Hán và bộ che từ tục dùng `dict.che`.
 
 ## Giữ từ bản Migii
 
