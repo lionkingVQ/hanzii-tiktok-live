@@ -86,6 +86,19 @@ if (TOPIC_ID) {
   if (!k) { console.error(`Không có kênh chủ đề "${TOPIC_ID}" trong data/zh/topic/kenh.json`); process.exit(1); }
   TOPIC = k.ten;
 }
+// Hình minh hoạ kênh chủ đề (08/12/2026): data/zh/topic/<mã>-hinh.tsv, mỗi dòng "chữ Hán <TAB> emoji | tên file ảnh | #chữ".
+// Gửi trong s.q.pic: { e: emoji } | { src: 'img/zh/<mã>/<file>' } | { t: chữ }. Chỉ gửi lúc công bố (và lúc hỏi ở khung pinyin, đã cho sẵn nghĩa).
+const PICS = new Map();
+if (TOPIC_ID) {
+  try {
+    for (const l of fs.readFileSync(path.join(__dirname, `data/zh/topic/${TOPIC_ID}-hinh.tsv`), 'utf8').split(/\r?\n/)) {
+      const [w, h] = l.split('\t').map((x) => (x || '').trim());
+      if (!w || !h || w.startsWith('#')) continue;
+      PICS.set(w, h.startsWith('#') ? { t: h.slice(1) } : /\.(png|jpe?g|webp|svg)$/i.test(h) ? { src: `img/zh/${TOPIC_ID}/${h}` } : { e: h });
+    }
+  } catch {}
+}
+const picFor = (w, show) => (show && PICS.has(w) ? { pic: PICS.get(w) } : {});
 const BANK_FILE = path.resolve(__dirname, String(arg('bank-file', TOPIC_ID ? `data/zh/topic/${TOPIC_ID}/bank.json` : 'data/zh/bank.json')));
 const BANK_ALL = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8')).filter((x) => !EXCLUDE.has(x.w));
 const bankFor = (level) => (level === 'all' ? BANK_ALL : BANK_ALL.filter((x) => LEVELS[level]?.includes(x.cid)));
@@ -1204,6 +1217,7 @@ function publicState() {
         answer: rev ? round.answerIdx : null,
         votes: rev ? round.votes : null,
         m: rev || round.rev ? round.word.m : null,
+        ...picFor(round.word.w, rev),
         // khung Word: đáp án hiện A–D; wq.t = w2m | m2w | syn | ant; ansAudio = phát âm đáp án (khi công bố)
         ...(round.wq && { wq: round.wq, ansAudio: rev && ['m2w', 'syn', 'ant', 'fill', 'zhnghe'].includes(round.wq.t) ? audioUrl(round.options[round.answerIdx]) : rev && round.wq.t === 'py' ? audioUrl(round.word.w) : null }),
         ...(round.fill && { fill: { s: round.fill.s, ...(rev && fillReveal()) } }), // lời giải chỉ gửi khi công bố
@@ -1296,7 +1310,7 @@ function publicState() {
       // Khung gõ tiếng Trung: lúc hỏi chỉ gửi phần đề (chữ Hán / pinyin / nghĩa tuỳ khung), đáp án đủ gửi khi công bố
       const Z = round.zh, x = Z.x;
       s.q = { mode: 'zhtype', kind: Z.kind, n: [...x.w].length, slots: zhSlots(rev), audio: audioUrl(x.w), pos: x.pos || '',
-        hz: Z.kind !== 'hanzi' || rev ? x.w : null, py: Z.kind !== 'pinyin' || rev ? x.r : null, m: Z.kind !== 'nghia' || rev ? x.m : null, vi: rev ? x.vi : null };
+        hz: Z.kind !== 'hanzi' || rev ? x.w : null, py: Z.kind !== 'pinyin' || rev ? x.r : null, m: Z.kind !== 'nghia' || rev ? x.m : null, vi: rev ? x.vi : null, ...picFor(x.w, rev || Z.kind === 'pinyin') };
       s.winners = round.winners.length;
       s.prev = prev;
       s.board = gameBoard();

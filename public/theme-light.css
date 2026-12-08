@@ -887,3 +887,13 @@ html[data-theme="light"] #stage.fire .wrap.hunt .hchips { color: #ffe1c4; }
 html[data-theme="light"] #stage.fire .wrap.hunt .bb { background: transparent; box-shadow: none; animation: none; }
 html[data-theme="light"] #stage.fire .wrap.hunt .panel { padding: 0 30px 10px; }
 html[data-theme="light"] #stage.fire .wrap.hunt .panel h3 { margin: 0 -30px 4px; padding: 10px 30px 8px; }
+
+/* Hình minh hoạ từ (index.html renderPic, 08/12/2026): nhãn tròn trắng góc phải trên thẻ câu hỏi, bật lên lúc công bố */
+#pic { position: absolute; right: 64px; top: 250px; width: 210px; height: 210px; z-index: 6; display: none; place-items: center; pointer-events: none;
+  border-radius: 50%; background: #fff; box-shadow: 0 10px 0 rgba(44, 65, 109, .12), 0 0 0 8px rgba(255, 255, 255, .7); overflow: hidden; }
+#pic.on { display: grid; animation: picPop .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+#pic img { width: 86%; height: 86%; object-fit: contain; }
+#pic .e { font-size: 130px; line-height: 1; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+#pic .t { font-size: 72px; font-weight: 900; color: #2C416D; letter-spacing: -2px; }
+@keyframes picPop { from { opacity: 0; transform: scale(.3) rotate(-20deg); } to { opacity: 1; transform: rotate(6deg); } }
+#stage.racefull #pic { display: none; } /* màn đua máy bay phủ kín (khung Word) */

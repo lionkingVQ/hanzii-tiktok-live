@@ -21,6 +21,9 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
   Làm dễ kênh: `<mã>-chon.txt` (danh sách từ lên live), `them-nghia.tsv` (nghĩa thêm / hiển thị / pinyin sửa); dựng kho sinh `<mã>/danh-sach.md` để duyệt.
   Kênh `doi-song` (Đời sống hằng ngày, 08/12/2026): người dùng muốn độ khó thấp, chỉ từ HSK 1–2. Nguồn `src/doi-song.json` = hai sổ HSK 1 + HSK 2 (`data/zh/sheet`) ghép lại,
   `doi-song-chon.txt` chọn 142 từ cụ thể; bảng từ gửi người dùng ở Google Sheets "Hanzii Live · Từ vựng kênh Đời sống hằng ngày (HSK 1–2)" (bản sao để đọc, kho thật vẫn là file trong repo).
+  Hình minh hoạ (08/12/2026): `data/zh/topic/<mã>-hinh.tsv` (chữ Hán → emoji | file ảnh trong `public/img/zh/<mã>/` | `#chữ`), server đọc thẳng (`PICS`, `picFor`) và gửi `s.q.pic`
+  chỉ lúc công bố (khung pinyin: cả lúc hỏi, vì đã cho sẵn nghĩa; hiện sớm ở khung khác sẽ lộ đáp án). Màn live: `renderPic` + `#pic` (nhãn tròn góc phải, ẩn khi `racefull`).
+  Ảnh thiếu emoji tạo bằng Canva AI (tài khoản Canva của người dùng, kiểu "flat cartoon icon, plain white background"); trang duyệt: artifact "Hình minh hoạ · Đời sống hằng ngày".
   Làm từng chủ đề một, chủ đề trước được người dùng duyệt mới sang chủ đề sau (Con vật xong trước, rồi Giấc ngủ, Món ăn).
   `word.json` đổi thứ tự đáp án mỗi lần dựng: chỉ commit file của kênh vừa sửa.
 - Live trên Windows: `live.ps1` (PowerShell 5.1: tên biến không phân biệt hoa thường, vòng lặp server truyền bằng `-EncodedCommand`, log ghi qua `cmd` để giữ UTF-8).

@@ -925,6 +925,7 @@
   <div id="hurry"></div>
   <div id="dash"><div class="lv"><i style="--x:120px;--y:1000px;--d:0.39s;--r:-90deg"></i><i style="--x:200px;--y:990px;--d:0.50s;--r:-23deg"></i><i style="--x:290px;--y:1160px;--d:0.62s;--r:44deg"></i><i style="--x:370px;--y:950px;--d:0.72s;--r:-69deg"></i><i style="--x:450px;--y:1120px;--d:0.83s;--r:-2deg"></i><i style="--x:540px;--y:910px;--d:0.95s;--r:65deg"></i><i style="--x:620px;--y:1080px;--d:1.06s;--r:-48deg"></i><i style="--x:700px;--y:1070px;--d:1.16s;--r:19deg"></i><i style="--x:790px;--y:1040px;--d:1.28s;--r:86deg"></i><i style="--x:870px;--y:1030px;--d:1.39s;--r:-27deg"></i><i style="--x:950px;--y:1000px;--d:1.50s;--r:40deg"></i><i style="--x:1030px;--y:990px;--d:1.61s;--r:-73deg"></i></div><div class="pd"><i class="sh"></i><div class="hop"><img src="img/panda-chao.png" alt=""></div></div></div>
   <div id="embers"></div>
+  <div id="pic"></div>
   <div id="boost"><div class="bn"><div class="hop"><img src="img/panda-chao.png" alt=""></div></div><div class="bt">TĂNG TỐC</div><div class="bs">Ván cuối · từ <b>5 chữ</b> · đổi <b>1 hoặc 2 chữ</b></div></div>
   <div id="moment"></div>
   <div id="aibox"><img src="img/panda-chao.png" alt="" style="object-fit:contain"><div class="tx"><div class="q"></div><div class="a"></div></div></div>
@@ -1444,6 +1445,7 @@ function render() {
   const s = state;
   if (pendingReload && (!s || ['idle', 'break', 'podium'].includes(s.phase))) return location.reload();
   if (!s || s.phase === 'idle') return;
+  renderPic(s);
   const scrNow = ['break', 'podium', 'outro'].includes(s.phase) ? s.phase : 'play';
   if (skinTr && skinHold(scrNow)) return;
   if (skinFin && skinFinHold(s, scrNow)) return;
@@ -1555,6 +1557,19 @@ function render() {
 // ---- Bản Hanzii: khung gõ tiếng Trung (Gõ pinyin · Viết chữ Hán · Đoán nghĩa) ----
 // s.q.kind: pinyin = đề là chữ Hán + nghĩa · hanzi = đề là nghĩa + pinyin · nghia = đề là chữ Hán + pinyin. s.q.slots: ô gợi ý (như Đoán emoji).
 const ZH_HOW = { pinyin: 'Gõ <b>pinyin</b> vào bình luận · không cần dấu thanh', hanzi: 'Gõ <b>chữ Hán</b> vào bình luận · sai thì gõ lại', nghia: 'Gõ <b>nghĩa tiếng Việt</b> · có dấu hay không đều được' };
+// Hình minh hoạ từ (08/12/2026, kênh chủ đề có <mã>-hinh.tsv): server gửi s.q.pic lúc công bố (và lúc hỏi khung pinyin).
+// Nhãn tròn góc phải trên thẻ câu hỏi; emoji vẽ bằng font emoji của máy, ảnh Canva nằm ở img/zh/<mã>/.
+function renderPic(s) {
+  const el = $('pic'), p = s.phase === 'question' || s.phase === 'reveal' ? s.q?.pic : null;
+  const key = p ? JSON.stringify(p) : '';
+  if (renderPic.k === key) return;
+  renderPic.k = key;
+  el.className = '';
+  if (!p) return;
+  el.innerHTML = p.src ? `<img src="${esc(p.src)}" alt="">` : p.e ? `<span class="e">${esc(p.e)}</span>` : `<span class="t">${esc(p.t)}</span>`;
+  void el.offsetWidth;
+  el.className = 'on';
+}
 function renderZh(s) {
   const rev = s.phase === 'reveal', q = s.q, K = q.kind;
   const big = K === 'hanzi' && !rev ? q.m.charAt(0).toUpperCase() + q.m.slice(1) : q.hz;
