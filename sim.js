@@ -48,18 +48,20 @@ const later = (sec, fn) => timers.push(setTimeout(fn, (sec + finG) * 1000));
       const roundSec = round.sec;
       if (round.mode === 'mcq') {
         for (const u of crowd) {
-          if (Math.random() < 0.15) continue;
-          const right = Math.random() < u.skill + 0.3;
+          // 08/12/2026: khán giả ảo chơi kém và chậm như bot của live thật (bots.js): ~40% đúng, trả lời sau nửa thời gian câu
+          if (Math.random() < 0.35) continue;
+          const right = Math.random() < u.skill * 0.6 + 0.15;
           const k = right ? round.answerIdx : pick([0, 1, 2, 3].filter((i) => i !== round.answerIdx));
-          later(rand(2, roundSec - 1), () => onChat(u, 'ABCD'[k]));
+          later(Math.random() < 0.2 ? rand(0.4, 0.6) * roundSec : rand(0.55 * roundSec, roundSec - 1), () => onChat(u, 'ABCD'[k]));
           if (Math.random() < 0.1) later(rand(1, roundSec), () => onChat(u, pick(CHATTER)));
         }
         return;
       }
       for (const u of crowd) {
         // Người giỏi trả lời sớm; người khác chờ gợi ý (35% / 70% thời gian).
-        if (Math.random() < u.skill) {
-          const at = Math.random() < 0.5 ? rand(3, roundSec * 0.4) : rand(roundSec * 0.35, roundSec * 0.95);
+        // 08/12/2026: ~30% gõ đúng và muộn (chờ gợi ý), như bot của live thật
+        if (Math.random() < u.skill * 0.5 + 0.05) {
+          const at = rand(roundSec * 0.55, roundSec * 0.95);
           later(at, () => onChat(u, w));
         } else if (Math.random() < 0.5) {
           // người chưa giỏi gõ sai (hiện ✗ chưa đúng)
