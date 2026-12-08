@@ -35,6 +35,11 @@ if (cmd === 'rec') {
   fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true });
   for (const f of fs.readdirSync(path.join(pub, 'icons'))) fs.copyFileSync(path.join(pub, 'icons', f), path.join(OUT, 'icons', f));
   fs.copyFileSync(path.join(pub, 'kich-ban.js'), path.join(OUT, 'kich-ban.js'));
+  // Kênh chủ đề (DEMO_TOPIC=<mã>, mặc định con-vat): tên kênh ở màn giới thiệu + ảnh minh hoạ public/img/zh/<mã>/ (s.q.pic)
+  const TOPIC = process.env.DEMO_TOPIC || 'con-vat';
+  const KENH = (JSON.parse(fs.readFileSync(path.join(__dirname, 'data/zh/topic/kenh.json'), 'utf8'))[TOPIC] || {}).ten || TOPIC;
+  const picDir = path.join(pub, 'img/zh', TOPIC);
+  if (fs.existsSync(picDir)) fs.cpSync(picDir, path.join(OUT, 'img/zh', TOPIC), { recursive: true });
 
   // Bản ghi: bỏ tin trùng hệt tin trước (giảm dung lượng), đưa mốc đầu về 0
   const rec = JSON.parse(fs.readFileSync(a, 'utf8'));
@@ -119,11 +124,11 @@ if (cmd === 'rec') {
   <div style="background:#fff;border-radius:28px;padding:36px 40px;max-width:min(88vw,560px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)">
     <img src="img/panda-chao.png" alt="" style="width:120px;height:120px;object-fit:contain">
     <div style="font-size:28px;font-weight:900;color:#2C416D;margin:8px 0 6px">Demo game live Hanzii</div>
-    <div style="font-size:17px;color:#445;line-height:1.5">Kênh <b>Con vật</b>: đố từ vựng tiếng Trung trên TikTok LIVE.<br>Người xem trả lời bằng bình luận (A–D, pinyin, nghĩa tiếng Việt).<br>Bản này phát lại một phiên chơi với khán giả ảo.</div>
+    <div style="font-size:17px;color:#445;line-height:1.5">Kênh <b>${KENH}</b>: đố từ vựng tiếng Trung trên TikTok LIVE.<br>Người xem trả lời bằng bình luận (A–D, pinyin, nghĩa tiếng Việt).<br>Bản này phát lại một phiên chơi với khán giả ảo.</div>
     <div style="margin-top:22px;display:inline-block;background:#BA2127;color:#fff;font-size:20px;font-weight:800;padding:14px 34px;border-radius:999px">▶ Xem demo (bật tiếng)</div>
   </div></div>`;
   let html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
-  html = html.replace('<title>Đố từ vựng tiếng Trung · Hanzii</title>', '<title>Demo Hanzii Live · Con vật</title>');
+  html = html.replace('<title>Đố từ vựng tiếng Trung · Hanzii</title>', `<title>Demo Hanzii Live · ${KENH}</title>`);
   html = html.replace('<script src="kich-ban.js"></script>', replay + '\n<script src="kich-ban.js"></script>');
   html = html.replace(/<body([^>]*)>/, (m) => m + '\n' + intro);
   // file tiếng tạo sẵn + lời dẫn chọn theo hạt giống (xem đoạn phát lại ở trên)
