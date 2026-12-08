@@ -5,26 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Điều khiển · Đố từ HSK</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- font tải không chặn: mạng chậm thì trang vẫn chạy ngay, không kẹt "đang nối…" -->
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="fonts/nunito.css">
 <style>
   :root {
     color-scheme: light;
-    --bg: #eaf1ef; --panel: #ffffff; --panel2: #e4edea; --line: #d6e3e0; --text: #10201e; --muted: #5b716d;
-    --orange: #ffb347; --green: #48bcaa; --pink: #ff9fbd; --yellow: #ffd34d; --cyan: #7ad3f0; --red: #c53030;
+    --bg: #f2f2f2; --panel: #ffffff; --panel2: #e3ecf6; --line: #e5e5e5; --text: #1f1f1f; --muted: #6e6e6e;
+    --orange: #ffb347; --green: #527bbe; --pink: #ff9fbd; --yellow: #ffd34d; --cyan: #7ad3f0; --red: #c53030;
     /* bản đậm của các màu nhấn, dùng cho chữ trên nền sáng */
-    --orange-t: #b45f00; --green-t: #1c7a6c; --pink-t: #b8164f; --yellow-t: #8a6100; --cyan-t: #0b6d8f;
+    --orange-t: #b45f00; --green-t: #2c416d; --pink-t: #b8164f; --yellow-t: #8a6100; --cyan-t: #0b6d8f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font: 600 14px/1.4 'Be Vietnam Pro', system-ui, sans-serif; min-height: 100vh; }
-  .ko { font-family: 'Be Vietnam Pro', sans-serif; }
+  body { background: var(--bg); color: var(--text); font: 600 14px/1.4 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', system-ui, sans-serif; min-height: 100vh; }
+  .ko { font-family: 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', sans-serif; }
   header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line);
            position: sticky; top: 0; background: var(--bg); z-index: 5; }
   header h1 { font-size: 17px; font-weight: 800; margin-right: auto; }
   header h1 b { color: var(--orange-t); }
   .chip { padding: 5px 11px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .chip.ok { background: rgba(28,122,108,.13); color: var(--green-t); }
+  .chip.ok { background: rgba(44,65,109,.13); color: var(--green-t); }
   .chip.bad { background: rgba(197,48,48,.11); color: var(--red); }
   .chip.warn { background: rgba(138,97,0,.13); color: var(--yellow-t); }
   .chip.click { cursor: pointer; text-decoration: underline dotted; }
@@ -33,7 +32,7 @@
   /* Màn hẹp / điện thoại: nút điều khiển lên đầu, xem trước xuống dưới và nhỏ lại */
   @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 10px; } .preview { max-width: 260px; margin: 0 auto; } }
   .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(16,32,30,.05); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(31,31,31,.05); }
   .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; gap: 8px; }
   .card h2 small { text-transform: none; letter-spacing: 0; }
 
@@ -45,7 +44,7 @@
   .where { margin-left: 8px; color: var(--muted); font-weight: 700; }
   .mean { margin-top: 10px; font-size: 26px; font-weight: 800; }
   .ans { margin-top: 4px; font-size: 34px; font-weight: 900; color: var(--green-t); }
-  .ans small { font: 700 17px 'Be Vietnam Pro'; color: var(--muted); margin-left: 8px; }
+  .ans small { font: 700 17px 'Nunito'; color: var(--muted); margin-left: 8px; }
   .meta { margin-top: 6px; color: var(--muted); font-size: 13px; }
   .clock { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; position: relative;
            background: conic-gradient(var(--orange) var(--p, 0%), var(--panel2) 0); }
@@ -57,7 +56,7 @@
 
   /* nút */
   .btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
-  button { font: 700 14px 'Be Vietnam Pro', system-ui; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+  button { font: 700 14px 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', system-ui; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
            border-radius: 11px; padding: 11px 12px; cursor: pointer; text-align: center; }
   button:hover:not(:disabled) { border-color: var(--muted); }
   button:disabled { opacity: .35; cursor: not-allowed; }
@@ -71,7 +70,7 @@
   /* cấu hình */
   .cfg { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
   label.f { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 700; }
-  input, select { font: 700 15px 'Be Vietnam Pro', system-ui; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  input, select { font: 700 15px 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', system-ui; color: var(--text); background: var(--bg); border: 1px solid var(--line);
                   border-radius: 9px; padding: 8px 10px; width: 100%; }
   input[type=range] { padding: 0; accent-color: var(--orange); }
   .rangeval { color: var(--text); font-size: 15px; }
@@ -85,7 +84,7 @@
   /* bảng */
   .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 600px) { .boards { grid-template-columns: 1fr; } }
-  .row { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(16,32,30,.07); }
+  .row { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(31,31,31,.07); }
   .row .rk { width: 22px; color: var(--muted); font-weight: 800; text-align: right; }
   .row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row .pt { font-weight: 800; color: var(--orange-t); font-variant-numeric: tabular-nums; }

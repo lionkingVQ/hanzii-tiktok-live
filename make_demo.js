@@ -30,7 +30,7 @@ if (cmd === 'rec') {
   for (const f of fs.readdirSync(path.join(pub, 'img'))) if (/^(appicon|hanzii-logo|panda-[a-z-]+)\.png$|\.svg$/.test(f)) fs.copyFileSync(path.join(pub, 'img', f), path.join(OUT, 'img', f));
   for (const f of fs.readdirSync(path.join(pub, 'img/nen'))) if (/\.(png|svg)$/.test(f)) fs.copyFileSync(path.join(pub, 'img/nen', f), path.join(OUT, 'img/nen', f));
   fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
-  fs.copyFileSync(path.join(pub, 'fonts/MigiiSerif-Bold.ttf'), path.join(OUT, 'fonts/MigiiSerif-Bold.ttf'));
+  for (const f of fs.readdirSync(path.join(pub, 'fonts'))) fs.copyFileSync(path.join(pub, 'fonts', f), path.join(OUT, 'fonts', f));
   fs.copyFileSync(path.join(pub, 'theme-light.css'), path.join(OUT, 'theme-light.css'));
   fs.copyFileSync(path.join(pub, 'kich-ban.js'), path.join(OUT, 'kich-ban.js'));
 
