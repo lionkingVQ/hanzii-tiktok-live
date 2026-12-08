@@ -1,6 +1,7 @@
 # Hình minh hoạ kênh Đời sống hằng ngày (08/12/2026). Cột: chữ Hán <TAB> hình.
 # Hình là emoji (font emoji của máy chạy game), hoặc tên file trong public/img/zh/doi-song/ (ảnh Canva AI, nền trắng),
-# hoặc "#chữ" = thẻ chữ (vd số 1000). Từ không có dòng nào thì không hiện hình (từ trừu tượng như 今天, 明天).
+# hoặc "#chữ" = thẻ chữ (vd số 1000). Từ không có dòng nào thì không hiện hình.
+# Nhiều lựa chọn cách nhau dấu cách ("yi.png 1️⃣"): server dùng ảnh nếu file đã có, chưa có thì emoji sau nó (ảnh Canva vẽ xong là lên game ngay).
 # Gia đình: anh / chị / em / con vẽ cảnh có quan hệ, người được hỏi tô màu, người kia là bóng xám (emoji 👦👧 trùng nhau, dễ nhầm).
 # Hình chỉ hiện lúc công bố đáp án, và lúc hỏi ở khung Gõ pinyin (khung đó đã cho sẵn nghĩa) — hiện sớm sẽ lộ đáp án.
 爸爸	baba.png
@@ -19,22 +20,22 @@
 学生	xuesheng.png
 医生	yisheng.png
 司机	siji.png
-一	1️⃣
-二	2️⃣
-三	3️⃣
-四	4️⃣
-五	5️⃣
-六	6️⃣
-七	7️⃣
-八	8️⃣
-九	9️⃣
-十	🔟
-百	💯
-千	#1000
-早上	🌅
-中午	🕛
-晚上	🌃
-周末	🏖️
+一	yi.png 1️⃣
+二	er.png 2️⃣
+三	san.png 3️⃣
+四	si.png 4️⃣
+五	wu.png 5️⃣
+六	liu.png 6️⃣
+七	qi.png 7️⃣
+八	ba.png 8️⃣
+九	jiu.png 9️⃣
+十	shi.png 🔟
+百	bai.png 💯
+千	qian.png #1000
+早上	zaoshang.png 🌅
+中午	zhongwu.png 🕛
+晚上	wanshang.png 🌃
+周末	zhoumo.png 🏖️
 春天	chuntian.png
 夏天	xiatian.png
 秋天	qiutian.png
@@ -76,38 +77,38 @@
 水果	shuiguo.png
 鱼	yu.png
 肉	rou.png
-筷子	🥢
-碗	🥣
-好吃	😋
+筷子	kuaizi.png 🥢
+碗	wan.png 🥣
+好吃	haochi.png 😋
 饿	e.png
 渴	ke.png
-狗	🐶
-猫	🐱
-鸟	🐦
-鸡	🐔
-手	✋
-脚	🦶
-眼睛	👀
-嘴	👄
-头发	💇
-脸	🙂
-家	🏠
+狗	gou.png 🐶
+猫	mao.png 🐱
+鸟	niao.png 🐦
+鸡	ji.png 🐔
+手	shou.png ✋
+脚	jiao.png 🦶
+眼睛	yanjing.png 👀
+嘴	zui.png 👄
+头发	toufa.png 💇
+脸	lian.png 🙂
+家	jia.png 🏠
 房间	fangjian.png
-床	🛏️
+床	chuang.png 🛏️
 桌子	zhuozi.png
-椅子	🪑
-门	🚪
-电视	📺
-电脑	💻
-手机	📱
-衣服	👕
-鞋	👟
-书	📖
-笔	✏️
-书包	🎒
-钱	💰
-灯	💡
-学校	🏫
+椅子	yizi.png 🪑
+门	men.png 🚪
+电视	dianshi.png 📺
+电脑	diannao.png 💻
+手机	shouji.png 📱
+衣服	yifu.png 👕
+鞋	xie.png 👟
+书	shu1.png 📖
+笔	bi.png ✏️
+书包	shubao.png 🎒
+钱	qian1.png 💰
+灯	deng.png 💡
+学校	xuexiao.png 🏫
 医院	yiyuan.png
 商店	shangdian.png
 超市	chaoshi.png
@@ -119,26 +120,29 @@
 动物园	dongwuyuan.png
 汽车	qiche.png
 火车	huoche.png
-飞机	✈️
-出租车	🚕
-自行车	🚲
-地铁	🚇
-船	🚢
-睡觉	😴
-起床	⏰
-学习	📝
-工作	💼
-唱歌	🎤
-跑	🏃
-笑	😄
-哭	😭
-买	🛍️
-卖	🏷️
-洗澡	🛁
-喜欢	👍
-爱	❤️
-高兴	😊
-快	⚡
-慢	🐢
+飞机	feiji.png ✈️
+出租车	chuzuche.png 🚕
+自行车	zixingche.png 🚲
+地铁	ditie.png 🚇
+船	chuan.png 🚢
+睡觉	shuijiao.png 😴
+起床	qichuang.png ⏰
+学习	xuexi.png 📝
+工作	gongzuo.png 💼
+唱歌	changge.png 🎤
+跑	pao.png 🏃
+笑	xiao.png 😄
+哭	ku.png 😭
+买	mai.png 🛍️
+卖	mai1.png 🏷️
+洗澡	xizao.png 🛁
+喜欢	xihuan.png 👍
+爱	ai.png ❤️
+高兴	gaoxing.png 😊
+快	kuai.png ⚡
+慢	man.png 🐢
 漂亮	piaoliang.png
-累	😫
+累	lei.png 😫
+今天	jintian.png
+明天	mingtian.png
+昨天	zuotian.png

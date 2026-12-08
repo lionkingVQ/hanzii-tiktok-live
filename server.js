@@ -87,6 +87,8 @@ if (TOPIC_ID) {
   TOPIC = k.ten;
 }
 // Hình minh hoạ kênh chủ đề (08/12/2026): data/zh/topic/<mã>-hinh.tsv, mỗi dòng "chữ Hán <TAB> emoji | tên file ảnh | #chữ".
+// Một dòng ghi được nhiều lựa chọn cách nhau dấu cách, vd "yi.png 1️⃣": dùng ảnh nếu file đã có trong public/img/zh/<mã>/, chưa có thì lựa chọn sau.
+// Kiểm tra file lúc gửi câu hỏi nên ảnh Canva vẽ xong là lên game ngay, không phải khởi động lại server.
 // Gửi trong s.q.pic: { e: emoji } | { src: 'img/zh/<mã>/<file>' } | { t: chữ }. Chỉ gửi lúc công bố (và lúc hỏi ở khung pinyin, đã cho sẵn nghĩa).
 const PICS = new Map();
 if (TOPIC_ID) {
@@ -94,11 +96,14 @@ if (TOPIC_ID) {
     for (const l of fs.readFileSync(path.join(__dirname, `data/zh/topic/${TOPIC_ID}-hinh.tsv`), 'utf8').split(/\r?\n/)) {
       const [w, h] = l.split('\t').map((x) => (x || '').trim());
       if (!w || !h || w.startsWith('#')) continue;
-      PICS.set(w, h.startsWith('#') ? { t: h.slice(1) } : /\.(png|jpe?g|webp|svg)$/i.test(h) ? { src: `img/zh/${TOPIC_ID}/${h}` } : { e: h });
+      PICS.set(w, h.split(/\s+/).map((x) => (x.startsWith('#') ? { t: x.slice(1) } : /\.(png|jpe?g|webp|svg)$/i.test(x) ? { src: `img/zh/${TOPIC_ID}/${x}` } : { e: x })));
     }
   } catch {}
 }
-const picFor = (w, show) => (show && PICS.has(w) ? { pic: PICS.get(w) } : {});
+const picFor = (w, show) => {
+  const p = show && PICS.get(w)?.find((x) => !x.src || fs.existsSync(path.join(__dirname, 'public', x.src)));
+  return p ? { pic: p } : {};
+};
 const BANK_FILE = path.resolve(__dirname, String(arg('bank-file', TOPIC_ID ? `data/zh/topic/${TOPIC_ID}/bank.json` : 'data/zh/bank.json')));
 const BANK_ALL = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8')).filter((x) => !EXCLUDE.has(x.w));
 const bankFor = (level) => (level === 'all' ? BANK_ALL : BANK_ALL.filter((x) => LEVELS[level]?.includes(x.cid)));
