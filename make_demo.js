@@ -27,11 +27,13 @@ if (cmd === 'rec') {
   const pub = path.join(__dirname, 'public'), OUT = b;
   fs.mkdirSync(path.join(OUT, 'img/nen'), { recursive: true });
   // chỉ ảnh màn live Hanzii dùng
-  for (const f of fs.readdirSync(path.join(pub, 'img'))) if (/^(appicon|hanzii-logo|panda-[a-z-]+)\.png$|\.svg$/.test(f)) fs.copyFileSync(path.join(pub, 'img', f), path.join(OUT, 'img', f));
+  for (const f of fs.readdirSync(path.join(pub, 'img'))) if (/^(appicon|hanzii-logo|panda-[a-z-]+)\.png$|^hanzii-mark\.webp$|\.svg$/.test(f)) fs.copyFileSync(path.join(pub, 'img', f), path.join(OUT, 'img', f));
   for (const f of fs.readdirSync(path.join(pub, 'img/nen'))) if (/\.(png|svg)$/.test(f)) fs.copyFileSync(path.join(pub, 'img/nen', f), path.join(OUT, 'img/nen', f));
   fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
-  fs.copyFileSync(path.join(pub, 'fonts/MigiiSerif-Bold.ttf'), path.join(OUT, 'fonts/MigiiSerif-Bold.ttf'));
-  fs.copyFileSync(path.join(pub, 'theme-light.css'), path.join(OUT, 'theme-light.css'));
+  for (const f of fs.readdirSync(path.join(pub, 'fonts'))) fs.copyFileSync(path.join(pub, 'fonts', f), path.join(OUT, 'fonts', f));
+  for (const f of ['theme-light.css', 'hanzii-tokens.css', 'hanzii-icons.css', 'emoji-icons.js']) fs.copyFileSync(path.join(pub, f), path.join(OUT, f));
+  fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(pub, 'icons'))) fs.copyFileSync(path.join(pub, 'icons', f), path.join(OUT, 'icons', f));
   fs.copyFileSync(path.join(pub, 'kich-ban.js'), path.join(OUT, 'kich-ban.js'));
 
   // Bản ghi: bỏ tin trùng hệt tin trước (giảm dung lượng), đưa mốc đầu về 0

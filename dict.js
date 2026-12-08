@@ -85,17 +85,19 @@ const VN_CUM = new Set(['óc chó', 'đồ chó', 'thằng chó', 'súc vật', 
 const VN_CUM_A = new Set(['oc cho', 'suc vat', 'suc sinh', 'khon nan', 'mat day', 'dit me', 'du ma', 'du me', 'vai lon', 'cam mom', 'im mom', 'dau buoi', 'mat lon']);
 // Tiếng Anh viết dính / biến thể (fucking, bullshit, dickhead…): chứa gốc tục là che
 const EN_GOC = /fuck|shit|bitch|cunt|dick|nigg|fagg|whore|slut|asshole|bastard|motherf/;
+const zhTuc = require('./zh_tuc'); // từ tục tiếng Trung: chữ Hán + pinyin (xem đầu file zh_tuc.js)
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
-const tokBad = (low, a) => (/^[a-z]+$/.test(low) && (exports.isBanned(low) || EN_GOC.test(low))) || VN_TU.has(low) || VN_TAT.has(a);
+// Token toàn âm tiết pinyin (die, hate, shitang…) là pinyin của đáp án, không phải tiếng Anh: bỏ qua luật từ cấm tiếng Anh. Từ tục pinyin: zhTuc.pyTok.
+const tokBad = (low, a) => zhTuc.pyTok(low) || (/^[a-z]+$/.test(low) && !zhTuc.isPinyin(low) && (exports.isBanned(low) || EN_GOC.test(low))) || VN_TU.has(low) || VN_TAT.has(a);
 exports.che = (text) => {
-  const s = String(text || '').normalize('NFC').replace(/\u{1F595}[\u{1F3FB}-\u{1F3FF}]?/gu, '*****'); // 🖕
+  const s = zhTuc.maskHan(String(text || '').normalize('NFC').replace(/\u{1F595}[\u{1F3FB}-\u{1F3FF}]?/gu, '*****')); // 🖕; chữ Hán tục thành ***** trước khi tách từ
   const T = [...s.matchAll(/[\p{L}\p{N}]+/gu)].map((m) => ({ i: m.index, j: m.index + m[0].length, n: m[0].length, low: m[0].toLowerCase(), a: fold(m[0]) }));
   const hit = T.map((x) => tokBad(x.low, x.a));
   for (let k = 0; k < T.length; k++) {
     for (const n of [3, 2]) {
       const seg = T.slice(k, k + n);
       if (seg.length < n) continue;
-      if (VN_CUM.has(seg.map((x) => x.low).join(' ')) || VN_CUM_A.has(seg.map((x) => x.a).join(' '))) for (let q = k; q < k + n; q++) hit[q] = true;
+      if (VN_CUM.has(seg.map((x) => x.low).join(' ')) || VN_CUM_A.has(seg.map((x) => x.a).join(' ')) || zhTuc.pyCum(seg.map((x) => x.low))) for (let q = k; q < k + n; q++) hit[q] = true;
     }
   }
   // chữ rời để lách lọc: "đ.m", "v c l", "f u c k"
@@ -108,6 +110,7 @@ exports.che = (text) => {
     }
     k = e + 1;
   }
+  for (let k = 1; k < T.length; k++) if (T[k].low === 'cút' && T[k - 1].low === 'chim') hit[k] = false; // chim cút (con chim), không phải chửi
   let out = '', pos = 0;
   for (let q = 0; q < T.length; q++) {
     if (!hit[q]) continue;

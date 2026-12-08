@@ -16,7 +16,7 @@ function interest(text) {
   if (/^[a-z'\-\s]{2,14}$/.test(t)) return 0; // đoán đáp án (1–2 từ tiếng Anh) — không phải để AI đáp
   let s = 1;
   if (/\?|là gì|nghĩa|sao|thế nào|như nào|cách|tại sao|why|how|what/.test(t)) s += 3;
-  if (/\b(bot|ad|admin|ninja|migii|mc|thầy|cô ơi|chị ơi|anh ơi|em ơi)\b/.test(t)) s += 3;
+  if (/\b(bot|ad|admin|panda|hanzii|mc|thầy|cô ơi|chị ơi|anh ơi|em ơi)\b/.test(t)) s += 3;
   if (/gợi ý|khó|dễ|app|tải|học|hsk|pinyin|chữ hán|thanh điệu|ngữ pháp|từ vựng|điểm|tiếng trung/.test(t)) s += 2;
   if (/xin chào|hello|hi |chào/.test(t)) s += 1;
   return s;
