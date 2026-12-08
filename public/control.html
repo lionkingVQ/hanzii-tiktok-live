@@ -7,14 +7,16 @@
 <title>Điều khiển · Đố từ HSK</title>
 <!-- font tải không chặn: mạng chậm thì trang vẫn chạy ngay, không kẹt "đang nối…" -->
 <link rel="stylesheet" href="fonts/nunito.css">
+<link rel="stylesheet" href="hanzii-tokens.css">
 <link rel="stylesheet" href="hanzii-icons.css">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f2f2f2; --panel: #ffffff; --panel2: #e3ecf6; --line: #e5e5e5; --text: #1f1f1f; --muted: #6e6e6e;
-    --orange: #ffb347; --green: #527bbe; --pink: #ff9fbd; --yellow: #ffd34d; --cyan: #7ad3f0; --red: #c53030;
+    /* bảng màu Hanzii (hanzii-tokens.css): navy là màu chính, đỏ thương hiệu làm điểm nhấn, xanh trời phụ */
+    --bg: var(--hz-surface-2); --panel: #ffffff; --panel2: var(--hz-surface); --line: #d7e1ef; --text: var(--hz-navy-900); --muted: #6b7694;
+    --orange: var(--hz-navy-900); --green: var(--hz-navy-500); --pink: var(--hz-brand); --yellow: var(--hz-sky); --cyan: var(--hz-sky); --red: #cd3535;
     /* bản đậm của các màu nhấn, dùng cho chữ trên nền sáng */
-    --orange-t: #b45f00; --green-t: #2c416d; --pink-t: #b8164f; --yellow-t: #8a6100; --cyan-t: #0b6d8f;
+    --orange-t: var(--hz-brand); --green-t: var(--hz-navy-900); --pink-t: var(--hz-brand); --yellow-t: var(--hz-brand); --cyan-t: var(--hz-navy-700);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font: 600 14px/1.4 'Nunito', 'Noto Sans SC','PingFang SC','Microsoft YaHei', system-ui, sans-serif; min-height: 100vh; }
@@ -25,8 +27,8 @@
   header h1 b { color: var(--orange-t); }
   .chip { padding: 5px 11px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
   .chip.ok { background: rgba(44,65,109,.13); color: var(--green-t); }
-  .chip.bad { background: rgba(197,48,48,.11); color: var(--red); }
-  .chip.warn { background: rgba(138,97,0,.13); color: var(--yellow-t); }
+  .chip.bad { background: rgba(205,53,53,.11); color: var(--red); }
+  .chip.warn { background: rgba(186,33,39,.10); color: var(--yellow-t); }
   .chip.click { cursor: pointer; text-decoration: underline dotted; }
   a.chip.stats { color: var(--green-t); text-decoration: none; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 16px; max-width: 1280px; margin: 0 auto; }
@@ -40,20 +42,20 @@
   /* hiện trạng */
   .now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
   .phase { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; background: var(--panel2); }
-  .phase.question { background: var(--orange); color: #111; } .phase.reveal { background: var(--green); color: #052; }
-  .phase.podium { background: var(--yellow); color: #111; } .phase.break { background: var(--cyan); color: #022; } .phase.outro { background: var(--pink); }
+  .phase.question { background: var(--orange); color: #fff; } .phase.reveal { background: var(--green); color: #fff; }
+  .phase.podium { background: var(--yellow); color: var(--hz-navy-900); } .phase.break { background: var(--hz-surface); color: var(--hz-navy-700); } .phase.outro { background: var(--pink); color: #fff; }
   .where { margin-left: 8px; color: var(--muted); font-weight: 700; }
   .mean { margin-top: 10px; font-size: 26px; font-weight: 800; }
   .ans { margin-top: 4px; font-size: 34px; font-weight: 900; color: var(--green-t); }
   .ans small { font: 700 17px 'Nunito'; color: var(--muted); margin-left: 8px; }
   .meta { margin-top: 6px; color: var(--muted); font-size: 13px; }
   .clock { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; position: relative;
-           background: conic-gradient(var(--orange) var(--p, 0%), var(--panel2) 0); }
+           background: conic-gradient(var(--hz-navy-900) var(--p, 0%), var(--panel2) 0); }
   .clock::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--panel); }
   .clock b { position: relative; font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; }
   .clock.paused b { color: var(--yellow-t); font-size: 28px; }
   .progress { margin-top: 14px; height: 8px; border-radius: 99px; background: var(--panel2); overflow: hidden; }
-  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--pink)); width: 0; transition: width .3s; }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--hz-navy-900), var(--hz-sky)); width: 0; transition: width .3s; }
 
   /* nút */
   .btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
@@ -61,9 +63,9 @@
            border-radius: 11px; padding: 11px 12px; cursor: pointer; text-align: center; }
   button:hover:not(:disabled) { border-color: var(--muted); }
   button:disabled { opacity: .35; cursor: not-allowed; }
-  button.primary { background: var(--orange); color: #111; border-color: var(--orange); }
-  button.go { background: var(--green); color: #052; border-color: var(--green); }
-  button.danger { background: transparent; color: var(--red); border-color: rgba(197,48,48,.45); }
+  button.primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+  button.go { background: var(--green); color: #fff; border-color: var(--green); }
+  button.danger { background: transparent; color: var(--red); border-color: rgba(205,53,53,.45); }
   .kbd { display: block; font-size: 11px; opacity: .6; font-weight: 600; margin-top: 2px; }
 
   .restart { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
@@ -88,10 +90,10 @@
   .row { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(31,31,31,.07); }
   .row .rk { width: 22px; color: var(--muted); font-weight: 800; text-align: right; }
   .row .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .pt { font-weight: 800; color: var(--orange-t); font-variant-numeric: tabular-nums; }
+  .row .pt { font-weight: 800; color: var(--hz-navy-900); font-variant-numeric: tabular-nums; }
   .row .sm { color: var(--muted); font-size: 12px; }
   .empty { color: var(--muted); padding: 6px 0; }
-  .x2 { font-size: 10px; background: var(--pink); border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
+  .x2 { font-size: 10px; background: var(--hz-brand); color: #fff; border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
 
   /* bình luận */
   #feed { max-height: 330px; overflow-y: auto; display: flex; flex-direction: column-reverse; }
@@ -142,8 +144,8 @@
       </div>
       <div class="progress"><i id="prog"></i></div>
       <div class="btns">
-        <button id="bPause">⏸ Tạm dừng<span class="kbd">Space</span></button>
-        <button id="bNext" class="primary">⏭ Tiếp<span class="kbd">N</span></button>
+        <button id="bPause"><span class="lbl">⏸ Tạm dừng</span><span class="kbd">Space</span></button>
+        <button id="bNext" class="primary"><span class="lbl">⏭ Tiếp</span><span class="kbd">N</span></button>
         <button id="bReplace">🔄 Đổi từ khác<span class="kbd">R</span></button>
         <button id="bExtend">➕ Thêm 10 giây<span class="kbd">E</span></button>
         <button id="bEnd">🏁 Kết thúc lượt → vinh danh</button>
@@ -314,10 +316,10 @@ function render() {
   // nút theo pha
   const live = ph !== 'outro';
   $('bPause').disabled = !live;
-  $('bPause').firstChild.textContent = s.paused ? '▶ Tiếp tục ' : '⏸ Tạm dừng ';
+  $('bPause').querySelector('.lbl').textContent = s.paused ? '▶ Tiếp tục ' : '⏸ Tạm dừng ';
   $('bPause').className = s.paused ? 'go' : '';
   $('bNext').disabled = !live;
-  $('bNext').firstChild.textContent = { question: '⏭ Công bố đáp án ', reveal: g && g.qNo >= g.total ? '🏆 Sang vinh danh ' : '⏭ Câu tiếp ', podium: '⏭ Sang màn chờ ', teach: '⏭ Từ tiếp / kiểm tra ', break: '▶ Bắt đầu lượt ' }[ph] || '⏭ Tiếp ';
+  $('bNext').querySelector('.lbl').textContent = { question: '⏭ Công bố đáp án ', reveal: g && g.qNo >= g.total ? '🏆 Sang vinh danh ' : '⏭ Câu tiếp ', podium: '⏭ Sang màn chờ ', teach: '⏭ Từ tiếp / kiểm tra ', break: '▶ Bắt đầu lượt ' }[ph] || '⏭ Tiếp ';
   $('bReplace').disabled = ph !== 'question';
   $('tAnswer').title = s.answer?.mode === 'mcq' ? 'Gửi số đáp án đúng' : 'Gửi đáp án đúng';
   $('bExtend').disabled = !live || ph === 'reveal' && false;

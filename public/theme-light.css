@@ -1096,3 +1096,8 @@ html[data-theme="light"] .site img.ic { border-radius: 0; width: 68px; height: 6
 
 /* tên dài ở hạng 2 / 3 (hai dòng) không đè lên hàng điểm */
 html #stage #podiumScr .pstep.s2 .pbase .nm.long, html #stage #podiumScr .pstep.s3 .pbase .nm.long { font-size: 24px; line-height: 1.05; margin-top: 6px; margin-bottom: 4px; }
+
+/* độ bo góc thống nhất, gần web Hanzii (thẻ 16–20px ở khổ điện thoại 540 = 32–40 trên sân 1080): khung câu hỏi 48, ô bảng điểm / câu trả lời và dải đua 36; đầu trang và nút đáp án vẫn bo tròn hẳn */
+html[data-theme="light"] .bb, html[data-theme="light"] #stage .bb, html[data-theme="light"] #stage.race:not(.fire) .bb, html[data-theme="light"] .wrap.room .bb { border-radius: 48px; }
+html[data-theme="light"] .panel, html[data-theme="light"] #stage:not(.fire) .panel, html[data-theme="light"] #stage.race .panel, html[data-theme="light"] #stage.fire .panel { border-radius: 36px; }
+html[data-theme="light"] #stage.race #strip { border-radius: 36px; }
