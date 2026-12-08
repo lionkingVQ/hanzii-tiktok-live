@@ -13,6 +13,7 @@
     "demo:giac-ngu": "node server.js --sim --program-order word,zhpinyin,zhnghe,zhnghia --topic giac-ngu",
     "demo:mon-an": "node server.js --sim --program-order word,zhpinyin,zhnghe,zhnghia --topic mon-an",
     "demo:con-vat": "node server.js --sim --program-order word,zhpinyin,zhnghe,zhnghia --topic con-vat",
+    "demo:doi-song": "node server.js --sim --program-order word,zhpinyin,zhnghe,zhnghia --topic doi-song",
     "build:zh": "node build_zh.js && node build_zh.js --topic giac-ngu && node build_zh.js --topic mon-an && node build_zh.js --topic con-vat",
     "demo:bot": "node server.js --autostart --tag demo-bot",
     "live": "./go_live.sh studio",

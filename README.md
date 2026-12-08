@@ -44,6 +44,7 @@ Cùng 5 khung chơi như kênh HSK, kho từ lấy từ một sổ tay chủ đ�
 | Giấc ngủ (`giac-ngu`) | Từ vựng chủ đề giấc ngủ | 163 | `npm run demo:giac-ngu` |
 | Món ăn (`mon-an`) | tu_vung_ve_mon_an | 429 | `npm run demo:mon-an` |
 | Con vật (`con-vat`) | tu_vung_chu_de_con_vat_dong_vat | 137 (đã chọn lọc) | `npm run demo:con-vat` |
+| Đời sống hằng ngày (`doi-song`) | Từ vựng HSK 1 + HSK 2 (chọn từ dễ) | 142 (HSK 1–2, đã chọn lọc) | `npm run demo:doi-song` |
 
 Server: `--topic <mã>` tự dùng `data/zh/topic/<mã>/bank.json` + `word.json`, `--level all`, file điểm riêng từng kênh.
 Thêm kênh: thêm dòng vào `data/zh/topic/kenh.json`, chép sổ (chỉ đọc) về `data/zh/topic/src/<mã>.json`, chạy `node build_zh.js --topic <mã>`,
@@ -78,10 +79,10 @@ Hiện có 1252 từ (HSK 1: 504, HSK 2: 748).
 
 Giống bản Migii (script viết cho **macOS** và TikTok LIVE Studio): điền `.env` theo `.env.example`, chạy `./go_live.sh studio`,
 trong LIVE Studio chọn nguồn chụp cửa sổ "Đố từ vựng tiếng Trung · Hanzii" (hoặc OBS Virtual Camera), bấm Go LIVE rồi bấm **▶ Bắt đầu**.
-**Trên Windows:** `.live.ps1 <kênh>` (kênh: `hsk12`, `giac-ngu`, `mon-an`, `con-vat`). Script chạy server đọc bình luận của tài khoản TikTok
+**Trên Windows:** `.live.ps1 <kênh>` (kênh: `hsk12`, `giac-ngu`, `mon-an`, `con-vat`, `doi-song`). Script chạy server đọc bình luận của tài khoản TikTok
 (`TIKTOK_USER` hoặc `TIKTOK_USER_MON_AN`… trong `.env`, chỉ cần tên @, không cần mật khẩu), mở cửa sổ game dọc và màn điều khiển.
 Trong LIVE Studio chụp cửa sổ "Đố từ vựng tiếng Trung · Hanzii", bấm Go LIVE rồi bấm **▶ Bắt đầu**. Thử khung trước: `.live.ps1 mon-an -Sim`.
-Tắt: `.live.ps1 mon-an -Stop` (hiện màn cảm ơn ~20 giây rồi tắt). Mỗi kênh một cổng (8788, 8801–8803) nên chạy được nhiều kênh cùng lúc,
+Tắt: `.live.ps1 mon-an -Stop` (hiện màn cảm ơn ~20 giây rồi tắt). Mỗi kênh một cổng (8788, 8801–8804) nên chạy được nhiều kênh cùng lúc,
 nhưng mỗi kênh cần một tài khoản TikTok riêng.
 
 ## Các file chính

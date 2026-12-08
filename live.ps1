@@ -4,7 +4,7 @@
 #   .\live.ps1 mon-an -Sim     → như trên nhưng khán giả ảo, để canh khung trong LIVE Studio trước khi lên sóng
 #   .\live.ps1 mon-an -Stop    → tắt server và cửa sổ game của kênh đó
 #
-# Kênh: hsk12, giac-ngu, mon-an, con-vat. Mỗi kênh một cổng riêng nên chạy được nhiều kênh cùng lúc
+# Kênh: hsk12, giac-ngu, mon-an, con-vat, doi-song. Mỗi kênh một cổng riêng nên chạy được nhiều kênh cùng lúc
 # (mỗi kênh cần một tài khoản TikTok riêng: một tài khoản chỉ phát được một phiên live).
 #
 # Tài khoản TikTok (tên @, KHÔNG cần mật khẩu) đặt trong .env:
@@ -12,7 +12,7 @@
 #   TIKTOK_USER_MON_AN=ten_kenh_mon_an     (tuỳ chọn, ưu tiên hơn TIKTOK_USER cho kênh mon-an)
 # Đăng nhập LIVE Studio và bấm Go LIVE là việc của người phụ trách tài khoản; script chỉ chạy game và đọc bình luận công khai.
 param(
-  [Parameter(Mandatory = $true, Position = 0)][ValidateSet('hsk12', 'giac-ngu', 'mon-an', 'con-vat')][string]$Kenh,
+  [Parameter(Mandatory = $true, Position = 0)][ValidateSet('hsk12', 'giac-ngu', 'mon-an', 'con-vat', 'doi-song')][string]$Kenh,
   [switch]$Sim,
   [switch]$Stop,
   [switch]$NoWindow, # chỉ (bật lại) server, không mở / không đóng cửa sổ game
@@ -29,6 +29,7 @@ $CFG = @{
   'giac-ngu' = @{ Port = 8801; Args = $PROG + '--topic', 'giac-ngu' }
   'mon-an'   = @{ Port = 8802; Args = $PROG + '--topic', 'mon-an' }
   'con-vat'  = @{ Port = 8803; Args = $PROG + '--topic', 'con-vat' }
+  'doi-song' = @{ Port = 8804; Args = $PROG + '--topic', 'doi-song' }
 }[$Kenh]
 $PORT = $CFG.Port
 $PIDFILE = "data/server-$Kenh.pid"

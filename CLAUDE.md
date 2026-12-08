@@ -19,6 +19,8 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
   `node build_zh.js --topic <mã>` → `data/zh/topic/<mã>/`. Server `--topic <mã>`: kho, file Word, `--level all`, tag điểm theo mã; `publicState.topic` = tên chủ đề
   (đầu màn "Chủ đề: …", màn chờ). Dòng sai trong sổ: `data/zh/topic/bo-qua.tsv` (không sửa sổ gốc).
   Làm dễ kênh: `<mã>-chon.txt` (danh sách từ lên live), `them-nghia.tsv` (nghĩa thêm / hiển thị / pinyin sửa); dựng kho sinh `<mã>/danh-sach.md` để duyệt.
+  Kênh `doi-song` (Đời sống hằng ngày, 08/12/2026): người dùng muốn độ khó thấp, chỉ từ HSK 1–2. Nguồn `src/doi-song.json` = hai sổ HSK 1 + HSK 2 (`data/zh/sheet`) ghép lại,
+  `doi-song-chon.txt` chọn 142 từ cụ thể; bảng từ gửi người dùng ở Google Sheets "Hanzii Live · Từ vựng kênh Đời sống hằng ngày (HSK 1–2)" (bản sao để đọc, kho thật vẫn là file trong repo).
   Làm từng chủ đề một, chủ đề trước được người dùng duyệt mới sang chủ đề sau (Con vật xong trước, rồi Giấc ngủ, Món ăn).
   `word.json` đổi thứ tự đáp án mỗi lần dựng: chỉ commit file của kênh vừa sửa.
 - Live trên Windows: `live.ps1` (PowerShell 5.1: tên biến không phân biệt hoa thường, vòng lặp server truyền bằng `-EncodedCommand`, log ghi qua `cmd` để giữ UTF-8).
