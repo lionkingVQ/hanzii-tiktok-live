@@ -973,8 +973,8 @@ html[data-theme="light"] #stage.race:not(.fire) #board .row { font-size: 24px; }
 
 /* ---------- Vinh danh theo concept đua máy bay (09/12/2026) ----------
    Nền trời + mây như lúc đua; mỗi người trên bục là chiếc máy bay đúng màu họ đã đua, đậu trên bậc hạng 1 cao nhất ở giữa; vạch đích kẻ ô phía trên. */
-html #stage:has(#podiumScr.on) #sky { display: block; }
-html #stage:has(#podiumScr.on) #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
+html #stage.endsky #sky { display: block; }
+html #stage.endsky #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
 html #stage #podiumScr { background: transparent; }
 html #stage #podiumScr .ptitle .g { background-image: linear-gradient(180deg, #fff, #e3ecf6); -webkit-text-stroke: 0; }
 html #stage #podiumScr .ptitle { filter: drop-shadow(0 4px 0 var(--hz-navy-900)) drop-shadow(0 10px 14px rgba(44, 65, 109, .35)); }
@@ -1012,7 +1012,7 @@ html #stage #podiumScr.scr.on .pstep.s2 .pplane { animation: pstFly .8s ease-out
 html #stage #podiumScr.scr.on .pstep.s1 .pplane { animation: pstFly .9s ease-out calc(var(--t0) + 1900ms) backwards, pstHover 3s ease-in-out calc(var(--t0) + 2800ms) infinite; }
 /* icon app ở thẻ tải: mặt gấu Hanzii trên nền trắng, không còn ô xanh nhạt của appicon.png */
 html .appcard > img.ic { width: 150px; height: 132px; border-radius: 0; box-shadow: none; object-fit: contain; }
-html #stage:has(#podiumScr.on) > .wrap { visibility: hidden; }
+html #stage.endsky > .wrap { visibility: hidden; }
 html #stage #podiumScr .ptitle .sh { display: none; }
 html #stage #podiumScr .pfan { margin-bottom: 30px; }
 html #stage #podiumScr .pbase { border-radius: 30px; }
@@ -1020,9 +1020,9 @@ html #stage #podiumScr .pbase .nm { white-space: normal; display: -webkit-box; -
 html #stage #podiumScr .pstep.s1 .pbase .nm.long { font-size: 34px; }
 
 /* màn cuối (cảm ơn): cũng nền trời, hạng 1-2-3 là máy bay đúng màu lúc đua */
-html #stage:has(#outro.on) #sky { display: block; }
-html #stage:has(#outro.on) #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
-html #stage:has(#outro.on) > .wrap { visibility: hidden; }
+html #stage.endsky #sky { display: block; }
+html #stage.endsky #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
+html #stage.endsky > .wrap { visibility: hidden; }
 html[data-theme="light"] #outro { background: transparent; }
 html #stage #outro .pd .md { width: 104px; height: 104px; font-size: 0; color: var(--c); --plb: #fff; filter: drop-shadow(0 10px 8px rgba(44, 65, 109, .3)); }
 html #stage #outro .pd.p1 .md { width: 140px; height: 140px; }
@@ -1086,3 +1086,7 @@ html[data-theme="light"] #stage.race.fire #strip .sp.lead b { background: var(--
 .pl .plb b { font-size: 30px; }
 .pl .plb em { font-size: 28px; }
 #stage.fire .pl .plb b, #stage.fire .pl .plb em { text-shadow: 0 0 4px #16233f, 0 0 4px #16233f, 0 0 8px #16233f, 0 2px 0 #16233f; }
+
+/* màn VỀ ĐÍCH: dải máy bay không được trồi lên trên lớp phủ; chữ nhấn trong dòng phụ không thành ô vàng */
+html[data-theme="light"] #stage.race #strip { z-index: 1; isolation: isolate; }
+html[data-theme="light"] #boost .bs .two { background: none; color: #fff; padding: 0; margin: 0; font-size: 1em; border-radius: 0; box-shadow: none; text-shadow: none; animation: none; outline: 0; }

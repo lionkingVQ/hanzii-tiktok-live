@@ -1441,6 +1441,7 @@ function render() {
   if (pendingReload && (!s || ['idle', 'break', 'podium'].includes(s.phase))) return location.reload();
   if (!s || s.phase === 'idle') return;
   const scrNow = ['break', 'podium', 'outro'].includes(s.phase) ? s.phase : 'play';
+  $('stage').classList.toggle('endsky', s.phase === 'podium' || s.phase === 'outro'); // nền trời cho vinh danh / màn cuối (không dùng :has() vì OBS bản cũ chưa hiểu)
   if (skinTr && skinHold(scrNow)) return;
   if (skinFin && skinFinHold(s, scrNow)) return;
   dashFx(scrNow);
