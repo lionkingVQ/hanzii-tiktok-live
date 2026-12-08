@@ -134,7 +134,7 @@ html[data-theme="light"] .lineup span.now { background: #527bbe; color: #1f1f1f;
 html[data-theme="light"] .appcard { box-shadow: none; }
 html[data-theme="light"] .appcard > img.ic { box-shadow: none; }
 html[data-theme="light"] .appcard .t1, html[data-theme="light"] .appcard .qr { color: #6e6e6e; }
-html[data-theme="light"] .pd .bx { color: #212e4a; }
+html[data-theme="light"] .pd .bx { color: #fff; } html[data-theme="light"] .pd.p3 .bx { color: #212e4a; } /* chữ trắng trên navy, chữ tối chỉ trên xanh nhạt của hạng 3 (đủ tương phản) */
 html[data-theme="light"] .pd.p1 .bx { background: #4a69ab; } html[data-theme="light"] .pd.p2 .bx { background: #527bbe; } html[data-theme="light"] .pd.p3 .bx { background: #82beea; }
 html[data-theme="light"] .gift-list span { background: #e3ecf6; color: #2c416d; }
 html[data-theme="light"] .stats b { color: #2c416d; }
