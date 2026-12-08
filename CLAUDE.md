@@ -66,4 +66,4 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 
 ## Git
 
-- Repo cục bộ, chưa có remote. Commit message tiếng Việt như repo gốc. Không commit `.env`, `data/binh-luan/`, `data/scores-*.json`.
+- Remote: GitHub private `lionkingVQ/hanzii-tiktok-live` (tạo 08/12/2026), nhánh `main`. Người xem / sửa được: mời trong Settings → Collaborators. Commit message tiếng Việt như repo gốc. Không commit `.env`, `data/binh-luan/`, `data/scores-*.json`.
