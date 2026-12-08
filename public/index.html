@@ -1101,6 +1101,18 @@ function placeCoupon() {
   if (!hide) cp.style.top = Math.round((anchor.getBoundingClientRect().bottom - sr.top) / k + 24) + 'px';
 }
 setInterval(placeCoupon, 500);
+// Số đếm 3-2-1 (#hurry, 08/12/2026): nằm giữa dải đua máy bay (#strip), không đè chữ Hán / đáp án, cũng không sát đáy màn
+// (người dùng sợ trên điện thoại bị lọt ra ngoài màn). Không có dải đua (khung gõ) thì ngay dưới hai bảng, tâm số không quá y 1620.
+// Tâm chữ số = top + 80 (đo trên màn 1080).
+function placeHurry() {
+  const st = $('stage'), sr = st.getBoundingClientRect(), k = sr.width / 1080 || 1, h = $('hurry');
+  const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
+  const y = (v) => (v - sr.top) / k, strip = $('strip'), panels = document.querySelector('.wrap .panels');
+  let mid = null;
+  if (vis(strip)) { const r = strip.getBoundingClientRect(); mid = y((r.top + r.bottom) / 2); }
+  else if (vis(panels)) mid = Math.min(y(panels.getBoundingClientRect().bottom) + 100, 1620);
+  h.style.top = mid == null ? '' : Math.round(mid - 80) + 'px';
+}
 
 function render() {
   const s = state;
@@ -1515,7 +1527,7 @@ function frame() {
     const fin = isQ && !state.paused && sec <= 3 && sec > 0 && total > 4000;
     $('secs').className = 'secs' + (fin ? ' fire' : isQ && sec <= 5 ? ' hot' : '');
     timerFx(isQ && left / total < .5, fin);
-    if (fin && sec !== frame.hurry) { frame.hurry = sec; $('hurry').innerHTML = `<div class="hn">${sec}</div>`; }
+    if (fin && sec !== frame.hurry) { frame.hurry = sec; placeHurry(); $('hurry').innerHTML = `<div class="hn">${sec}</div>`; }
     if (!fin) frame.hurry = 0;
     if (state.paused) $('secs').textContent = '⏸';
     if (isQ && !state.paused && sec <= 5 && sec !== frame.last) { frame.last = sec; if (fin) { beep(sec === 1 ? 1046 : 784, .14, .16, 'square'); setTimeout(() => beep(sec === 1 ? 1318 : 988, .1, .1, 'square'), 140); } else beep(440, .06, .08, 'square'); }

@@ -69,6 +69,7 @@ Commit đầu tiên của repo này là bản Migii nguyên gốc: xem lại cá
 - Đổi màn: `curl -s -X POST localhost:8790/cmd -d '{"cmd":"startGame"}'` (`endGame`, `next`). Bình luận chữ Hán gửi bằng Node `fetch`
   (curl của Git Bash trên Windows làm hỏng mã hoá chữ Hán).
 - Câu hỏi và đáp án nằm sát đầu thẻ `.bb` (không căn giữa), kết thúc trước y ~900: người xem điện thoại bật bàn phím để gõ thì nửa dưới bị che (08/12/2026). Đừng đẩy chúng xuống lại.
+  Số đếm 3-2-1 (`#hurry`, `placeHurry`) đặt giữa dải đua máy bay, khung gõ thì ngay dưới hai bảng (tâm ≤ y 1620): sát đáy màn người dùng sợ lọt khỏi màn điện thoại.
 - Duyệt mọi màn một lượt: `http://localhost:<cổng>/gallery` (lưới ảnh thu nhỏ, bấm để xem cỡ thật; mỗi ô là `index.html?g=<khoá>` dựng lại state đã ghi, đứng yên, không tiếng). Ảnh chụp state ở `public/gallery.json`; ghi lại bằng `node server.js --sim …` rồi `node gallery_rec.js <cổng>` (~6 phút) sau khi đổi dữ liệu / khung. Màn VỀ ĐÍCH là `?g=word|question|cuoi&boost=1`.
 - Đổi giao diện thì chụp lại mọi khung bị ảnh hưởng ở 540×960; nội dung chính trong y 150–1600 (đổi theo khung 1080×1920).
 
