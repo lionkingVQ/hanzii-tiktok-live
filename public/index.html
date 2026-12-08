@@ -63,9 +63,6 @@
   .appcard .t1 { font-size: 30px; font-weight: 800; color: #595959; }
   .appcard .t2 { font-size: 40px; font-weight: 900; line-height: 1.1; color: var(--bg2); }
   .appcard .t2 b { color: var(--teal-ink); } .appcard .t2 em { font-style: normal; }
-  /* Câu miễn trừ ETS: BẮT BUỘC trên mọi nội dung quảng bá có chữ TOEIC (migii_toeic_docs/01-tong-quan/thuong-hieu.md) */
-  #ets { position: absolute; left: 56px; right: 56px; top: 230px; z-index: 6; text-align: center; font-size: 17px; font-weight: 700;
-         line-height: 22px; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
   .appcard .badges { margin-top: 12px; display: flex; gap: 10px; }
   .appcard .badges img { height: 62px; display: block; }
   .appcard .qr { flex: none; text-align: center; font-size: 19px; font-weight: 800; color: #595959; }
@@ -101,7 +98,7 @@
   #lessonbox { margin-top: 18px; text-align: center; }
   #lessonbox .mean { font-size: 68px; font-weight: 900; color: #fff; line-height: 1.1; }
   #lessonbox .mean::before { content: '= '; color: #ffe9a8; }
-  /* câu ví dụ (bản Migii thêm) — gọn 2 dòng để lớp học không tràn xuống vùng khung bình luận TikTok */
+  /* câu ví dụ — gọn 2 dòng để lớp học không tràn xuống vùng khung bình luận TikTok */
   #lessonbox .ex { margin-top: 8px; font-size: 27px; font-weight: 700; color: #e6efe9; line-height: 1.25; }
   #lessonbox .ex:empty { display: none; }
   #lessonbox .ex i { display: block; font-style: normal; font-size: 23px; color: #ffe9a8; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -903,7 +900,6 @@
     <div class="nm"><b>Hanzii</b><span id="brandSub">Từ điển & học tiếng Trung</span></div>
     <div class="dl">Tải app <img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div>
   </div>
-  <div id="ets">TOEIC® là thương hiệu đã đăng ký của ETS; sản phẩm này không được ETS xác nhận hay phê duyệt.</div>
   <div id="toasts"></div>
   <div id="thanks"><div class="av"></div><div class="tx"><div class="t1"></div><div class="t2"></div></div><div class="ic"></div></div>
   <div id="outro">
@@ -2662,7 +2658,7 @@ function frame() {
     const fin = isQ && !state.paused && sec <= 3 && sec > 0 && total > 4000;
     $('secs').className = 'secs' + (fin ? ' fire' : isQ && sec <= 5 ? ' hot' : '');
     timerFx(isQ && left / total < .5, fin);
-    if (fin && sec !== frame.hurry) { frame.hurry = sec; $('hurry').innerHTML = `<div class="hn"><i>⏰</i>${sec}<i>🔥</i></div>`; }
+    if (fin && sec !== frame.hurry) { frame.hurry = sec; $('hurry').innerHTML = `<div class="hn">${sec}</div>`; }
     if (!fin) frame.hurry = 0;
     if (state.paused) $('secs').textContent = '⏸';
     if (isQ && !state.paused && sec <= 5 && sec !== frame.last) { frame.last = sec; if (fin) { beep(sec === 1 ? 1046 : 784, .14, .16, 'square'); setTimeout(() => beep(sec === 1 ? 1318 : 988, .1, .1, 'square'), 140); } else beep(440, .06, .08, 'square'); }
@@ -2956,7 +2952,7 @@ const pickOne = (() => {
     return list[b.last];
   };
 })();
-// Giọng đọc tiếng Việt đọc "Migii TOEIC" theo chữ cái → viết theo cách đọc (chỉ dùng trong lời nói, không hiện lên màn)
+// Giọng đọc tiếng Việt đọc tên app theo chữ cái → viết theo cách đọc (chỉ dùng trong lời nói, không hiện lên màn)
 const SAY_APP = 'Han zi', SAY_TOEIC = 'tiếng Trung'; // bản Hanzii: giọng tiếng Việt đọc tên app theo cách đọc
 const KB = window.KB || {};
 // kb('mục', {ten, n…}): lấy một câu trong kịch bản, điền chỗ trống, viết hoa chữ đầu. Thiếu mục → chuỗi rỗng (say() tự bỏ qua).
@@ -3208,7 +3204,7 @@ function nextAi() {
   if (!m) { aiShowing = false; box.classList.remove('on'); return; }
   aiShowing = true;
   box.querySelector('.q').innerHTML = `<b>${esc(m.name)}</b>: ${esc(m.q)}`;
-  box.querySelector('.a').textContent = '🥷 ' + m.reply;
+  box.querySelector('.a').textContent = '🐼 ' + m.reply;
   box.classList.add('on');
   say([m.reply], { keep: true });
   const ms = Math.min(11000, 4000 + m.reply.length * 70);

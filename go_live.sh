@@ -117,7 +117,7 @@ if [[ "${1:-}" == "studio" ]]; then
   # NO_GAME_WIN=1 (.env): LIVE Studio tự mở trang game bằng nguồn Link (live nhiều kênh: 2 LIVE Studio cùng quay cửa sổ thì
   # ScreenCaptureKit hỏng, màn đen — 16/11/2026) → KHÔNG mở cửa sổ Chrome game, không thì tiếng game phát trùng 2 lần.
   if [[ -n "${NO_GAME_WIN:-}" ]]; then
-    echo "Không mở cửa sổ game: LIVE Studio dùng nguồn Link http://localhost:$PORT/?loa=…&nguon=migii.live"
+    echo "Không mở cửa sổ game: LIVE Studio dùng nguồn Link http://localhost:$PORT/?loa=…&nguon=hanzii.live"
   elif [[ -n "$GAME_WIN_OPEN" ]]; then
     echo "Giữ cửa sổ game đang mở (trang tự nối lại) — LIVE Studio không phải chọn lại nguồn."
   else

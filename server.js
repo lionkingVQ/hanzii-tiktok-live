@@ -1,4 +1,4 @@
-// Game live TikTok "Đố từ vựng TOEIC" cho app Migii TOEIC — người xem gõ đáp án vào bình luận.
+// Game live TikTok "Đố từ vựng tiếng Trung" cho app Hanzii — người xem gõ đáp án vào bình luận.
 // (Fork từ tiktok-live-quiz của Jaemy; remote `upstream` trỏ về repo gốc để kéo bản sửa lỗi.)
 //
 //   node server.js --sim                 # chạy thử với khán giả ảo, không cần TikTok
@@ -104,13 +104,13 @@ const CFG = {
   autoNext: true, // tắt = hết vinh danh thì chờ người dẫn bấm "Bắt đầu lượt"
   music: 0.25, // âm lượng nhạc nền 0..1 (0 = tắt)
   voice: true, // giọng đọc câu hỏi / cảm ơn / lời dẫn
-  ai: !arg('no-ai', false), // AI "Ninja Migii" trả lời bình luận (ai.js)
+  ai: !arg('no-ai', false), // AI "Panda Hanzii" trả lời bình luận (ai.js)
   // mcq = trắc nghiệm: hiện từ tiếng Anh (+ đọc), chọn nghĩa 1–4 bằng bình luận; type = nghe + gõ từ tiếng Anh
   mode: arg('mode') === 'type' ? 'type' : 'mcq',
   // người chơi ảo 🤖 mỗi câu (bots.js), chỉ ở live thật. 12/11/2026 người dùng chốt cần bot để mọi khung chạy được lúc mới mở live
   // → mặc định 6 (tự giảm khi đông người thật, tối thiểu 2). Tên không gắn nhãn trên màn live. Tắt: --bots 0 hoặc kéo thanh trên màn điều khiển.
   bots: clamp(arg('bots', 6), 0, 12, 6),
-  // style: quiz = đố liên tục · class = LỚP HỌC: Ninja Migii giảng nhóm từ cùng bài (teach) rồi kiểm tra từng từ, gọi tên học sinh,
+  // style: quiz = đố liên tục · class = LỚP HỌC: Panda giảng nhóm từ cùng bài (teach) rồi kiểm tra từng từ, gọi tên học sinh,
   // người xem bình luận/vào live được xếp chỗ ngồi trong lớp. Bật: --class hoặc đổi trong màn điều khiển (áp dụng từ lượt sau).
   // program = CHƯƠNG TRÌNH XOAY VÒNG (04/11): mỗi lượt một khung khác nhau (giờ học ↔ giải trí), giữa các khung có vinh danh.
   style: arg('class', false) ? 'class' : arg('quiz', false) ? 'quiz' : 'program',
@@ -121,11 +121,11 @@ const CFG = {
 const SEGMENTS = {
   // sec: 15 = giữ nhịp cũ cho Giờ học và 2 khung nghe. 11/11 thời gian mặc định (--round) giảm 15 → 10 cho Word và các khung trắc nghiệm nhanh,
   // người dùng không đổi giờ các khung này.
-  class: { icon: '📖', name: 'Giờ học', kind: 'học', rule: 'Ninja Migii dạy 3 từ mới rồi kiểm tra, gọi tên từng bạn', sec: 15 },
+  class: { icon: '📖', name: 'Giờ học', kind: 'học', rule: 'Panda dạy 3 từ mới rồi kiểm tra, gọi tên từng bạn', sec: 15 },
   quiz: { icon: '⚡', name: 'Đố nhanh', kind: 'giải trí', rule: 'Gõ số 1–4 chọn nghĩa đúng, nhanh nhất +10' },
   scramble: { icon: '🧩', name: 'Ghép chữ', kind: 'giải trí', rule: 'Các chữ cái bị xáo trộn — ghép lại, gõ từ tiếng Anh vào bình luận (sai được gõ lại)' },
   reverse: { icon: '🔁', name: 'Chọn từ tiếng Anh', kind: 'học', rule: 'Nhìn nghĩa tiếng Việt, gõ số 1–4 chọn đúng từ tiếng Anh' },
-  listen: { icon: '🎧', name: 'Luyện tai', kind: 'học', rule: 'Nghe Ninja đọc (không hiện chữ), gõ số 1–4 chọn nghĩa', sec: 15 },
+  listen: { icon: '🎧', name: 'Luyện tai', kind: 'học', rule: 'Nghe Panda đọc (không hiện chữ), gõ số 1–4 chọn nghĩa', sec: 15 },
   team: { icon: '🥊', name: 'So găng 2 đội', kind: 'giải trí', rule: 'Gõ tên đội để vào đội · trả lời đúng & tặng quà kéo điểm cho đội' },
   type: { icon: '✍️', name: 'Nghe & gõ chính tả', kind: 'học', rule: 'Nghe đọc + nhìn nghĩa, gõ từ tiếng Anh — gợi ý chữ cái mở dần', sec: 15 },
   // 4 kênh theo mốc TOEIC (11/11/2026): dưới 450 · 450–650 · 650–800 · 800+. Lệnh chạy từng kênh: npm run demo:duoi450 … (package.json).
@@ -2937,9 +2937,9 @@ const ai = require('./ai').create({
       summary = round.rev
         ? `đang đố câu ${game.qNo}/${game.total}: nghĩa "${round.word.m}" là từ tiếng Anh nào, người xem gõ số 1–4 (đáp án BÍ MẬT, không được nói từ tiếng Anh đúng hay số đúng)`
         : `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: từ ${round.listen ? '(nghe, giấu chữ)' : `"${round.word.w}"`} nghĩa là gì, người xem gõ số 1–4 chọn trong: ${round.options.map((o, i) => `${i + 1}. ${o}`).join('; ')} (đáp án đúng là BÍ MẬT, không được nói số hay nghĩa đúng)`;
-    else if (phase === 'question') summary = `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: "${round.word.m}" tiếng Anh là gì, người xem gõ từ tiếng Anh (đáp án BÍ MẬT, không được đánh vần hay gợi ý chữ cái)`;
+    else if (phase === 'question') summary = `đang đố câu ${game.qNo}/${game.total} lượt ${game.no}: "${round.word.m}" tiếng Trung là gì, người xem gõ chữ Hán hoặc pinyin (đáp án BÍ MẬT, không được đánh vần hay gợi ý chữ cái)`;
     else if (phase === 'reveal') summary = `vừa công bố đáp án: "${round.word.m}" = ${round.word.w} (${round.word.r})`;
-    else if (phase === 'teach') summary = `đang là LỚP HỌC: Ninja Migii đang giảng từ "${game.lesson.words[game.lesson.i].w}" = ${game.lesson.words[game.lesson.i].m} (${game.lesson.words[0].course}, ${game.lesson.words[0].lesson}), lát nữa kiểm tra trắc nghiệm`;
+    else if (phase === 'teach') summary = `đang là LỚP HỌC: Panda đang giảng từ "${game.lesson.words[game.lesson.i].w}" = ${game.lesson.words[game.lesson.i].m} (${game.lesson.words[0].course}, ${game.lesson.words[0].lesson}), lát nữa kiểm tra trắc nghiệm`;
     else if (phase === 'podium') summary = `vừa hết lượt ${podium?.no}, đang vinh danh: ${podium?.top.map((p) => p.name).join(', ') || 'không ai'}`;
     return {
       enabled: CFG.ai && !outro,
@@ -2950,8 +2950,8 @@ const ai = require('./ai').create({
     };
   },
   onReply(r) {
-    console.log(`🥷 → ${r.name}: ${r.reply}`);
-    logFeed({ name: '🥷 Ninja Migii', text: `@${r.name} ${r.reply}`, ai: true });
+    console.log(`🐼 → ${r.name}: ${r.reply}`);
+    logFeed({ name: '🐼 Panda Hanzii', text: `@${r.name} ${r.reply}`, ai: true });
     broadcast({ type: 'ai', ...r });
     sendControl();
   },

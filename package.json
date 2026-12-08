@@ -2,7 +2,7 @@
   "name": "hanzii-tiktok-live",
   "version": "0.1.0",
   "private": true,
-  "description": "Game livestream TikTok đố từ vựng tiếng Trung (HSK) cho app Hanzii (fork từ Migii TOEIC Live)",
+  "description": "Game livestream TikTok đố từ vựng tiếng Trung (HSK) cho app Hanzii",
   "engines": {
     "node": ">=18"
   },

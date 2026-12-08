@@ -35,10 +35,6 @@ html[data-theme="light"] #outro {
 html[data-theme="light"] .site { box-shadow: none; background: #fff; }
 html[data-theme="light"] .site .dl { display: none; }
 html[data-theme="light"] .site .nm span { color: #6e6e6e; font-weight: 700; }
-/* ETS: 12/11/2026 người dùng bảo bỏ dòng này trên MỌI màn (màn chơi, màn chờ, vinh danh, cảm ơn).
-   Muốn hiện lại: bỏ "display: none" (màn chơi: y 1536–1600, 2 dòng; màn .scr/outro: top 232, 1 dòng, cỡ 19px). */
-html[data-theme="light"] #ets { display: none; top: 1536px; left: 56px; right: 56px; text-align: left; font-size: 26px; line-height: 32px; font-weight: 500;
-  color: #6e6e6e; white-space: normal; overflow: visible; text-overflow: clip; }
 
 /* ---------- Thẻ câu hỏi (surface) ---------- */
 html[data-theme="light"] .bb { background: #fff; border-radius: 84px; padding: 28px 40px 28px; margin-top: 10px; }
@@ -284,9 +280,8 @@ html[data-theme="light"] .site .nm b { font-size: 36px; line-height: 37.8px; fon
 html[data-theme="light"] .site .nm span { font-size: 25px; line-height: 26.25px; font-weight: 500; color: #6e6e6e; }
 html[data-theme="light"] .livedot { top: 163px; right: 80px; padding: 6px 12px; font-size: 24px; font-weight: 600; }
 html[data-theme="light"] .livedot.live { background: #cd3535; color: #fff; }
-html[data-theme="light"] #ets { font-weight: 500; }
 
-/* khung game (trừ Giờ học): câu hỏi sát đầu khoảng trống, hai bảng sát đáy (kết thúc y 1516, trên dòng ETS 1536) */
+/* khung game (trừ Giờ học): câu hỏi sát đầu khoảng trống, hai bảng sát đáy (kết thúc y 1516, trên vùng 1536) */
 html[data-theme="light"] .wrap:not(.room) { height: 1516px; padding-top: 236px; }
 html[data-theme="light"] .wrap:not(.room) .bb { flex: 1 0 auto; justify-content: flex-start; background: transparent; margin-top: 0; padding: 28px 40px; }
 /* 08/12/2026: câu hỏi và đáp án nằm sát đầu thẻ (không căn giữa): người xem bật bàn phím điện thoại để gõ thì nửa dưới màn bị che */
