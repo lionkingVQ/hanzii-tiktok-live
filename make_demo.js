@@ -31,7 +31,9 @@ if (cmd === 'rec') {
   for (const f of fs.readdirSync(path.join(pub, 'img/nen'))) if (/\.(png|svg)$/.test(f)) fs.copyFileSync(path.join(pub, 'img/nen', f), path.join(OUT, 'img/nen', f));
   fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
   for (const f of fs.readdirSync(path.join(pub, 'fonts'))) fs.copyFileSync(path.join(pub, 'fonts', f), path.join(OUT, 'fonts', f));
-  fs.copyFileSync(path.join(pub, 'theme-light.css'), path.join(OUT, 'theme-light.css'));
+  for (const f of ['theme-light.css', 'hanzii-tokens.css', 'hanzii-icons.css']) fs.copyFileSync(path.join(pub, f), path.join(OUT, f));
+  fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(pub, 'icons'))) fs.copyFileSync(path.join(pub, 'icons', f), path.join(OUT, 'icons', f));
   fs.copyFileSync(path.join(pub, 'kich-ban.js'), path.join(OUT, 'kich-ban.js'));
 
   // Bản ghi: bỏ tin trùng hệt tin trước (giảm dung lượng), đưa mốc đầu về 0
