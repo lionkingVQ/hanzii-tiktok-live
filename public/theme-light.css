@@ -1030,3 +1030,7 @@ html #stage #outro .pd .md .sv, html #stage #outro .pd .md svg { display: block;
 html #stage #outro h1, html #stage #outro h1 span { color: #fff; text-shadow: 0 3px 0 var(--hz-navy-900); }
 html #stage #outro h1 span:last-child { color: var(--hz-navy-900); text-shadow: none; }
 html #stage #outro { z-index: 5; }
+
+/* 3 giây cuối: số đếm lớn nằm ở vùng trống phía dưới hai bảng, không đè chữ Hán / câu hỏi như trước (top 470 trùng thẻ câu hỏi) */
+html[data-theme="light"] #hurry { top: 1690px; }
+html[data-theme="light"] #hurry .hn { font-size: 160px; -webkit-text-stroke: 8px #fff; }

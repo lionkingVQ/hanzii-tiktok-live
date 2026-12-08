@@ -3264,8 +3264,7 @@ const fx = (() => {
     const c = document.createElement('div');
     c.className = 'hit ' + cls; c.textContent = text;
     const pn = document.querySelector('.panels'); // đặt ngay trên ô bảng điểm (vị trí ô đổi theo từng khung)
-    if (pn && pn.offsetParent && $('stage').classList.contains('race')) { $('hits').style.bottom = 'auto'; $('hits').style.top = (stagePos(pn).top + pn.offsetHeight + 10) + 'px'; } // đua máy bay: phía trên là dải đua nên thẻ nằm dưới hai ô
-    else if (pn && pn.offsetParent) { $('hits').style.top = 'auto'; $('hits').style.bottom = (1920 - stagePos(pn).top + 6) + 'px'; } // thẻ mọc lên từ mép trên ô điểm
+    if (pn && pn.offsetParent) { $('hits').style.bottom = 'auto'; $('hits').style.top = (stagePos(pn).top + pn.offsetHeight + 10) + 'px'; } // thẻ nằm dưới hai bảng: phía trên là câu hỏi, gợi ý, dải đua nên đặt trên bảng sẽ đè chữ
     $('hits').prepend(c);
     while ($('hits').children.length > 2) $('hits').lastChild.remove();
     setTimeout(() => c.remove(), 2900);
