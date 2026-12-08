@@ -966,3 +966,67 @@ html[data-theme="light"] #breakScr .rules .ri .hc { color: inherit; }
 html #stage #podiumScr .ptitle .g { background-image: linear-gradient(180deg, var(--hz-navy-500), var(--hz-navy-900)); -webkit-text-stroke: 0; }
 html #stage #podiumScr .ptitle .in { background-color: transparent; text-shadow: none; mix-blend-mode: normal; }
 html #stage #podiumScr .ptitle .sh { background: linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, .55) 50%, transparent 56%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+/* Hai bảng đầu trang đua: mỗi bảng chiếm nửa chiều ngang (trước đây 296px mỗi bên, giữa trống) */
+html[data-theme="light"] #stage.race .panels { grid-template-columns: 1fr 1fr; gap: 20px; }
+html[data-theme="light"] #stage.race .row { font-size: 26px; }
+html[data-theme="light"] #stage.race:not(.fire) #board .row { font-size: 24px; }
+
+/* ---------- Vinh danh theo concept đua máy bay (09/12/2026) ----------
+   Nền trời + mây như lúc đua; mỗi người trên bục là chiếc máy bay đúng màu họ đã đua, đậu trên bậc hạng 1 cao nhất ở giữa; vạch đích kẻ ô phía trên. */
+html #stage:has(#podiumScr.on) #sky { display: block; }
+html #stage:has(#podiumScr.on) #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
+html #stage #podiumScr { background: transparent; }
+html #stage #podiumScr .ptitle .g { background-image: linear-gradient(180deg, #fff, #e3ecf6); -webkit-text-stroke: 0; }
+html #stage #podiumScr .ptitle { filter: drop-shadow(0 4px 0 var(--hz-navy-900)) drop-shadow(0 10px 14px rgba(44, 65, 109, .35)); }
+html #stage #podiumScr .ptitle .in { display: none; }
+html #stage #podiumScr .pfan { display: flex; align-items: flex-end; justify-content: center; gap: 14px; width: 968px; height: 640px; margin: 12px -8px 0; perspective: none; }
+html #stage #podiumScr .pfin { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: repeating-conic-gradient(var(--hz-ink) 0 25%, #fff 0 50%) 0 0 / 40px 40px; box-shadow: 0 6px 16px rgba(31, 31, 31, .22); }
+html #stage #podiumScr .pstep { position: relative; display: flex; flex-direction: column; align-items: center; width: 306px; }
+html #stage #podiumScr .pstep.s1 { width: 340px; }
+html #stage #podiumScr .pplane { width: 120px; height: 120px; color: var(--c); --plb: #fff; margin-bottom: -6px; position: relative; z-index: 2; filter: drop-shadow(0 12px 8px rgba(44, 65, 109, .3)); }
+html #stage #podiumScr .pstep.s1 .pplane { width: 164px; height: 164px; }
+html #stage #podiumScr .pplane .sv, html #stage #podiumScr .pplane svg { display: block; width: 100%; height: 100%; }
+html #stage #podiumScr .pbase { position: relative; width: 100%; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; align-items: center; padding: 20px 14px 16px; box-shadow: 0 18px 40px rgba(31, 31, 31, .18); }
+html #stage #podiumScr .pstep.s1 .pbase { height: 356px; background: var(--hz-navy-900); color: #fff; }
+html #stage #podiumScr .pstep.s2 .pbase { height: 292px; background: var(--hz-navy-500); color: #fff; }
+html #stage #podiumScr .pstep.s3 .pbase { height: 246px; background: var(--hz-sky); color: var(--hz-navy-900); }
+html #stage #podiumScr .pbase .no { position: absolute; left: 16px; top: 14px; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--hz-navy-900); font-size: 28px; font-weight: 800; display: grid; place-items: center; }
+html #stage #podiumScr .pbase .av { margin: 6px 0 0; width: 84px; height: 84px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .85); background-size: cover; background-position: center; background-color: rgba(255, 255, 255, .22); color: inherit; font-size: 40px; font-weight: 800; display: grid; place-items: center; flex: none; }
+html #stage #podiumScr .pstep.s1 .pbase .av { width: 112px; height: 112px; font-size: 54px; margin-top: 8px; }
+html #stage #podiumScr .pbase .nm { margin-top: 12px; max-width: 100%; font-size: 34px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html #stage #podiumScr .pbase .nm.long { font-size: 28px; }
+html #stage #podiumScr .pstep.s1 .pbase .nm { font-size: 42px; }
+html #stage #podiumScr .pbase .sc { margin-top: auto; width: 100%; display: flex; gap: 8px; }
+html #stage #podiumScr .pbase .sc > div { flex: 1; display: flex; flex-direction: column; align-items: center; }
+html #stage #podiumScr .pbase .sc b { font-size: 38px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+html #stage #podiumScr .pstep.s1 .pbase .sc b { font-size: 48px; }
+html #stage #podiumScr .pbase .sc span { font-size: 18px; font-weight: 800; letter-spacing: .1em; opacity: .85; }
+@keyframes pstUp { from { opacity: 0; transform: translateY(260px); } }
+@keyframes pstFly { 0% { opacity: 0; transform: translateY(420px) scale(.6); } 70% { opacity: 1; transform: translateY(-18px) scale(1.04); } }
+@keyframes pstHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+html #stage #podiumScr.scr.on .pstep.s3 .pbase { animation: pstUp .7s cubic-bezier(.2, .8, .3, 1) calc(var(--t0) + 550ms) backwards; }
+html #stage #podiumScr.scr.on .pstep.s2 .pbase { animation: pstUp .7s cubic-bezier(.2, .8, .3, 1) calc(var(--t0) + 850ms) backwards; }
+html #stage #podiumScr.scr.on .pstep.s1 .pbase { animation: pstUp .8s cubic-bezier(.2, .8, .3, 1) calc(var(--t0) + 1250ms) backwards; }
+html #stage #podiumScr.scr.on .pstep.s3 .pplane { animation: pstFly .8s ease-out calc(var(--t0) + 1100ms) backwards, pstHover 3.2s ease-in-out calc(var(--t0) + 2000ms) infinite; }
+html #stage #podiumScr.scr.on .pstep.s2 .pplane { animation: pstFly .8s ease-out calc(var(--t0) + 1400ms) backwards, pstHover 3.4s ease-in-out calc(var(--t0) + 2100ms) infinite; }
+html #stage #podiumScr.scr.on .pstep.s1 .pplane { animation: pstFly .9s ease-out calc(var(--t0) + 1900ms) backwards, pstHover 3s ease-in-out calc(var(--t0) + 2800ms) infinite; }
+/* icon app ở thẻ tải: mặt gấu Hanzii trên nền trắng, không còn ô xanh nhạt của appicon.png */
+html .appcard > img.ic { width: 150px; height: 132px; border-radius: 0; box-shadow: none; object-fit: contain; }
+html #stage:has(#podiumScr.on) > .wrap { visibility: hidden; }
+html #stage #podiumScr .ptitle .sh { display: none; }
+html #stage #podiumScr .pfan { margin-bottom: 30px; }
+html #stage #podiumScr .pbase { border-radius: 30px; }
+html #stage #podiumScr .pbase .nm { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: center; line-height: 1.1; }
+html #stage #podiumScr .pstep.s1 .pbase .nm.long { font-size: 34px; }
+
+/* màn cuối (cảm ơn): cũng nền trời, hạng 1-2-3 là máy bay đúng màu lúc đua */
+html #stage:has(#outro.on) #sky { display: block; }
+html #stage:has(#outro.on) #sky :is(#planes, .skfin, .sktitle, .skmore, .skl) { display: none; }
+html #stage:has(#outro.on) > .wrap { visibility: hidden; }
+html[data-theme="light"] #outro { background: transparent; }
+html #stage #outro .pd .md { width: 104px; height: 104px; font-size: 0; color: var(--c); --plb: #fff; filter: drop-shadow(0 10px 8px rgba(44, 65, 109, .3)); }
+html #stage #outro .pd.p1 .md { width: 140px; height: 140px; }
+html #stage #outro .pd .md .sv, html #stage #outro .pd .md svg { display: block; width: 100%; height: 100%; }
+html #stage #outro h1, html #stage #outro h1 span { color: #fff; text-shadow: 0 3px 0 var(--hz-navy-900); }
+html #stage #outro h1 span:last-child { color: var(--hz-navy-900); text-shadow: none; }
+html #stage #outro { z-index: 5; }

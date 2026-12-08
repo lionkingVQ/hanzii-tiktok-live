@@ -898,7 +898,7 @@
 <div id="stageBg"></div>
 <div id="stage">
   <div class="site">
-    <img class="ic" src="img/appicon.png" alt="">
+    <img class="ic" src="icons/mascot-face.svg" alt="">
     <div class="nm"><b>Hanzii</b><span id="brandSub">Từ điển & học tiếng Trung</span></div>
     <div class="dl">Tải app <img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div>
   </div>
@@ -936,7 +936,7 @@
     <div class="rules" id="bRules"></div>
     <div class="lineup" id="bLineup"></div>
     <div class="appcard">
-      <img class="ic" src="img/appicon.png" alt="">
+      <img class="ic" src="icons/mascot-face.svg" alt="">
       <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Hanzii</b><em>:</em> Từ điển & học tiếng Trung</div>
         <div class="badges"><img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div></div>
       <div class="qr"><img src="img/qr-app.svg" alt="" onerror="this.parentNode.style.display='none'">Quét để tải</div>
@@ -949,7 +949,7 @@
     <div class="teamwin" id="pTeam" hidden></div>
     <div class="awards" id="pAwards"></div>
     <div class="appcard">
-      <img class="ic" src="img/appicon.png" alt="">
+      <img class="ic" src="icons/mascot-face.svg" alt="">
       <div class="tx"><div class="t1">📲 Ôn lại từ vừa chơi trong app</div><div class="t2"><b>Hanzii</b><em>:</em> Từ điển & học tiếng Trung</div>
         <div class="badges"><img src="img/appstore.svg" alt="App Store"><img src="img/googleplay.svg" alt="Google Play"></div></div>
       <div class="qr"><img src="img/qr-app.svg" alt="" onerror="this.parentNode.style.display='none'">Quét để tải</div>
@@ -1231,6 +1231,7 @@ setTimeout(() => {
 }, 800);
 
 // ---- render ----
+const planeColor = (name) => { let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0; return RACE_COLORS[h % RACE_COLORS.length]; }; // cùng màu máy bay lúc đua
 function renderOutro(s) {
   const o = $('outro');
   if (!o.classList.contains('on')) {
@@ -1242,7 +1243,7 @@ function renderOutro(s) {
   const order = [[1, 'p2', '🥈'], [0, 'p1', '🥇'], [2, 'p3', '🥉']];
   $('podium').innerHTML = s.top.length
     ? order.filter(([i]) => s.top[i]).map(([i, cls, md]) =>
-        `<div class="pd ${cls}"><div class="md">${md}</div><div class="nm">${esc(s.top[i].name)}</div><div class="bx">${s.top[i].score}</div></div>`).join('')
+        `<div class="pd ${cls}"><div class="md" style="--c:${planeColor(s.top[i].name)}"><span class="sv">${PLANE_SVG}</span></div><div class="nm">${esc(s.top[i].name)}</div><div class="bx">${s.top[i].score}</div></div>`).join('')
     : '';
   $('giftbox').style.display = s.gifters.length ? '' : 'none';
   $('giftlist').innerHTML = s.gifters.map((g) => `<span>${esc(g.name)}</span>`).join('');
@@ -1380,13 +1381,12 @@ function renderPodium(s, entering) {
     }
     // ba thẻ: hạng 2 bên trái, hạng 3 bên phải, quán quân ở giữa nằm trên cùng. Thiếu người thì bỏ thẻ đó
     const unit = p.chain ? 'THẮNG' : 'ĐÚNG';
-    const card = (i) => { const x = p.top[i]; return !x ? '' : `<div class="pcard c${i + 1}"><i class="shine"></i><div class="in">` +
-      `<div class="hd"><span class="no">${i + 1}</span>${i ? '' : '<span class="lab">QUÁN QUÂN</span>'}</div>${avatar(x)}` +
-      `<div class="nmw"><div class="nm${[...x.name].length > 10 ? ' long' : ''}">${esc(x.name)}</div></div>` +
-      `<div class="st"><div class="a"><b data-n="${x.score}">${x.score}</b><span>${p.seg?.id === 'word' ? 'KM/H' : 'ĐIỂM'}</span></div><div class="b"><b>${x.correct}</b><span>${unit}</span></div></div></div></div>`; };
+        const card = (i) => { const x = p.top[i]; return !x ? '' : `<div class="pstep s${i + 1}"><div class="pplane" style="--c:${planeColor(x.name)}"><span class="sv">${PLANE_SVG}</span></div>` +
+      `<div class="pbase"><span class="no">${i + 1}</span>${avatar(x)}<div class="nm${[...x.name].length > 9 ? ' long' : ''}">${esc(x.name)}</div>` +
+      `<div class="sc"><div class="a"><b data-n="${x.score}">${x.score}</b><span>${p.seg?.id === 'word' ? 'KM/H' : 'ĐIỂM'}</span></div><div class="b"><b>${x.correct}</b><span>${unit}</span></div></div></div></div>`; };
     const fan = $('pPodium');
     fan.classList.toggle('empty', !p.top.length);
-    fan.innerHTML = p.top.length ? `<i class="pburst"></i>${card(1)}${card(2)}${card(0)}`
+    fan.innerHTML = p.top.length ? `<i class="pfin"></i>${card(1)}${card(0)}${card(2)}`
       : '<div class="pwait">Bục vinh danh đang chờ bạn!<span>Lượt sau gõ đáp án vào bình luận nhé!</span></div>';
     // hai ô thông tin + các dòng phụ (quà, từ khoá ô chữ)
     const tiles = [], lines = [];
@@ -1402,7 +1402,7 @@ function renderPodium(s, entering) {
     // Panda đang lướt qua (dashFx) thì chờ lớp trắng tan rồi mới mở thẻ. Thứ tự mở: hạng 3 → hạng 2 → quán quân (theme-light.css)
     const t0 = $('dash').classList.contains('on') ? 1450 : 0;
     scr.style.setProperty('--t0', t0 + 'ms');
-    [['.c3', 800], ['.c2', 1100], ['.c1', 1650]].forEach(([c, d]) => { const b = scr.querySelector(`.pcard${c} .a b`); if (b) countUp(b, +b.dataset.n, t0 + d); });
+    [['.c3', 800], ['.c2', 1100], ['.c1', 1650]].forEach(([c, d]) => { const b = scr.querySelector(`.pstep.s${c.slice(2)} .a b`); if (b) countUp(b, +b.dataset.n, t0 + d); });
     // pháo giấy + nhạc mừng nổ đúng lúc thẻ quán quân lật ra
     setTimeout(() => {
       if (state?.phase !== 'podium') return;
