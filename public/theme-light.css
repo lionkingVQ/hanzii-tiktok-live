@@ -1075,3 +1075,7 @@ html[data-theme="light"] #stage.fire .panel h3 { justify-content: flex-start; te
 html[data-theme="light"] #stage.fire .panel h3 small { margin-left: auto; }
 html[data-theme="light"] #stage.race.fire #strip .sp b { background: #fff; color: var(--hz-navy-900); text-shadow: none; }
 html[data-theme="light"] #stage.race.fire #strip .sp.lead b { background: var(--hz-brand); color: #fff; }
+
+/* Tên người dẫn đầu sau chiếc máy bay đầu: chữ to hơn, viền trắng + bóng để không chìm vào máy bay và mây phía sau */
+#strip .sp b { top: 2px; right: 50px; max-width: 280px; padding: 0 18px; font-size: 28px; line-height: 38px; font-weight: 800; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(22, 35, 63, .35); }
+#strip .sp.lead b { box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(186, 33, 39, .4); }
