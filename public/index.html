@@ -3404,7 +3404,7 @@ connect();
   const mk = (e) => {
     const m = MAP[e]; if (!m) return null;
     const i = document.createElement('i');
-    i.className = 'hi' + (m[1] ? ' hc' : '') + (RANK[e] ? ' ' + RANK[e] : '');
+    i.className = 'hi' + (m[1] ? ' hcol' : '') + (RANK[e] ? ' ' + RANK[e] : '');
     i.style.setProperty('--hi', 'url(icons/' + m[0] + '.svg)');
     i.setAttribute('aria-hidden', 'true');
     return i;

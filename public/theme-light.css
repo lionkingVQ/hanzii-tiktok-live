@@ -961,7 +961,7 @@ html #stage #podiumScr .pburst { background: repeating-conic-gradient(from 0deg,
 html[data-theme="light"] .gold .wins { color: var(--hz-navy-500); }
 html[data-theme="light"] #bGold h3 { color: var(--hz-navy-900); }
 html[data-theme="light"] #breakScr .rules .ri .hi { width: 30px; height: 30px; color: var(--hz-navy-900); }
-html[data-theme="light"] #breakScr .rules .ri .hc { color: inherit; }
+html[data-theme="light"] #breakScr .rules .ri .hcol { color: inherit; }
 /* Chữ "Vinh danh": navy Hanzii thay cho chữ vàng ánh kim */
 html #stage #podiumScr .ptitle .g { background-image: linear-gradient(180deg, var(--hz-navy-500), var(--hz-navy-900)); -webkit-text-stroke: 0; }
 html #stage #podiumScr .ptitle .in { background-color: transparent; text-shadow: none; mix-blend-mode: normal; }
@@ -1080,3 +1080,9 @@ html[data-theme="light"] #stage.race.fire #strip .sp.lead b { background: var(--
 /* Tên người dẫn đầu sau chiếc máy bay đầu: chữ to hơn, viền trắng + bóng để không chìm vào máy bay và mây phía sau */
 #strip .sp b { top: 2px; right: 50px; max-width: 280px; padding: 0 18px; font-size: 28px; line-height: 38px; font-weight: 800; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(22, 35, 63, .35); }
 #strip .sp.lead b { box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(186, 33, 39, .4); }
+
+/* Tên + km/h dưới máy bay ở cảnh công bố: chữ to hơn, bóng đậm hơn cho dễ đọc */
+.pl .plb { left: -130px; width: 260px; top: 66px; }
+.pl .plb b { font-size: 30px; }
+.pl .plb em { font-size: 28px; }
+#stage.fire .pl .plb b, #stage.fire .pl .plb em { text-shadow: 0 0 4px #16233f, 0 0 4px #16233f, 0 0 8px #16233f, 0 2px 0 #16233f; }
